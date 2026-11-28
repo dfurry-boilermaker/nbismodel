@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceUrl": "https://openrouter.ai/api/v1/models",
   "endpointsUrlTemplate": "https://openrouter.ai/api/v1/models/{id}/endpoints",
-  "retrievedAt": "2026-11-27T17:01:53.975Z",
+  "retrievedAt": "2026-11-28T15:52:40.256Z",
   "note": "Prompt and completion prices are USD per token, as returned by OpenRouter. Latency and throughput are included only when the endpoint payload has them. History stores Nebius prompt and completion prices so the page can show a trend once more than one snapshot exists.",
   "models": [
     {
@@ -48,7 +48,7 @@
           "quantization": "nvfp4",
           "contextLength": 1048576,
           "promptPerToken": 4.56e-8,
-          "completionPerToken": 3e-7,
+          "completionPerToken": 2.7e-7,
           "cacheReadPerToken": 3.5e-8,
           "discount": 0,
           "latencyLast30m": null,
@@ -68,7 +68,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 22.105263157894736,
+          "uptimeLast1d": 37.77777777777778,
           "status": 0
         },
         {
@@ -83,7 +83,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 97.05882352941177,
+          "uptimeLast1d": 97.40458015267176,
           "status": 0
         },
         {
@@ -128,7 +128,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.375,
+          "uptimeLast1d": 98.88888888888889,
           "status": 0
         },
         {
@@ -233,7 +233,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.68055555555556,
+          "uptimeLast1d": 97.08333333333333,
           "status": 0
         },
         {
@@ -278,7 +278,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.30313588850174,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -293,7 +293,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.24433249370277,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -308,7 +308,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.5702005730659,
+          "uptimeLast1d": 99.49799196787149,
           "status": 0
         },
         {
@@ -353,8 +353,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.93055555555556,
-          "status": 0
+          "uptimeLast1d": 94.49477351916377,
+          "status": -2
         },
         {
           "provider": "Novita",
@@ -368,7 +368,7 @@
           "discount": 0.05,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 95.09025270758123,
+          "uptimeLast1d": 98.91472868217053,
           "status": 0
         },
         {
@@ -383,7 +383,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 25,
+          "uptimeLast1d": 100,
           "status": 0
         }
       ]
@@ -404,7 +404,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.31350114416476,
+          "uptimeLast1d": 99.45945945945947,
           "status": 0
         }
       ],
@@ -481,7 +481,7 @@
           "discount": 0.501,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.85422740524781,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -541,8 +541,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 87.02290076335878,
-          "status": -5
+          "uptimeLast1d": 76.86703096539162,
+          "status": 0
         },
         {
           "provider": "Pearl Research",
@@ -556,7 +556,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.1651376146789,
+          "uptimeLast1d": 96.66666666666667,
           "status": 0
         },
         {
@@ -571,7 +571,7 @@
           "discount": 0.05,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.21875,
+          "uptimeLast1d": 99.9071494893222,
           "status": 0
         },
         {
@@ -586,7 +586,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.56108266276517,
+          "uptimeLast1d": 99.53531598513011,
           "status": 0
         },
         {
@@ -601,7 +601,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.08771929824562,
+          "uptimeLast1d": 99.09533750869868,
           "status": 0
         },
         {
@@ -631,7 +631,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.86684420772303,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -676,7 +676,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.64539007092199,
+          "uptimeLast1d": 99.35483870967742,
           "status": 0
         },
         {
@@ -691,7 +691,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 92.10526315789474,
+          "uptimeLast1d": 98.4126984126984,
           "status": 0
         },
         {
@@ -706,8 +706,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 85.37170263788968,
-          "status": -5
+          "uptimeLast1d": 56.12903225806451,
+          "status": 0
         },
         {
           "provider": "Parasail",
@@ -785,7 +785,7 @@
           "contextLength": 1048576,
           "promptPerToken": 6e-8,
           "completionPerToken": 6e-7,
-          "cacheReadPerToken": 2.7e-8,
+          "cacheReadPerToken": 2.5e-8,
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
@@ -804,7 +804,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -924,7 +924,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.58333333333333,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -969,7 +969,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.16083916083916,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -984,7 +984,7 @@
           "discount": 0.5,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 97.56944444444444,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -999,7 +999,7 @@
           "discount": 0.35,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.84567901234568,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1059,7 +1059,7 @@
           "discount": 0.3,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92867332382312,
           "status": 0
         },
         {
@@ -1134,7 +1134,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.92006394884093,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1179,7 +1179,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.72183588317107,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1254,7 +1254,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.86111111111111,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1296,21 +1296,6 @@
           "promptPerToken": 4.5e-7,
           "completionPerToken": 0.0000018,
           "cacheReadPerToken": 9e-9,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 99.65277777777779,
-          "status": 0
-        },
-        {
-          "provider": "Venice",
-          "name": "Venice | deepseek/deepseek-v4.1-flash-20260910",
-          "tag": "venice/ultrafast",
-          "quantization": "fp8",
-          "contextLength": 1000000,
-          "promptPerToken": 0.0000015,
-          "completionPerToken": 0.000006,
-          "cacheReadPerToken": 3e-8,
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
@@ -1367,8 +1352,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 0,
-          "status": -5
+          "uptimeLast1d": 85.60606060606061,
+          "status": 0
         },
         {
           "provider": "Sail Research",
@@ -1382,8 +1367,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 0,
-          "status": -5
+          "uptimeLast1d": 97.7172958735733,
+          "status": 0
         },
         {
           "provider": "Particle AI",
@@ -1472,7 +1457,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.58333333333333,
           "status": 0
         },
         {
@@ -1592,7 +1577,7 @@
           "discount": 0.7,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.86111111111111,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1607,7 +1592,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.86111111111111,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1622,8 +1607,8 @@
           "discount": 0.51,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.88888888888889,
-          "status": 0
+          "uptimeLast1d": 99.30555555555556,
+          "status": -2
         },
         {
           "provider": "ModelRun",
@@ -1652,7 +1637,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.86072423398329,
+          "uptimeLast1d": 99.22425952045134,
           "status": 0
         },
         {
@@ -1712,8 +1697,8 @@
           "discount": 0.51,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 97.29166666666667,
-          "status": 0
+          "uptimeLast1d": 93.19444444444444,
+          "status": -5
         },
         {
           "provider": "Baidu",
@@ -1757,7 +1742,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 81.25677139761646,
+          "uptimeLast1d": 71.74603174603175,
           "status": -5
         },
         {
@@ -1772,7 +1757,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.9290276792051,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -1907,7 +1892,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.33926453143536,
+          "uptimeLast1d": 99.78563772775992,
           "status": 0
         },
         {
@@ -1937,7 +1922,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 96.88311688311688,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -1952,7 +1937,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.79603399433428,
           "status": 0
         },
         {
@@ -1967,7 +1952,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.65277777777779,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2012,7 +1997,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92877492877493,
           "status": 0
         },
         {
@@ -2057,7 +2042,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.70909090909092,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2102,7 +2087,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.58333333333333,
+          "uptimeLast1d": 99.5135510771369,
           "status": 0
         },
         {
@@ -2132,8 +2117,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.21316165951359,
-          "status": 0
+          "uptimeLast1d": 98.38354151359295,
+          "status": -5
         },
         {
           "provider": "Morph",
@@ -2164,6 +2149,21 @@
           "throughputLast30m": null,
           "uptimeLast1d": 100,
           "status": 0
+        },
+        {
+          "provider": "Venice",
+          "name": "Venice | deepseek/deepseek-v4.1-flash-20261017",
+          "tag": "venice/ultrafast",
+          "quantization": "fp8",
+          "contextLength": 1000000,
+          "promptPerToken": 0.0000015,
+          "completionPerToken": 0.000006,
+          "cacheReadPerToken": 3e-8,
+          "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 100,
+          "status": 0
         }
       ]
     },
@@ -2183,7 +2183,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         }
       ],
@@ -2200,7 +2200,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": null,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2215,7 +2215,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.78798586572438,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2230,7 +2230,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.67872044506258,
+          "uptimeLast1d": 99.15433403805497,
           "status": 0
         },
         {
@@ -2245,7 +2245,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.79166666666667,
           "status": 0
         },
         {
@@ -2260,7 +2260,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.39070830159939,
+          "uptimeLast1d": 100,
           "status": 0
         }
       ]
@@ -2281,7 +2281,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.85401459854015,
+          "uptimeLast1d": 99.44289693593315,
           "status": 0
         }
       ],
@@ -2381,7 +2381,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -2411,7 +2411,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 93.99441340782123,
+          "uptimeLast1d": 90.68994181213633,
           "status": 0
         },
         {
@@ -2456,7 +2456,7 @@
           "discount": 0.5,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 82.6923076923077,
           "status": 0
         },
         {
@@ -2516,7 +2516,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 97.95918367346938,
+          "uptimeLast1d": 99.85632183908046,
           "status": 0
         }
       ]
@@ -2543,6 +2543,21 @@
       ],
       "otherProviders": [
         {
+          "provider": "Relace",
+          "name": "Relace | moonshotai/kimi-k3-20260715",
+          "tag": "relace/fp4",
+          "quantization": "fp4",
+          "contextLength": 1048576,
+          "promptPerToken": 1.453e-7,
+          "completionPerToken": 0.0000122894,
+          "cacheReadPerToken": 1.4e-7,
+          "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 99.61508852963819,
+          "status": 0
+        },
+        {
           "provider": "Wafer",
           "name": "Wafer | moonshotai/kimi-k3-20260715",
           "tag": "wafer/fast",
@@ -2555,21 +2570,6 @@
           "latencyLast30m": null,
           "throughputLast30m": null,
           "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
-          "provider": "Relace",
-          "name": "Relace | moonshotai/kimi-k3-20260715",
-          "tag": "relace/fp4",
-          "quantization": "fp4",
-          "contextLength": 1048576,
-          "promptPerToken": 1.824e-7,
-          "completionPerToken": 0.0000110055,
-          "cacheReadPerToken": 1.8e-7,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 99.6742671009772,
           "status": 0
         },
         {
@@ -2614,7 +2614,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.84459984459984,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2629,8 +2629,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
+          "uptimeLast1d": 99.9198717948718,
+          "status": -2
         },
         {
           "provider": "Wafer",
@@ -2719,7 +2719,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.05825242718447,
+          "uptimeLast1d": 96.40718562874252,
           "status": 0
         },
         {
@@ -2749,7 +2749,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92957746478874,
           "status": 0
         },
         {
@@ -2764,7 +2764,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.48484848484848,
+          "uptimeLast1d": 99.75825946817083,
           "status": 0
         },
         {
@@ -2779,7 +2779,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 96.18257261410788,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2839,7 +2839,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.77300613496932,
           "status": 0
         },
         {
@@ -2884,7 +2884,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.82683982683983,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -2899,7 +2899,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.64788732394366,
           "status": 0
         },
         {
@@ -2929,8 +2929,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.57142857142858,
-          "status": 0
+          "uptimeLast1d": 97.27891156462584,
+          "status": -5
         },
         {
           "provider": "Fireworks",
@@ -2944,8 +2944,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 96.51741293532339,
-          "status": 0
+          "uptimeLast1d": 98.14814814814815,
+          "status": -5
         }
       ]
     },
@@ -2965,7 +2965,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         }
       ],
@@ -3012,7 +3012,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.56115107913669,
           "status": 0
         },
         {
@@ -3027,7 +3027,7 @@
           "discount": 0.38,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.91212653778558,
+          "uptimeLast1d": 99.25760950259837,
           "status": 0
         },
         {
@@ -3036,13 +3036,13 @@
           "tag": "morph/fp8",
           "quantization": "fp8",
           "contextLength": 1048576,
-          "promptPerToken": 0.000001306,
-          "completionPerToken": 0.00000855,
-          "cacheReadPerToken": 1.63e-7,
+          "promptPerToken": 0.000001375,
+          "completionPerToken": 0.000009,
+          "cacheReadPerToken": 1.72e-7,
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.92841803865426,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3072,7 +3072,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.01960784313727,
+          "uptimeLast1d": 95,
           "status": 0
         },
         {
@@ -3085,6 +3085,21 @@
           "completionPerToken": 0.00001,
           "cacheReadPerToken": 1.8e-7,
           "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 100,
+          "status": 0
+        },
+        {
+          "provider": "Io Net",
+          "name": "Io Net | moonshotai/kimi-k3.1-pro-20261023",
+          "tag": "io-net/fp4",
+          "quantization": "fp4",
+          "contextLength": 600000,
+          "promptPerToken": 0.00000176,
+          "completionPerToken": 0.0000096,
+          "cacheReadPerToken": 2.24e-7,
+          "discount": 0.2,
           "latencyLast30m": null,
           "throughputLast30m": null,
           "uptimeLast1d": 100,
@@ -3113,7 +3128,7 @@
           "contextLength": 1048576,
           "promptPerToken": 0.0000018,
           "completionPerToken": 0.000009,
-          "cacheReadPerToken": 2.17e-7,
+          "cacheReadPerToken": 2.27e-7,
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
@@ -3128,7 +3143,7 @@
           "contextLength": 1048576,
           "promptPerToken": 0.0000018,
           "completionPerToken": 0.000009,
-          "cacheReadPerToken": 2.17e-7,
+          "cacheReadPerToken": 2.27e-7,
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
@@ -3147,7 +3162,7 @@
           "discount": 0.05,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -3177,7 +3192,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.64603481624758,
+          "uptimeLast1d": 99.37646141855028,
           "status": 0
         },
         {
@@ -3207,7 +3222,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.9271137026239,
+          "uptimeLast1d": 99.30340557275542,
           "status": 0
         },
         {
@@ -3222,7 +3237,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 89.38294010889291,
+          "uptimeLast1d": 99.83235540653814,
           "status": 0
         },
         {
@@ -3237,8 +3252,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.44016794961512,
-          "status": 0
+          "uptimeLast1d": 98.64253393665159,
+          "status": -2
         },
         {
           "provider": "PrimaLabs",
@@ -3297,7 +3312,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.10874704491725,
+          "uptimeLast1d": 98.36065573770492,
           "status": 0
         },
         {
@@ -3313,21 +3328,6 @@
           "latencyLast30m": null,
           "throughputLast30m": null,
           "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
-          "provider": "Io Net",
-          "name": "Io Net | moonshotai/kimi-k3.1-pro-20261023",
-          "tag": "io-net/fp4",
-          "quantization": "fp4",
-          "contextLength": 1048320,
-          "promptPerToken": 0.0000022,
-          "completionPerToken": 0.000012,
-          "cacheReadPerToken": 2.8e-7,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 99.86910994764398,
           "status": 0
         },
         {
@@ -3357,7 +3357,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.42903752039152,
+          "uptimeLast1d": 99.3916349809886,
           "status": 0
         },
         {
@@ -3402,7 +3402,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.90403071017275,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3529,7 +3529,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.7080291970803,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3544,7 +3544,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93050729673384,
           "status": 0
         },
         {
@@ -3559,7 +3559,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.7431506849315,
+          "uptimeLast1d": 98.71175523349437,
           "status": 0
         },
         {
@@ -3574,7 +3574,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 96.61290322580646,
+          "uptimeLast1d": 99.89462592202318,
           "status": 0
         },
         {
@@ -3589,7 +3589,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 94.61883408071749,
+          "uptimeLast1d": 95.57069846678023,
           "status": 0
         },
         {
@@ -3604,7 +3604,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.91408934707904,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3619,7 +3619,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.84338292873923,
+          "uptimeLast1d": 99.9252615844544,
           "status": 0
         },
         {
@@ -3634,7 +3634,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.29824561403508,
           "status": 0
         },
         {
@@ -3664,7 +3664,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 85.71428571428571,
+          "uptimeLast1d": 100,
           "status": 0
         }
       ]
@@ -3685,7 +3685,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.58246346555325,
           "status": 0
         }
       ],
@@ -3702,7 +3702,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.65205288796103,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3717,7 +3717,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.15634218289085,
+          "uptimeLast1d": 99.83844911147011,
           "status": 0
         },
         {
@@ -3732,7 +3732,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.65277777777779,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3747,7 +3747,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.79166666666667,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -3762,7 +3762,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.72222222222223,
           "status": 0
         },
         {
@@ -3807,7 +3807,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.80988593155894,
           "status": 0
         },
         {
@@ -3882,8 +3882,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.81343283582089,
-          "status": -2
+          "uptimeLast1d": 99.24528301886792,
+          "status": 0
         },
         {
           "provider": "Fireworks",
@@ -3898,7 +3898,7 @@
           "latencyLast30m": null,
           "throughputLast30m": null,
           "uptimeLast1d": 0,
-          "status": 0
+          "status": -5
         },
         {
           "provider": "Amazon Bedrock",
@@ -3927,8 +3927,8 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
+          "uptimeLast1d": 99.85915492957747,
+          "status": -5
         },
         {
           "provider": "SiliconFlow",
@@ -3957,7 +3957,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 94.43099273607749,
+          "uptimeLast1d": 96.9521044992743,
           "status": 0
         },
         {
@@ -3972,7 +3972,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -3987,7 +3987,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.9275887038378,
           "status": 0
         },
         {
@@ -4002,7 +4002,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.32885906040269,
+          "uptimeLast1d": 99.73684210526315,
           "status": 0
         },
         {
@@ -4017,7 +4017,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         }
       ]
@@ -4038,7 +4038,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 95.90277777777779,
+          "uptimeLast1d": 95.97222222222223,
           "status": 0
         }
       ],
@@ -4055,7 +4055,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.58333333333333,
+          "uptimeLast1d": 98.40277777777777,
           "status": 0
         }
       ]
@@ -4093,7 +4093,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.50946040644709,
           "status": 0
         },
         {
@@ -4108,7 +4108,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.93050729673384,
+          "uptimeLast1d": 98.66102889358703,
           "status": 0
         },
         {
@@ -4123,7 +4123,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.86033519553072,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4138,7 +4138,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.61111111111111,
+          "uptimeLast1d": 99.09722222222223,
           "status": 0
         },
         {
@@ -4213,7 +4213,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.2532751091703,
           "status": 0
         },
         {
@@ -4228,7 +4228,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.04129793510324,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4258,7 +4258,7 @@
           "discount": 0.65,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.91909385113269,
+          "uptimeLast1d": 97.93103448275862,
           "status": 0
         },
         {
@@ -4273,7 +4273,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 91.7037037037037,
+          "uptimeLast1d": 92.89493575207861,
           "status": -2
         },
         {
@@ -4288,7 +4288,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.78976874562018,
+          "uptimeLast1d": 99.63547995139733,
           "status": 0
         },
         {
@@ -4297,9 +4297,9 @@
           "tag": "primeintellect/fp8",
           "quantization": "fp8",
           "contextLength": 262144,
-          "promptPerToken": 2.37e-7,
-          "completionPerToken": 0.000002174,
-          "cacheReadPerToken": 4.9e-8,
+          "promptPerToken": 2.4e-7,
+          "completionPerToken": 0.0000022,
+          "cacheReadPerToken": 5e-8,
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
@@ -4322,21 +4322,6 @@
           "status": 0
         },
         {
-          "provider": "Tenstorrent",
-          "name": "Tenstorrent | qwen/qwen3.8-27b-20260814",
-          "tag": "tenstorrent/fast",
-          "quantization": "fp8",
-          "contextLength": 262144,
-          "promptPerToken": 3e-7,
-          "completionPerToken": 0.000002,
-          "cacheReadPerToken": 1e-7,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 94.56521739130434,
-          "status": 0
-        },
-        {
           "provider": "CoreWeave",
           "name": "CoreWeave | qwen/qwen3.8-27b-20260814",
           "tag": "coreweave/fp8",
@@ -4348,7 +4333,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.23534409515717,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4363,7 +4348,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 85,
+          "uptimeLast1d": 90.32258064516128,
           "status": 0
         },
         {
@@ -4378,7 +4363,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.83154819863681,
           "status": 0
         },
         {
@@ -4459,7 +4444,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.84520123839009,
           "status": 0
         }
       ],
@@ -4476,7 +4461,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.73591549295774,
+          "uptimeLast1d": 99.58540630182421,
           "status": 0
         },
         {
@@ -4542,7 +4527,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 62.06896551724138,
+          "uptimeLast1d": 98.47161572052401,
           "status": 0
         }
       ],
@@ -4559,7 +4544,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.8166819431714,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4589,7 +4574,7 @@
           "discount": 0.05,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93045897079277,
           "status": 0
         },
         {
@@ -4604,7 +4589,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.91111111111111,
+          "uptimeLast1d": 99.92295839753467,
           "status": 0
         },
         {
@@ -4619,7 +4604,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.8798076923077,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4670,7 +4655,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.9302649930265,
+          "uptimeLast1d": 99.4927536231884,
           "status": 0
         }
       ],
@@ -4706,6 +4691,21 @@
           "status": 0
         },
         {
+          "provider": "Baidu",
+          "name": "Baidu | z-ai/glm-5.2-20260616",
+          "tag": "baidu/fp8",
+          "quantization": "fp8",
+          "contextLength": 1048576,
+          "promptPerToken": 1.89e-7,
+          "completionPerToken": 5.94e-7,
+          "cacheReadPerToken": 3.51e-8,
+          "discount": 0.865,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 100,
+          "status": 0
+        },
+        {
           "provider": "Wafer",
           "name": "Wafer | z-ai/glm-5.2-20260616",
           "tag": "wafer",
@@ -4715,6 +4715,21 @@
           "completionPerToken": 0.000008,
           "cacheReadPerToken": 1.8e-7,
           "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 100,
+          "status": 0
+        },
+        {
+          "provider": "StreamLake",
+          "name": "StreamLake | z-ai/glm-5.2-20260616",
+          "tag": "streamlake/fp8",
+          "quantization": "fp8",
+          "contextLength": 1024000,
+          "promptPerToken": 2.8e-7,
+          "completionPerToken": 8.8e-7,
+          "cacheReadPerToken": 5.2e-8,
+          "discount": 0.8,
           "latencyLast30m": null,
           "throughputLast30m": null,
           "uptimeLast1d": 100,
@@ -4736,36 +4751,6 @@
           "status": 0
         },
         {
-          "provider": "Baidu",
-          "name": "Baidu | z-ai/glm-5.2-20260616",
-          "tag": "baidu/fp8",
-          "quantization": "fp8",
-          "contextLength": 1048576,
-          "promptPerToken": 5.292e-7,
-          "completionPerToken": 0.0000016632,
-          "cacheReadPerToken": 9.828e-8,
-          "discount": 0.622,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
-          "provider": "StreamLake",
-          "name": "StreamLake | z-ai/glm-5.2-20260616",
-          "tag": "streamlake/fp8",
-          "quantization": "fp8",
-          "contextLength": 1024000,
-          "promptPerToken": 5.306e-7,
-          "completionPerToken": 0.0000016676,
-          "cacheReadPerToken": 9.854e-8,
-          "discount": 0.621,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
           "provider": "DeepInfra",
           "name": "DeepInfra | z-ai/glm-5.2-20260616",
           "tag": "deepinfra/fp4",
@@ -4777,7 +4762,7 @@
           "discount": 0.25,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.38028169014085,
+          "uptimeLast1d": 99.35714285714286,
           "status": 0
         },
         {
@@ -4792,7 +4777,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.72222222222223,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4807,7 +4792,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92779783393502,
           "status": 0
         },
         {
@@ -4822,7 +4807,7 @@
           "discount": 0.5,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.72222222222223,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4837,7 +4822,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.76019184652279,
           "status": 0
         },
         {
@@ -4852,7 +4837,22 @@
           "discount": 0.45,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.8062015503876,
+          "uptimeLast1d": 99.67707212055974,
+          "status": 0
+        },
+        {
+          "provider": "Featherless",
+          "name": "Featherless | z-ai/glm-5.2-20260616",
+          "tag": "featherless",
+          "quantization": "unknown",
+          "contextLength": 262144,
+          "promptPerToken": 8.4e-7,
+          "completionPerToken": 0.00000264,
+          "cacheReadPerToken": 1.56e-7,
+          "discount": 0.4,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -4867,7 +4867,7 @@
           "discount": 0.25,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.34254143646409,
+          "uptimeLast1d": 98.98989898989899,
           "status": 0
         },
         {
@@ -4901,21 +4901,6 @@
           "status": 0
         },
         {
-          "provider": "Featherless",
-          "name": "Featherless | z-ai/glm-5.2-20260616",
-          "tag": "featherless",
-          "quantization": "unknown",
-          "contextLength": 262144,
-          "promptPerToken": 0.0000014,
-          "completionPerToken": 0.0000044,
-          "cacheReadPerToken": 2.6e-7,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
           "provider": "Mistral",
           "name": "Mistral | z-ai/glm-5.2-20260616",
           "tag": "mistral/zdr",
@@ -4927,7 +4912,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.84169884169884,
+          "uptimeLast1d": 99.70631424375918,
           "status": 0
         },
         {
@@ -4957,7 +4942,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -5047,7 +5032,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.32584269662922,
+          "uptimeLast1d": 97.96747967479675,
           "status": 0
         },
         {
@@ -5130,7 +5115,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         },
         {
@@ -5190,7 +5175,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.86043265875784,
           "status": 0
         },
         {
@@ -5254,21 +5239,6 @@
           "status": 0
         },
         {
-          "provider": "Decart",
-          "name": "Decart | z-ai/glm-5.3-20260816",
-          "tag": "decart/fp4",
-          "quantization": "fp4",
-          "contextLength": 1048576,
-          "promptPerToken": 5.6e-7,
-          "completionPerToken": 0.00000181,
-          "cacheReadPerToken": 1e-7,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
           "provider": "DeepInfra",
           "name": "DeepInfra | z-ai/glm-5.3-20260816",
           "tag": "deepinfra/fp4",
@@ -5280,7 +5250,7 @@
           "discount": 0.375,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.64763918252291,
+          "uptimeLast1d": 99.5,
           "status": 0
         },
         {
@@ -5310,7 +5280,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.352983465133,
+          "uptimeLast1d": 99.5042492917847,
           "status": 0
         },
         {
@@ -5325,8 +5295,23 @@
           "discount": 0.55,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 98.61111111111111,
+          "uptimeLast1d": 96.37883008356546,
           "status": 0
+        },
+        {
+          "provider": "Decart",
+          "name": "Decart | z-ai/glm-5.3-20260816",
+          "tag": "decart/fp4",
+          "quantization": "fp4",
+          "contextLength": 1048576,
+          "promptPerToken": 6.8e-7,
+          "completionPerToken": 0.00000219,
+          "cacheReadPerToken": 1.2e-7,
+          "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 99.4535519125683,
+          "status": -2
         },
         {
           "provider": "SiliconFlow",
@@ -5340,7 +5325,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.37388193202146,
+          "uptimeLast1d": 99.89429175475686,
           "status": 0
         },
         {
@@ -5355,7 +5340,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 97.05882352941177,
           "status": 0
         },
         {
@@ -5370,7 +5355,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.12087912087912,
+          "uptimeLast1d": 99.47643979057592,
           "status": 0
         },
         {
@@ -5385,7 +5370,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.65277777777779,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -5401,6 +5386,21 @@
           "latencyLast30m": null,
           "throughputLast30m": null,
           "uptimeLast1d": null,
+          "status": 0
+        },
+        {
+          "provider": "Krea",
+          "name": "Krea | z-ai/glm-5.3-20260816",
+          "tag": "krea/fp4",
+          "quantization": "fp4",
+          "contextLength": 1048576,
+          "promptPerToken": 8.3e-7,
+          "completionPerToken": 0.00000262,
+          "cacheReadPerToken": 1.5e-7,
+          "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 99.77678571428571,
           "status": 0
         },
         {
@@ -5430,7 +5430,22 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.93050729673384,
+          "uptimeLast1d": 99.9302649930265,
+          "status": 0
+        },
+        {
+          "provider": "Morph",
+          "name": "Morph | z-ai/glm-5.3-20260816",
+          "tag": "morph/fp8",
+          "quantization": "fp8",
+          "contextLength": 1048576,
+          "promptPerToken": 0.000001024,
+          "completionPerToken": 0.000004777,
+          "cacheReadPerToken": 2.07e-7,
+          "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -5449,21 +5464,6 @@
           "status": 0
         },
         {
-          "provider": "Morph",
-          "name": "Morph | z-ai/glm-5.3-20260816",
-          "tag": "morph/fp8",
-          "quantization": "fp8",
-          "contextLength": 1048576,
-          "promptPerToken": 0.000001053,
-          "completionPerToken": 0.000004915,
-          "cacheReadPerToken": 2.13e-7,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
           "provider": "River",
           "name": "River | z-ai/glm-5.3-20260816",
           "tag": "river",
@@ -5475,7 +5475,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 95.6989247311828,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -5490,7 +5490,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         },
         {
@@ -5565,8 +5565,8 @@
           "discount": 0.5,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
+          "uptimeLast1d": 96.484375,
+          "status": -5
         },
         {
           "provider": "Mistral",
@@ -5580,7 +5580,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.75328947368422,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -5610,8 +5610,8 @@
           "discount": 0.2,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.59183673469387,
-          "status": -2
+          "uptimeLast1d": 100,
+          "status": 0
         },
         {
           "provider": "Together",
@@ -5685,7 +5685,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.55423476968797,
+          "uptimeLast1d": 99.47712418300654,
           "status": 0
         },
         {
@@ -5715,7 +5715,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.78813559322035,
+          "uptimeLast1d": 99.21996879875195,
           "status": 0
         },
         {
@@ -5730,7 +5730,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.92852037169406,
+          "uptimeLast1d": 99.92695398100804,
           "status": 0
         },
         {
@@ -5775,7 +5775,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92816091954023,
           "status": 0
         },
         {
@@ -5820,7 +5820,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92138364779875,
           "status": 0
         },
         {
@@ -5871,7 +5871,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.73118279569893,
           "status": 0
         }
       ],
@@ -5888,7 +5888,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 94.29037520391516,
           "status": 0
         },
         {
@@ -5918,7 +5918,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         },
         {
@@ -5948,7 +5948,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 97.07317073170731,
+          "uptimeLast1d": 96.74185463659147,
           "status": 0
         },
         {
@@ -5978,22 +5978,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
-          "status": 0
-        },
-        {
-          "provider": "Tenstorrent",
-          "name": "Tenstorrent | z-ai/glm-5.3-flash-20260826",
-          "tag": "tenstorrent/fp8",
-          "quantization": "fp8",
-          "contextLength": 262000,
-          "promptPerToken": 7.5e-8,
-          "completionPerToken": 2.5e-7,
-          "cacheReadPerToken": 1.5e-8,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.57142857142858,
           "status": 0
         },
         {
@@ -6008,7 +5993,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.79166666666667,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -6023,8 +6008,8 @@
           "discount": 0.44,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 97.83972125435541,
-          "status": -2
+          "uptimeLast1d": 89.4773519163763,
+          "status": 0
         },
         {
           "provider": "StreamLake",
@@ -6038,7 +6023,7 @@
           "discount": 0.41,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.44444444444444,
+          "uptimeLast1d": 98.05555555555556,
           "status": 0
         },
         {
@@ -6068,22 +6053,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.53703703703704,
-          "status": 0
-        },
-        {
-          "provider": "Morph",
-          "name": "Morph | z-ai/glm-5.3-flash-20260826",
-          "tag": "morph/fp8",
-          "quantization": "fp8",
-          "contextLength": 1048576,
-          "promptPerToken": 1.05e-7,
-          "completionPerToken": 3.04e-7,
-          "cacheReadPerToken": 5.3e-8,
-          "discount": 0,
-          "latencyLast30m": null,
-          "throughputLast30m": null,
-          "uptimeLast1d": 98.88579387186628,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -6098,7 +6068,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.65229485396384,
+          "uptimeLast1d": 99.92987377279103,
           "status": 0
         },
         {
@@ -6173,7 +6143,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.79166666666667,
+          "uptimeLast1d": 99.86111111111111,
           "status": 0
         },
         {
@@ -6188,7 +6158,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.85549132947978,
           "status": 0
         },
         {
@@ -6203,7 +6173,22 @@
           "discount": 0.2,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.92743105950653,
+          "uptimeLast1d": 100,
+          "status": 0
+        },
+        {
+          "provider": "Morph",
+          "name": "Morph | z-ai/glm-5.3-flash-20260826",
+          "tag": "morph/fp8",
+          "quantization": "fp8",
+          "contextLength": 1048576,
+          "promptPerToken": 1.24e-7,
+          "completionPerToken": 3.58e-7,
+          "cacheReadPerToken": 6.2e-8,
+          "discount": 0,
+          "latencyLast30m": null,
+          "throughputLast30m": null,
+          "uptimeLast1d": 99.43222143364088,
           "status": 0
         },
         {
@@ -6278,7 +6263,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.92987377279103,
           "status": 0
         },
         {
@@ -6293,7 +6278,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 98.50746268656717,
           "status": 0
         },
         {
@@ -6323,7 +6308,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.85855728429985,
           "status": 0
         },
         {
@@ -6338,7 +6323,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 99.93055555555556,
+          "uptimeLast1d": 100,
           "status": 0
         },
         {
@@ -6353,7 +6338,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.93055555555556,
           "status": 0
         },
         {
@@ -6428,7 +6413,7 @@
           "discount": 0,
           "latencyLast30m": null,
           "throughputLast30m": null,
-          "uptimeLast1d": 100,
+          "uptimeLast1d": 99.54337899543378,
           "status": 0
         },
         {
@@ -6815,6 +6800,112 @@
     },
     {
       "retrievedAt": "2026-11-27T17:01:53.975Z",
+      "modelCount": 20,
+      "prices": [
+        {
+          "id": "deepseek/deepseek-v4-flash-0731",
+          "promptPerToken": 1.4e-7,
+          "completionPerToken": 2.8e-7
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "promptPerToken": 0.00000132,
+          "completionPerToken": 0.00000396
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "promptPerToken": 2.4e-7,
+          "completionPerToken": 9.6e-7
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "promptPerToken": 1.8e-7,
+          "completionPerToken": 7.2e-7
+        },
+        {
+          "id": "google/gemma-3-27b-it",
+          "promptPerToken": 1e-7,
+          "completionPerToken": 3e-7
+        },
+        {
+          "id": "meta/muse-spark-open",
+          "promptPerToken": 0.00000125,
+          "completionPerToken": 0.00000425
+        },
+        {
+          "id": "minimax/minimax-m3.1-flash",
+          "promptPerToken": 1.5e-7,
+          "completionPerToken": 6e-7
+        },
+        {
+          "id": "moonshotai/kimi-k3",
+          "promptPerToken": 0.000003,
+          "completionPerToken": 0.000015
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "promptPerToken": 0.000002,
+          "completionPerToken": 0.00001
+        },
+        {
+          "id": "nousresearch/hermes-4-405b",
+          "promptPerToken": 0.000001,
+          "completionPerToken": 0.000003
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-30b-a3b",
+          "promptPerToken": 6e-8,
+          "completionPerToken": 2.4e-7
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl",
+          "promptPerToken": 3e-7,
+          "completionPerToken": 9e-7
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "promptPerToken": 1.5e-7,
+          "completionPerToken": 6e-7
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-instruct-2507",
+          "promptPerToken": 1e-7,
+          "completionPerToken": 3e-7
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "promptPerToken": 4.5e-7,
+          "completionPerToken": 0.000003
+        },
+        {
+          "id": "reflection/beam-1.0-501b-a23b",
+          "promptPerToken": 2.5e-7,
+          "completionPerToken": 0.000001
+        },
+        {
+          "id": "thinkingmachines/inkling-2-small",
+          "promptPerToken": 3e-7,
+          "completionPerToken": 0.000001
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "promptPerToken": 0.0000014,
+          "completionPerToken": 0.0000044
+        },
+        {
+          "id": "z-ai/glm-5.3",
+          "promptPerToken": 0.0000014,
+          "completionPerToken": 0.0000044
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "promptPerToken": 1.5e-7,
+          "completionPerToken": 5e-7
+        }
+      ]
+    },
+    {
+      "retrievedAt": "2026-11-28T15:52:40.256Z",
       "modelCount": 20,
       "prices": [
         {
