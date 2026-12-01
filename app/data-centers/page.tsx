@@ -13,7 +13,7 @@ export default function DataCentersPage() {
         <h1 className="text-3xl font-semibold text-accent">Data centers</h1>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
           Sites named by Nebius in shareholder letters, the March 5, 2025 capacity post, the
-          November 12, 2025 prospectus supplement, or the live AI Cloud regions document.
+          November 12, 2025 prospectus supplement, the live AI Cloud regions document, or NVIDIA’s November 30, 2026 Israel announcement.
           Each site splits megawatts into contracted or planned, operational, and energized.
           A blank cell means that category was not disclosed for that site. Secondary catalogs
           are not used. Site-level planned figures may overlap portfolio announcements (for example Finland&apos;s unnamed 310 MW project); do not sum them into operational or contracted fleet capacity. Regional map pins are not necessarily verified facility coordinates.
@@ -98,13 +98,13 @@ export default function DataCentersPage() {
   );
 }
 
-function Mw({ cell }: { cell: { value: number | null; source: string; note: string } }) {
+function Mw({ cell }: { cell: { value: number | null; label?: string; source: string; note: string } }) {
   return (
     <td className="px-3 py-3 align-top text-sm">
       {cell.value == null ? (
         <span className="text-amber">Not disclosed</span>
       ) : (
-        <SourceA source={cell.source} sources={centers.sources}>{cell.value.toLocaleString("en-US")} MW</SourceA>
+        <SourceA source={cell.source} sources={centers.sources}>{cell.label?.startsWith(">") ? cell.label : `${cell.value.toLocaleString("en-US")} MW`}</SourceA>
       )}
       <span className="mt-1 block text-xs text-muted">{cell.note}</span>
     </td>

@@ -2,6 +2,92 @@
   "asOf": "2026-12-01",
   "items": [
     {
+      "id": "israel-contracted-200mw-nvidia",
+      "date": "2026-12-01",
+      "dateLabel": "Reviewed Dec 1 · announced Nov 30, 2026",
+      "category": "Earnings & capacity",
+      "status": "NVIDIA primary-source confirmation",
+      "impact": "Positive",
+      "title": "NVIDIA confirms more than 200 MW of Nebius contracted capacity in Israel",
+      "summary": "Nebius is deploying tens of thousands of Blackwell and Rubin GPUs with Quantum-X800 InfiniBand. NVIDIA identifies more than 200 MW contracted to Nebius in Israel. The separate 200,000-plus GPU figure covers four providers together, with phased deployment through 2030; it is not Nebius alone.",
+      "why": "Our view: this strengthens the regional AI infrastructure thesis and makes the local expansion pipeline more concrete.",
+      "watch": "Contracted capacity is not operating capacity. Site schedules, power delivery, utilization and returns still determine monetization. This is a country aggregate: do not add it to Israeli site figures or assume it is incremental to global guidance.",
+      "sources": [
+        {
+          "label": "NVIDIA Israel announcement · Nov 30",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout"
+        }
+      ]
+    },
+    {
+      "id": "nemotron-4-super-nvidia-dec2026",
+      "date": "2026-12-01",
+      "category": "Product & ecosystem",
+      "status": "NVIDIA announcement / Nebius implication inferred",
+      "impact": "Positive",
+      "title": "Nemotron 4 Super expands the enterprise agent opportunity for Nebius",
+      "summary": "NVIDIA announced Nemotron 4 Super for early 2027, followed by Ultra and Lightning. NVIDIA claims up to 5× higher throughput across selected coding, math and multilingual benchmarks. Nebius already offers Nemotron 3 Super through Token Factory; the new announcement does not confirm Nemotron 4 availability on Nebius.",
+      "why": "Our view: more capable open models could drive enterprise inference and customization on Nebius. Better efficiency may improve serving economics and broaden adoption.",
+      "watch": "Track a Nebius launch, production benchmarks, paid usage and margins. Higher throughput also reduces compute per task; demand growth must offset that efficiency. This is neither an exclusive partnership nor a disclosed new customer contract.",
+      "sources": [
+        {
+          "label": "NVIDIA Nemotron 4 announcement · Dec 1",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+        },
+        {
+          "label": "Existing Nemotron 3 Super on Token Factory",
+          "url": "https://nebius.com/blog/posts/nemotron3-super-now-available"
+        }
+      ]
+    },
+    {
+      "id": "bofa-credit-conference-dec2026",
+      "date": "2026-12-01",
+      "category": "Financing",
+      "status": "AI-generated conference summary / prior guidance corroborated",
+      "impact": "Mixed",
+      "title": "BofA conference: financing the 2027 capacity ramp remains central",
+      "summary": "A Quartr AI-generated summary of today’s BofA fireside chat emphasizes customer prepayments, repeatable asset-backed financing and balance-sheet resources. It also highlights longer customer commitments, owned-capacity growth and the end-2027 pre-tax breakeven target. The full conference transcript has not been independently reviewed here.",
+      "why": "Our view: funding visibility matters alongside demand. As prior context, the Q3 shareholder letter forecast prepayments and financing against existing investment-grade contracts covering 75–85% of $40–45B in 2027 CapEx. These figures predate the conference and are not presented as new guidance.",
+      "watch": "Compare the replay with the summary. Track financing close dates, cost, dilution, delivery milestones and the remaining funding requirement. Pre-tax breakeven does not mean positive free cash flow after growth CapEx.",
+      "sources": [
+        {
+          "label": "Quartr AI conference summary · Dec 1",
+          "url": "https://www.tradingview.com/news/urn:summary_document_transcript:quartr.com:4972085:0-nbis-prepayments-and-asset-backed-financing-support-2027-expansion-and-end-2027-break-even/"
+        },
+        {
+          "label": "BofA official webcast / replay",
+          "url": "https://kvgo.com/2026-leveraged-finance-conference/nebius-group-nv-december"
+        },
+        {
+          "label": "Nebius Q3 shareholder letter · prior funding outlook",
+          "url": "https://assets.nebius.com/assets/24c6bfb3-c90e-4076-9fe9-c2ab736b51ec/Nebius-SHL-2026-Q3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ubs-conference-dec2026-preview",
+      "date": "2026-12-01",
+      "dateLabel": "Preview · event Dec 2, 2026, 12:15 PM ET",
+      "category": "Investor events",
+      "status": "Upcoming / no conference remarks yet",
+      "impact": "Mixed",
+      "title": "UBS conference tomorrow: watch delivery, financing and enterprise inference",
+      "summary": "Nebius’s UBS Global Technology and AI fireside chat is scheduled for December 2 at 12:15 PM ET. Today’s BofA Credit Conference was scheduled for 8:50 AM ET. Nebius links both webcasts and replays through its investor hub.",
+      "why": "Our research agenda: seek more detail on Israel’s contracted capacity, owned-site delivery, funding and conversion of enterprise demand into paid inference.",
+      "watch": "This is a preview, not a UBS recap. No UBS remarks, analyst rating change or price target are attributed to tomorrow’s event.",
+      "sources": [
+        {
+          "label": "Nebius official conference schedule",
+          "url": "https://nebius.com/newsroom/nebius-to-participate-in-upcoming-investor-conferences-2026"
+        },
+        {
+          "label": "Investor hub · webcasts and replays",
+          "url": "https://nebius.com/investor-hub"
+        }
+      ]
+    },
+    {
       "id": "enterprise-channel-conversion-dec2026",
       "date": "2026-12-01",
       "category": "Customer signal",
