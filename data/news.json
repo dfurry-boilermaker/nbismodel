@@ -1,6 +1,31 @@
 {
-  "asOf": "2026-11-26",
+  "asOf": "2026-12-01",
   "items": [
+    {
+      "id": "enterprise-channel-conversion-dec2026",
+      "date": "2026-12-01",
+      "category": "Customer signal",
+      "status": "Company announcement / partner context corroborated",
+      "impact": "Positive",
+      "title": "Enterprise distribution converts into GPU capacity agreements",
+      "summary": "Nebius disclosed a multiyear B300 agreement for an unnamed investment firm via CDW and TD SYNNEX, a GB300 NVL72 arrangement for a stealth AI company via CDW, and B300 compute and storage for a robotics model developer via WWT. TD SYNNEX separately agreed to use Nebius for its own robotics testing and development.",
+      "why": "Concrete channel-led customer wins support diversification and lower procurement friction. TD SYNNEX previously confirmed dedicated B300 capacity in April; the December disclosure adds evidence of downstream adoption.",
+      "watch": "Customer identities, contract values, incremental capacity and revenue timing are undisclosed. Delayed or cancelled deployments, weak repeat orders, or evidence that deals merely allocate previously booked capacity would weaken the incremental growth thesis. Do not double-count distributor reservations.",
+      "sources": [
+        {
+          "label": "Nebius announcement · Dec 1",
+          "url": "https://nebius.com/newsroom/nebius-expands-enterprise-access-to-its-ai-cloud-through-global-partner-ecosystem"
+        },
+        {
+          "label": "StreetInsider coverage · Dec 1",
+          "url": "https://www.streetinsider.com/Corporate%2BNews/Nebius%2Bexpands%2BAI%2Bcloud%2Bpartner%2Bnetwork%2Bfor%2Benterprise%2Baccess/27416739.html"
+        },
+        {
+          "label": "TD SYNNEX announcement · Apr 16",
+          "url": "https://news.tdsynnex.com/news/td-synnex-expands-ai-infrastructure-as-a-service-portfolio-with-dedicated-nvidia-hgx-b300-clusters-on-nebius-ai-cloud/"
+        }
+      ]
+    },
     {
       "id": "openrouter-888b",
       "date": "2026-11-26",
