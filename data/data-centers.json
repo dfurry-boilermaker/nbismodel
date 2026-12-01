@@ -182,6 +182,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
       "title": "Unaudited financial statements, Exhibit 99.2 to the November 12, 2026 Form 6-K",
       "date": "2026-11-12"
+    },
+    "nvidia-israel-2026-11-30": {
+      "id": "nvidia-israel-2026-11-30",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+      "title": "NVIDIA: Israel AI infrastructure buildout",
+      "date": "2026-11-30"
     }
   },
   "sites": [
@@ -613,22 +619,23 @@
       "cloudRegions": [
         "me-west1"
       ],
-      "capacity": "Not disclosed.",
-      "dates": "Announced in the Q2 2025 letter for later in 2025. Counted among new sites in the Q4 2025 letter.",
+      "capacity": "More than 200 MW contracted across Israel, per NVIDIA on November 30, 2026. Operating and energized MW remain undisclosed.",
+      "dates": "Announced in the Q2 2025 letter for later in 2025. Counted among new sites in the Q4 2025 letter. NVIDIA confirmed the country-level contracted capacity on November 30, 2026; individual delivery dates were not specified.",
       "pin": null,
       "scenes": [],
       "sources": [
         "shl-q2-2025",
         "shl-q4-2025",
-        "regions"
+        "regions",
+        "nvidia-israel-2026-11-30"
       ],
-      "notes": "",
+      "notes": "Country-level aggregate. Contracted MW do not establish operational or energized MW.",
       "mw": {
         "contractedOrPlanned": {
-          "value": null,
-          "label": "Not disclosed",
-          "source": "shl-q2-2025",
-          "note": "Not disclosed for this site."
+          "value": 200,
+          "label": ">200 MW",
+          "source": "nvidia-israel-2026-11-30",
+          "note": "More than 200 MW; 200 is a lower bound, not an exact total. Country aggregate; do not add Israeli site announcements again."
         },
         "operational": {
           "value": null,
