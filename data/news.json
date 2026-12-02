@@ -1,6 +1,32 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "items": [
+    {
+      "id": "rubin-agentx-inference-dec2026",
+      "date": "2026-12-02",
+      "dateLabel": "Reviewed Dec 2 · published Dec 1, 2026",
+      "category": "Technical moat",
+      "status": "Company-measured benchmark / independent baseline context",
+      "impact": "Positive",
+      "title": "Nebius reports 12.6× inference throughput per provisioned MW on Rubin",
+      "summary": "Nebius reports a 12.6× gain versus the published GB200 frontier at matched P90 generation speed near 228 tokens/s/user on AgentX, using its tuned Kimi K3.1 Pro stack. A separate low-concurrency run reached 1,062 tokens/s/user. The Rubin measurements are company-run, not independently reproduced.",
+      "why": "Higher throughput within a fixed power envelope could improve Token Factory capacity economics and responsiveness for coding agents. The result combines hardware generation and serving optimizations, not an isolated Nebius software advantage.",
+      "watch": "The comparison uses interpolated curves and provisioned rather than measured power; throughput includes cached prompt tokens. Track independent replication, model quality, actual utilization, pricing and total cost per token. Peer convergence or weaker production economics would undermine the moat thesis; do not extrapolate the ratio to revenue or margins.",
+      "sources": [
+        {
+          "label": "Nebius engineering results · Dec 1",
+          "url": "https://nebius.com/blog/posts/nebius-achieves-nvidia-vera-rubin"
+        },
+        {
+          "label": "SemiAnalysis AgentX benchmark context",
+          "url": "https://newsletter.semianalysis.com/p/vera-rubin-nvl72-agentic-inference"
+        },
+        {
+          "label": "Independent analysis of operating-point sensitivity",
+          "url": "https://newruntime.com/analysis/research-rubin-beats-gb300-by-about-2x-per-dollar-on-agentic-serving-not-the-30x-to-67x/"
+        }
+      ]
+    },
     {
       "id": "israel-contracted-200mw-nvidia",
       "date": "2026-12-01",
