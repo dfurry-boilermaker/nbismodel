@@ -1,3 +1,4 @@
+import { ScenarioVisuals } from "@/components/model-visuals";
 import { DcfModel } from "@/components/dcf-model";
 import { VolModel } from "@/components/vol-model";
 import { MODEL_VERSION, REFERENCE_CLOSE } from "@/lib/dcf";
@@ -19,6 +20,7 @@ export default function ModelsPage() {
           shares. {REFERENCE_CLOSE.label}
         </p>
       </header>
+      <ScenarioVisuals />
       <section id="capital-efficiency" className="space-y-3 scroll-mt-20">
         <h2 className="text-xl font-medium">Capital efficiency and GPU economics</h2>
         <CapitalEfficiency history={historicalCapitalEfficiency(financials.quarters)} />
