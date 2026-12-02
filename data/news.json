@@ -2,6 +2,50 @@
   "asOf": "2026-12-02",
   "items": [
     {
+      "id": "recursive-flint-production-nov2026",
+      "date": "2026-12-02",
+      "dateLabel": "Reviewed Dec 2 · announced Nov 25, 2026",
+      "category": "Customer signal",
+      "status": "Company case study / archived X post",
+      "impact": "Positive",
+      "title": "Recursive deploys Flint on dedicated Token Factory endpoint",
+      "summary": "Nebius reports 2.26 million requests in the first 113 hours of production on a dedicated 16-GPU US endpoint, with performance targets met in every measured hour and 99.995% of requests free of server-side errors. Measurements are provider-reported.",
+      "why": "Custom-weight integration and dedicated production serving demonstrate a managed inference use case beyond GPU rental.",
+      "watch": "Commercial terms and sustained paid usage are undisclosed. Migration, weak repeat usage or failure to expand would weaken the thesis.",
+      "sources": [
+        {
+          "label": "Original X post",
+          "url": "https://x.com/nebiustf/status/2125655724629868628"
+        },
+        {
+          "label": "Archived company case study",
+          "url": "https://www.nitter.cf/nebiustf/article/2125654160448041059"
+        },
+        {
+          "label": "Customer Atlas source index",
+          "url": "https://nebiusatlas.com/customers/recursive/sources"
+        }
+      ]
+    },
+    {
+      "id": "openrouter-routing-decline-dec2026",
+      "date": "2026-12-02",
+      "dateLabel": "Data through Dec 1, 2026",
+      "category": "Inference telemetry",
+      "status": "Independent telemetry / cause unconfirmed",
+      "impact": "Negative",
+      "title": "OpenRouter traffic and estimated billings retreat sharply",
+      "summary": "Vantage historical series shows 237.5B tokens on Dec 1 versus 661.3B on Nov 30, down 64.1%; estimated gross billings fell from $112.4K to $49.6K and share from 1.6% to 0.6%. The dashboard headline observed count is separately 245.9B; comparisons use the consistent historical table.",
+      "why": "The reversal highlights routing concentration and volatility in a measurable inference distribution channel.",
+      "watch": "A sustained rebound or historical data revision would weaken the adverse signal. One day does not establish churn, total Token Factory revenue or margin deterioration.",
+      "sources": [
+        {
+          "label": "Vantage cache-adjusted provider history",
+          "url": "https://routers.vantage.sh/providers/nebius?pricing=cache"
+        }
+      ]
+    },
+    {
       "id": "nvidia-congressional-scrutiny-dec2026",
       "date": "2026-12-02",
       "dateLabel": "Dec 1–2, 2026",
