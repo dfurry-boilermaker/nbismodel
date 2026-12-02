@@ -29,21 +29,22 @@ export default function HomePage() {
         <span className="crosshair crosshair-tl" aria-hidden="true" /><span className="crosshair crosshair-tr" aria-hidden="true" />
         <span className="crosshair crosshair-bl" aria-hidden="true" /><span className="crosshair crosshair-br" aria-hidden="true" />
         <Orbit />
-        <div className="eyebrow mb-0">/ NBIS · Independent investment research</div>
+        <div className="eyebrow mb-0">/ NBIS · Educational scenario model</div>
         <h1 id="overview-title" className="hero-heading">Behind the<br /><span>Nebius <PixelWord /></span></h1>
         <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div className="min-w-0 space-y-4">
             <h2 className="text-2xl sm:text-3xl">The next AI hyperscaler is being built.</h2>
-            <p className="text-lg leading-relaxed text-muted">Investment thesis: Nebius is evolving from GPU infrastructure into a full-stack AI cloud. Sovereign AI distribution through Palantir, rapidly growing managed inference and customer-funded capacity create a compelling long-duration opportunity. Delivery, capital efficiency and dilution remain the key underwriting risks.</p>
+            <p className="text-lg leading-relaxed text-muted">Worked example: the cases follow Nebius as GPU infrastructure, managed inference and a Palantir distribution relationship are entered in the same arithmetic. Delivery, capital efficiency and dilution are the sensitivities the model is built to show. This is a teaching exercise, not a recommendation.</p>
             <div className="hero-actions">
               <Link className="pill-link" href="/models">Explore the valuation <span aria-hidden="true">↗</span></Link>
               <Link className="pill-link" href="/financials">Reported results <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
           <article className="min-w-0 border border-line bg-panel p-4 sm:p-6">
-            <div className="section-label"><span>/ 12-month price target</span><span>Base case · Bullish view</span></div>
+            <div className="section-label"><span>/ 12-month scenario output</span><span>Base scenario</span></div>
             <div className="mt-4 break-words font-mono text-5xl tracking-tight text-foreground sm:text-6xl">{dollars(baseTarget.target)}</div>
-            <p className={`mt-2 font-mono text-lg ${targetReturn >= 0 ? "text-good" : "text-bad"}`}>{targetReturn >= 0 ? "+" : ""}{targetReturn.toFixed(1)}% implied price change</p>
+            <p className="mt-2 text-sm text-muted">Educational scenario arithmetic. Not a price target, a rating, or a recommendation.</p>
+            <p className={`mt-2 font-mono text-lg ${targetReturn >= 0 ? "text-good" : "text-bad"}`}>{targetReturn >= 0 ? "+" : ""}{targetReturn.toFixed(1)}% versus the December 1 close</p>
             <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
               <div><dt className="text-xs text-muted">Market close · {MARKET_CLOSE.asOf}</dt><dd className="font-mono">${MARKET_CLOSE.value.toFixed(2)}</dd></div>
               <div><dt className="text-xs text-muted">Target date</dt><dd className="font-mono">{PRICE_TARGET_DATE}</dd></div>
@@ -51,9 +52,9 @@ export default function HomePage() {
             <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3">
               {targets.map(scenario => <div key={scenario.name} className="min-w-0"><div className="text-xs capitalize text-muted">{scenario.name}</div><div className="break-words font-mono text-lg">{dollars(scenario.target)}</div></div>)}
             </div>
-            <p className="mt-3 text-xs text-muted">All cases use FY2028 adjusted EBITDA × scenario EV/EBITDA, with modeled cash, debt and dilution. Scenario-weighted sensitivity (not the PT): {dollars(weightedTarget)}. DCF dated {VALUATION_DATE}; market reference dated {MARKET_CLOSE.asOf}; not a live quote or guaranteed return.</p>
-            <p className="mt-2 text-xs text-muted">Separate forward DCF distress stress test: {dollars(Math.max(0, targets[0].dcfRaw))} (raw {dollars(targets[0].dcfRaw)}). This is not the headline bear price target.</p>
-            <Link href="/methodology#price-target" className="mt-3 inline-block text-sm underline text-muted">Target assumptions and limitations ↗</Link>
+            <p className="mt-3 text-xs text-muted">Each case multiplies FY2028 adjusted EBITDA by a scenario multiple, then subtracts debt and year-end 2027 deferred revenue. Scenario-weighted average (not a forecast): {dollars(weightedTarget)}. Discount date {VALUATION_DATE}; close dated {MARKET_CLOSE.asOf}; not a live quote.</p>
+            <p className="mt-2 text-xs text-muted">Separate one-year unlevered DCF roll, bear case: {dollars(targets[0].dcfRaw)}. That row does not assume a stock sale. It is not the EBITDA scenario above.</p>
+            <Link href="/methodology#price-target" className="mt-3 inline-block text-sm underline text-muted">Scenario assumptions and limitations ↗</Link>
           </article>
         </div>
         <div className="section-label"><span>/ Investment debate</span><span>Key drivers</span></div>
@@ -94,17 +95,17 @@ export default function HomePage() {
       </section>
 
       <section className="min-w-0 border border-line p-4 sm:p-6" aria-label="Risk reward">
-        <div className="section-label"><span>/ Risk / reward</span><span>12-month absolute price return</span></div>
+        <div className="section-label"><span>/ Scenario range</span><span>Illustrated change versus the close</span></div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
-          {targets.map(t => <article key={t.name} className="min-w-0 border border-line p-3"><div className="text-xs capitalize text-muted">{t.name} case</div><div className="mt-1 font-mono text-2xl">{dollars(t.target)}</div><p className="text-sm">{((t.target / MARKET_CLOSE.value - 1) * 100).toFixed(0)}% return · {t.multiple}× FY28E EBITDA</p><p className="mt-2 text-xs text-muted">{t.name === "bear" ? "Supply normalizes; third-party delivery slips; funding becomes more expensive. Going concern, not default." : t.name === "base" ? "2027 guidance delivered; owned-site ramp and enterprise inference support faster FY2028 monetization." : "Faster commissioning, sovereign AI adoption and stronger enterprise mix support durable pricing, margins and a rerating."}</p></article>)}
+          {targets.map(t => <article key={t.name} className="min-w-0 border border-line p-3"><div className="text-xs capitalize text-muted">{t.name} scenario</div><div className="mt-1 font-mono text-2xl">{dollars(t.target)}</div><p className="text-sm">{((t.target / MARKET_CLOSE.value - 1) * 100).toFixed(0)}% versus the close · {t.multiple}× FY28E EBITDA</p><p className="mt-2 text-xs text-muted">{t.name === "bear" ? "Supply normalizes; third-party delivery slips; funding becomes more expensive. The output is floored at zero when the raw result is negative." : t.name === "base" ? "2027 guidance delivered; owned-site ramp and enterprise inference support faster FY2028 monetization." : "Faster commissioning, sovereign AI adoption and a stronger enterprise mix are the higher-case assumptions."}</p></article>)}
         </div>
-        <p className="mt-3 text-sm text-muted">Bull upside / bear downside: {downside > 0 ? (upside / downside).toFixed(1) + "×" : "not applicable"}. This is an endpoint ratio, not a probability-adjusted expected return. <strong className="text-foreground">Catalyst path:</strong> February ARR milestone, remaining Microsoft tranches in Q2 2027, 2027 prepayment receipts, evidence of Palantir-led production deployments and Q4 pre-tax breakeven. <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm" className="underline">Company source</a>.</p>
+        <p className="mt-3 text-sm text-muted">Bull scenario versus bear scenario: {downside > 0 ? (upside / downside).toFixed(1) + "×" : "not applicable"}. This compares the two endpoints. It is not a probability-weighted result and not investment advice. <strong className="text-foreground">Dates in the company materials:</strong> February ARR milestone, remaining Microsoft tranches in Q2 2027, 2027 prepayment receipts, Palantir production deployments and Q4 pre-tax breakeven. <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm" className="underline">Company source</a>.</p>
       </section>
       <NewsFeed compact />
 
       <section className="min-w-0 border border-line p-4 sm:p-6" aria-label="External research benchmark">
         <div className="section-label">/ Street benchmark · Morgan Stanley (reported)</div>
-        <p className="mt-2 text-sm text-muted">November 13 coverage of the Q3 note: {dollars(STREET_BENCHMARK.target)} PT, {STREET_BENCHMARK.rating}; {dollars(STREET_BENCHMARK.bear)} bear / {dollars(STREET_BENCHMARK.bull)} bull. The bank reportedly applies 6× FY2028E EBITDA and year-end 2027 net debt. <a href={STREET_BENCHMARK.source} className="underline">Public report</a>. External reference only; independent estimates are not affiliated with Morgan Stanley.</p>
+        <p className="mt-2 text-sm text-muted">November 13 coverage of the Q3 note: {dollars(STREET_BENCHMARK.target)} reported figure, {STREET_BENCHMARK.rating}; {dollars(STREET_BENCHMARK.bear)} bear / {dollars(STREET_BENCHMARK.bull)} bull. The bank reportedly applies 6× FY2028E EBITDA and year-end 2027 net debt. <a href={STREET_BENCHMARK.source} className="underline">Public report</a>. External reference only; this site’s scenarios are not affiliated with Morgan Stanley.</p>
         <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[450px] text-sm"><thead><tr>{["USD B", "2026E", "2027E", "2028E"].map(v=><th key={v} className="p-2 text-left">{v}</th>)}</tr></thead><tbody>{[
           ["Revenue — independent", ...[baseTarget.fy2026,baseTarget.fy2027,baseTarget.fy2028].map(x=>(x/1000).toFixed(2))],
           ["Revenue — MS (reported)", ...STREET_BENCHMARK.revenue.map(x=>(x/1000).toFixed(2))],
@@ -116,7 +117,7 @@ export default function HomePage() {
 
       <section className="min-w-0 border border-line p-4 sm:p-6" aria-label="Price target assumptions">
         <div className="section-label">/ Valuation & estimates · USD billions unless indicated</div>
-        <p className="mt-2 text-sm text-muted">Secondary CoreWeave spot comparable: {PEER_MULTIPLE.toFixed(1)}× FY2027 consensus EBITDA, using November 25 market capitalization and September 30 filing debt and cash. Primary valuation anchor: reported Morgan Stanley 6× FY2028E EBITDA methodology. Multiples are independent judgments, not bank recommendations. Annual average revenue-eligible capacity is distinct from year-end energized capacity. FY2028 is not company guidance.</p>
+        <p className="mt-2 text-sm text-muted">Secondary CoreWeave spot cross-check: {PEER_MULTIPLE.toFixed(2)}× an external FY2027 EBITDA consensus figure. Market value uses the Q3 2026 earnings release share count and a manually entered December 1 close of $51.03. Debt, finance leases and cash are from that release. The 6× FY2028 multiple used in the base scenario follows a reported Morgan Stanley method and is a modeling choice, not a bank recommendation. Annual average revenue-eligible capacity is distinct from year-end energized capacity. FY2028 is not company guidance.</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead><tr>{["Assumption", "Bear", "Base", "Bull"].map(x => <th key={x} className="p-2">{x}</th>)}</tr></thead>
@@ -135,20 +136,22 @@ export default function HomePage() {
               ["FY2027 capex coverage", ...targets.map(x => (x.fundingCoverage * 100).toFixed(0) + "%")],
               ["FY2028 adj. EBITDA", ...targets.map(x => (x.nextYearEbitda / 1000).toFixed(1))],
               ["EV / adj. EBITDA", ...targets.map(x => x.multiple.toFixed(1) + "×")],
-              ["Target EV", ...targets.map(x => (x.targetEv / 1000).toFixed(1))],
-              ["Debt and other claims", ...targets.map(x => (x.claims / 1000).toFixed(1))],
-              ["New equity raised through 2027", ...targets.map(x => (x.equityIssued / 1000).toFixed(1))],
-              ["Assumed issue price / share", ...targets.map(x => "$" + x.issuePrice.toFixed(2))],
-              ["Target economic shares (M)", ...targets.map(x => (x.shares / 1e6).toFixed(0))],
-              ["Target cash + stakes", ...targets.map(x => ((x.cash + x.stakes) / 1000).toFixed(1))],
-              ["12-month target / share", ...targets.map(x => dollars(x.target))],
+              ["Scenario enterprise value", ...targets.map(x => (x.targetEv / 1000).toFixed(1))],
+              ["Debt, deferred revenue and other claims", ...targets.map(x => (x.claims / 1000).toFixed(1))],
+              ["of which YE27 deferred revenue", ...targets.map(x => (x.deferredRevenue / 1000).toFixed(1))],
+              ["New equity in the bridge through 2027", ...targets.map(x => (x.equityIssued / 1000).toFixed(1))],
+              ["Issue price used / share", ...targets.map(x => x.equityIssued > 0 ? "$" + x.issuePrice.toFixed(2) : "none")],
+              ["Scenario economic shares (M)", ...targets.map(x => (x.shares / 1e6).toFixed(0))],
+              ["Cash in the bridge + stakes", ...targets.map(x => ((x.cash + x.stakes) / 1000).toFixed(1))],
+              ["Scenario / share before deferred-revenue deduction", ...targets.map(x => dollars(x.unadjustedRaw))],
+              ["12-month scenario / share", ...targets.map(x => dollars(x.target))],
               ["If EBITDA 20% lower / share", ...targets.map(x => dollars(x.lowerEbitdaTarget))],
               ["If multiple 1× lower / share", ...targets.map(x => dollars(x.lowerMultipleTarget))],
-              ["Separate DCF scenario / share (raw)", ...targets.map(x => dollars(x.dcfRaw))],
+              ["Separate unlevered DCF roll / share (raw)", ...targets.map(x => dollars(x.dcfRaw))],
             ].map(([label, ...values]) => <tr key={label} className="border-t border-line"><th scope="row" className="p-2 font-normal text-muted">{label}</th>{values.map((v,i) => <td key={i} className="p-2 font-mono">{v}</td>)}</tr>)}</tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-muted">Sensitivities hold the financing snapshot fixed; actual financing needs may worsen with lower EBITDA. EBITDA ignores GPU replacement capex. See <Link href="/methodology#price-target" className="underline">sources, model inputs and limitations</Link>.</p>
+        <p className="mt-3 text-xs text-muted">The scenario row deducts year-end 2027 deferred revenue so customer prepayments are not counted as both cash and capitalized FY2028 EBITDA. The row above it is the same bridge without that deduction. Equity is not sold above the scenario’s own output; if that output is not positive, no sale is included and the cash shortfall remains. The separate DCF row rolls the unlevered present-value model forward one year on today’s share count. Sensitivities hold the financing snapshot fixed. EBITDA ignores GPU replacement capex. See <Link href="/methodology#price-target" className="underline">sources, model inputs and limitations</Link>.</p>
       </section>
 
       <section className="min-w-0 border border-line p-4 sm:p-6" aria-label="Present value cross-check">
@@ -157,7 +160,7 @@ export default function HomePage() {
           <span className="font-mono text-3xl">{dollars(weighted)}</span>
           <span className="text-sm text-muted">Weighted present value per share · Severe bear stress {dollars(headlineValue(cases[0]))} / Base {dollars(headlineValue(cases[1]))} / Bull {dollars(headlineValue(cases[2]))}</span>
         </div>
-        <p className="mt-2 text-xs text-muted">Floored present-day DCF outputs, including the severe bear stress, distinct from the forward 12-month targets above. The DCF headline excludes future equity issuance. <Link href="/models" className="underline">Inspect the model ↗</Link></p>
+        <p className="mt-2 text-xs text-muted">Floored present-day DCF outputs, including the severe bear stress, distinct from the 12-month scenarios above. The DCF headline excludes future equity issuance. <Link href="/models" className="underline">Inspect the model ↗</Link></p>
       </section>
 
       <section aria-label="Research coverage">

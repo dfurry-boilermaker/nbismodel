@@ -5,9 +5,10 @@ type SocialPreview = {
   author: string; handle?: string; url: string; kind: "post" | "profile" | "archive";
   text: string; textKind: "excerpt" | "summary"; context?: string;
 };
+type NewsImpact = "Positive" | "Mixed" | "Negative";
 type NewsItem = {
   id: string; date: string; dateLabel?: string; category: string; status: string;
-  impact: string; title: string; summary: string; quote?: string; attribution?: string;
+  impact: NewsImpact; title: string; summary: string; quote?: string; attribution?: string;
   social?: SocialPreview;
   why: string; watch: string; sources: {label: string; url: string}[];
 };
@@ -53,6 +54,15 @@ function XPreview({social}: {social: SocialPreview}) {
   );
 }
 
+function impactBadge(impact: NewsImpact) {
+  const tone = impact === "Positive"
+    ? "border-good/40 bg-good/10 text-good"
+    : impact === "Mixed"
+      ? "border-amber/40 bg-amber/10 text-amber"
+      : "border-bad/40 bg-bad/10 text-bad";
+  return `border px-1.5 py-0.5 ${tone}`;
+}
+
 function NewsCard({item, compact}: {item: NewsItem; compact: boolean}) {
   const social = socialFor(item);
   return (
@@ -60,7 +70,7 @@ function NewsCard({item, compact}: {item: NewsItem; compact: boolean}) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-muted">
         <time dateTime={item.date}>{item.dateLabel ?? formatDate(item.date)}</time>
         <span>{item.category}</span>
-        <span className={item.impact === "Positive" ? "text-good" : item.impact === "Mixed" ? "text-amber" : "text-bad"}>{item.impact} signal</span>
+        <span className={impactBadge(item.impact)}>{item.impact} signal</span>
       </div>
       <span className="self-start border border-line px-2 py-1 text-xs text-muted">{item.status}</span>
       <h3 className="break-words text-xl leading-tight">{item.title}</h3>

@@ -43,7 +43,7 @@ export function VolModel({
       <p className="text-sm text-muted">
         A 95% band under a lognormal model with zero drift: price × exp(±1.96 × annual
         volatility × sqrt(days / 252)). Trading days use 252. This is not a directional
-        forecast. The starting price is the dated market close of ${MARKET_CLOSE.value} as of {MARKET_CLOSE.asOf}. {quoteNote} <a className="underline" href={MARKET_CLOSE.source}>Market source</a>.
+        forecast. The starting price is the closing price entered manually, ${MARKET_CLOSE.value} as of {MARKET_CLOSE.asOf}. Not live; may be out of date. {quoteNote}
       </p>
       {closes.length < 20 ? (
         <p className="rounded-md border border-amber/40 bg-amber/10 p-3 text-sm text-amber">
