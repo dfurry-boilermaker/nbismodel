@@ -1,3 +1,4 @@
+import { CapacityVisuals } from "@/components/model-visuals";
 import Image from "next/image";
 import { DcMap } from "@/components/dc-map";
 import { SourceA } from "@/components/metric-value";
@@ -23,6 +24,7 @@ export default function DataCentersPage() {
         </p>
       </header>
       <DcMap sites={centers.sites} />
+      <CapacityVisuals />
       <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[880px] text-left text-sm">
           <thead className="bg-panel text-xs uppercase tracking-wide text-muted">
