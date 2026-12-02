@@ -199,6 +199,24 @@ export default function FinancialsPage() {
           ))}
         </div>
       </section>
+      <section className="max-w-3xl space-y-2 text-sm leading-6 text-muted">
+        <h2 className="text-lg font-medium text-foreground">2027 funding bridge</h2>
+        <p>
+          At the December 1, 2026 BofA Securities Leveraged Finance Conference, management
+          described the $40–45 billion 2027 CapEx plan as about $30–35 billion for the roughly
+          1 GW added in 2027 and about $10 billion for owned data centers that deliver in 2028.
+          Expected cash cover is $17–20 billion of customer prepayments, which management said
+          is not a ceiling, plus more than $10 billion of repeatable asset-backed financing.
+          That program repeats the $775 million summer 2026 refinancing of an investment-grade
+          contract across more than $40 billion of Meta and Microsoft contracts. The Meta
+          piece was described as about $27 billion over five years: $12 billion of dedicated
+          capacity and up to $15 billion of purchase commitment at pre-agreed prices. Blended
+          portfolio cash cost was described as mid-single-digit. The rest of the plan is the
+          $7.4 billion balance-sheet cash position, operating cash flow and opportunistic
+          corporate financing.{" "}
+          <a className="underline" href="https://stockanalysis.com/stocks/nbis/transcripts/821452-the-bofa-securities-leveraged-finance-conference/">Conference transcript</a>.
+        </p>
+      </section>
       <CapitalStructure />
     </div>
   );

@@ -452,7 +452,7 @@
           "periodEnd": "2027-12-31",
           "source": "shl-q3-2026",
           "change": "initial",
-          "note": "Initial 2027 outlook. Sized for more than 1 GW of new capacity. The company expects to cover 75–85% through prepayments and asset-backed financing from investment-grade customers, plus the balance sheet."
+          "note": "Initial 2027 outlook in the November 12 shareholder letter, sized for more than 1 GW of new capacity. At the December 1, 2026 BofA Securities conference, management split the $40–45 billion: about $30–35 billion supports the ~1 GW added in 2027, and about $10 billion is mainly owned data centers for 2028 delivery, where the company controls the pace. Coverage is still described as 75–85% from prepayments and asset-backed financing, plus the balance sheet."
         }
       ],
       "actual": null
@@ -850,7 +850,7 @@
           "periodEnd": "2027-12-31",
           "source": "shl-q3-2026",
           "change": "initial",
-          "note": "The letter says the 2027 range is not a ceiling and depends on how capacity is allocated across contract types."
+          "note": "The November 12 letter says the 2027 range is not a ceiling and depends on how capacity is allocated across contract types. At the December 1, 2026 BofA conference, management repeated that $17–20 billion is not a ceiling: it moves with pricing, duration and prepayment volume, and not at the expense of price."
         }
       ],
       "actual": null

@@ -4,7 +4,7 @@ import { SiteNav } from "@/components/site-nav";
 export function Disclaimer() {
   return (
     <p className="footer-disclaimer">
-      Educational use only. Not investment advice. Illustrative scenario outputs are uncertain, not guarantees,
+      Not investment advice. Scenario outputs are uncertain, not guarantees,
       ratings, or offers to buy or sell any security. Data may be wrong. Prices are closing prices entered manually
       as of the date shown; not live; may be out of date. The authors may hold positions in
       securities mentioned here. Not affiliated with Nebius Group N.V.
@@ -43,7 +43,7 @@ export function Footer() {
           </div>
         </div>
         <Disclaimer />
-        <div className="footer-bottom">Educational project / NASDAQ: NBIS / Not investment advice / Data may be wrong / Not affiliated with Nebius Group N.V. Nebius is a trademark of its owner.</div>
+        <div className="footer-bottom">NASDAQ: NBIS / Not investment advice / Data may be wrong / Not affiliated with Nebius Group N.V. Nebius is a trademark of its owner.</div>
       </div>
     </footer>
   );

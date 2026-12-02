@@ -18,6 +18,7 @@ export default function DataCentersPage() {
           Each site splits megawatts into contracted or planned, operational, and energized.
           A blank cell means that category was not disclosed for that site. Secondary catalogs
           are not used. Site-level planned figures may overlap portfolio announcements (for example Finland&apos;s unnamed 310 MW project); do not sum them into operational or contracted fleet capacity. Regional map pins are not necessarily verified facility coordinates.
+          At the December 1, 2026 BofA conference, management said about $10 billion of 2027 CapEx is owned data centers for 2028 delivery, that owned capacity should exceed 75% of new capacity brought online in 2028, and that owned-site margin benefits start in the second half of 2027. They also said more than 40 phases were navigated in 2026, including Bloom Energy in New Jersey, and that delays were weeks to a few months rather than structural.
         </p>
         <p className="mt-3 rounded-md border border-amber/40 bg-amber/10 p-3 text-sm text-amber">
           {centers.imageryNote}

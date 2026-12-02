@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Nebius model",
-    title: "Nebius model — educational NBIS scenarios",
-    description: "A public educational model of Nebius Group: reported figures, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
+    title: "Nebius model — NBIS scenarios",
+    description: "A public model of Nebius Group: reported figures, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
   },
   twitter: {
     card: "summary",
-    title: "Nebius model — educational NBIS scenarios",
-    description: "Educational financials, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
+    title: "Nebius model — NBIS scenarios",
+    description: "Reported financials, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
   },
 };
 

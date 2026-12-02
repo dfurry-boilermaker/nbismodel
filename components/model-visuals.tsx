@@ -51,8 +51,8 @@ export function ScenarioVisuals({ compact = false }: { compact?: boolean }) {
   return <section aria-label="Visual scenario explainers" className="min-w-0 space-y-4">
     <div className="section-label"><span>/ The model, visually</span><span>Scenario arithmetic</span></div>
     <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-      <Panel title="Three possible outcomes" note={`12-month educational scenario values per share, compared with the reference close on ${MARKET_CLOSE.asOf}. Not probabilities or price forecasts.`}>
-        <Bars groups={[scenarioGroups(targets,"Scenario / share", t=>t.target)]} format={money} reference={MARKET_CLOSE.value}/>
+      <Panel title="Three possible outcomes" note={`One-year unlevered DCF roll per share, compared with the close on ${MARKET_CLOSE.asOf}. Not probabilities or investment advice.`}>
+        <Bars groups={[scenarioGroups(targets,"DCF roll / share", t=>t.dcfShown)]} format={money} reference={MARKET_CLOSE.value}/>
       </Panel>
       <Panel title="Revenue runway" note="USD billions · FY2026–28 model estimates. FY2028 is not company guidance. All bars share a scale.">
         <Bars groups={[scenarioGroups(targets,"FY2026E",t=>t.fy2026/1000),scenarioGroups(targets,"FY2027E",t=>t.fy2027/1000),scenarioGroups(targets,"FY2028E",t=>t.fy2028/1000)]} format={n=>money(n)+"B"}/>
@@ -65,7 +65,7 @@ export function ScenarioVisuals({ compact = false }: { compact?: boolean }) {
             <div><span className="text-muted">Base annual revenue / MW</span><p className="font-mono text-lg">{money(base.yieldPerMw)}M</p></div>
           </div>
         </Panel>
-        <Panel title="Who funds the buildout?" note="FY2027 gross CapEx · model coverage from customer prepayments and asset-backed financing. Remainder is not automatically new equity; operating cash and other financing can also contribute.">
+        <Panel title="Who funds the buildout?" note="FY2027 gross CapEx in the model. Company plan is $40–45B: about $30–35B for the ~1 GW added in 2027 and about $10B for owned sites delivering in 2028. Expected cash cover is $17–20B of prepayments (not a ceiling) plus more than $10B of asset-backed financing. The remainder is not automatically new equity.">
           {targets.map((t) => {
             const prepay = t.prepay/t.capex27*100;
             const asset = t.fundingCoverage*100-prepay;
@@ -81,10 +81,10 @@ export function ScenarioVisuals({ compact = false }: { compact?: boolean }) {
         </Panel>
         <Panel title="Enterprise value to equity" note="Base scenario · USD billions. This is the forward EBITDA bridge, not the separate unlevered DCF. Debt and other claims include year-end 2027 deferred revenue.">
           <Waterfall steps={[{label:"Enterprise value",value:base.targetEv/1000},{label:"Cash",value:base.cash/1000},{label:"Stakes",value:base.stakes/1000},{label:"Claims",value:-base.claims/1000}]}/>
-          <p className="border-t border-line pt-3 text-xs text-muted">Economic shares: {num(base.shares/1e6)}M · modeled value per share: <strong className="text-foreground">{money(base.target)}</strong>. Equity value is floored at zero only for the per-share scenario output.</p>
+          <p className="border-t border-line pt-3 text-xs text-muted">Economic shares: {num(base.shares/1e6)}M · EBITDA bridge per share: <strong className="text-foreground">{money(base.target)}</strong>. This is the cross-check, not the one-year DCF roll ({money(base.dcfShown)}).</p>
         </Panel>
-        <Panel title="What if the assumptions miss?" note="One change at a time: FY2028 EBITDA 20% lower or valuation multiple one turn lower. Financing snapshot held fixed; conversion mechanics remain in the existing model.">
-          <Bars groups={[scenarioGroups(targets,"Original scenario",t=>t.target),scenarioGroups(targets,"EBITDA −20%",t=>t.lowerEbitdaTarget),scenarioGroups(targets,"Multiple −1×",t=>t.lowerMultipleTarget)]} format={money}/>
+        <Panel title="EBITDA-bridge sensitivities" note="Cross-check only, not the 12-month DCF roll. One change at a time: FY2028 EBITDA 20% lower or the multiple one turn lower. Financing snapshot held fixed.">
+          <Bars groups={[scenarioGroups(targets,"EBITDA bridge",t=>t.target),scenarioGroups(targets,"EBITDA −20%",t=>t.lowerEbitdaTarget),scenarioGroups(targets,"Multiple −1×",t=>t.lowerMultipleTarget)]} format={money}/>
         </Panel>
       </>}
     </div>
@@ -143,7 +143,7 @@ export function GuidanceVisuals() {
   const selected = ["revenue-fy-2026","revenue-2027","capex-2026","capex-2027"].flatMap(id=>{const item=guidance.items.find(g=>g.id===id);return item?[item]:[];});
   const power=guidance.items.find(g=>g.id==="contracted-power-2026");
   return <section aria-label="Guidance in context" className="grid min-w-0 gap-4 lg:grid-cols-2">
-    <Panel title="Revenue versus investment plans" note="Latest company guidance ranges in USD billions, not actual results. Point estimates have matching endpoints.">
+    <Panel title="Revenue versus investment plans" note="Latest company guidance ranges in USD billions, not actual results. The $40–45B 2027 CapEx bar is not all 2027 delivery cost: about $30–35B is for the ~1 GW added in 2027 and about $10B is owned sites for 2028. Point estimates have matching endpoints.">
       <Bars groups={selected.flatMap(item=>{const r=latestRevision(item);return r.low==null||r.change==="replaced"?[]:[{label:item.title,bars:[{label:"Low",value:r.low/1000,color:"var(--cyan)",href:guidance.sources[r.source]?.url},{label:"High",value:(r.high??r.low)/1000,color:"var(--good)",href:guidance.sources[r.source]?.url}]}];})} format={n=>money(n)+"B"}/>
     </Panel>
     {power&&<Panel title="How contracted-power guidance evolved" note="Company revisions for year-end 2026 contracted power. Open-ended targets retain their published labels; bars show numerical floors, not actual delivered capacity.">

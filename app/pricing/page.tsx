@@ -13,7 +13,7 @@ const CARDS = [
   {
     href: "/pricing/token-factory",
     title: "Token Factory",
-    body: "Nebius Token Factory, formerly AI Studio. Public catalog prices per million tokens, plus the catalog's tokens-per-second field.",
+    body: "Nebius Token Factory, formerly AI Studio. Public catalog prices per million tokens, plus the catalog's tokens-per-second field. Management said on December 1, 2026 that the business was already at multi-hundred-million-dollar scale.",
   },
   {
     href: "/pricing/gpu",
