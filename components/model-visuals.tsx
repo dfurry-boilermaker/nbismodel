@@ -58,7 +58,7 @@ export function ScenarioVisuals({ compact = false }: { compact?: boolean }) {
         <Bars groups={[scenarioGroups(targets,"FY2026E",t=>t.fy2026/1000),scenarioGroups(targets,"FY2027E",t=>t.fy2027/1000),scenarioGroups(targets,"FY2028E",t=>t.fy2028/1000)]} format={n=>money(n)+"B"}/>
       </Panel>
       {!compact && <>
-        <Panel title="From megawatts to revenue" note="Base scenario · annual average revenue-eligible capacity × utilization × annual revenue per MW at full use, plus other segment revenue. Capacity here is not year-end energized power.">
+        <Panel title="From megawatts to revenue" note="All scenarios · annual average revenue-eligible capacity × utilization × annual revenue per MW at full use, plus other segment revenue. Capacity here is not year-end energized power.">
           <Bars groups={[scenarioGroups(targets,"FY2027E average MW",t=>t.mw27),scenarioGroups(targets,"FY2028E average MW",t=>t.mw28)]} format={n=>num(n)+" MW"}/>
           <div className="grid min-w-0 grid-cols-2 gap-3 border-t border-line pt-3 text-xs">
             <div><span className="text-muted">Base utilization</span><p className="font-mono text-lg">{pct(base.utilization*100)}</p></div>
@@ -116,7 +116,7 @@ export function FinancialVisuals() {
   const source = (id: string) => financials.sources[id]?.url;
   return <section aria-label="Financial economics charts" className="grid min-w-0 gap-4 lg:grid-cols-2">
     <Panel title="Revenue growth, year over year" note="Reported group revenue versus the corresponding quarter one year earlier. No estimate where the prior quarter is missing. Non-recurring revenue is included.">
-      <Bars groups={byQuarter((q,i)=>{const prior=qs[i-4]; const a=q.revenue.value,b=prior?.revenue.value;return single("YoY",a!=null&&b!=null&&b>0&&Number(q.periodEnd.slice(0,4))-Number(prior.periodEnd.slice(0,4))===1&&q.periodEnd.slice(4)===prior.periodEnd.slice(4)?(a/b-1)*100:null,source(q.revenue.source));})} format={pct}/>
+      <Bars groups={byQuarter(q=>{const prior=qs.find(p=>Number(q.periodEnd.slice(0,4))-Number(p.periodEnd.slice(0,4))===1&&q.periodEnd.slice(4)===p.periodEnd.slice(4)); const a=q.revenue.value,b=prior?.revenue.value;return single("YoY",a!=null&&b!=null&&b>0?(a/b-1)*100:null,source(q.revenue.source));})} format={pct}/>
     </Panel>
     <Panel title="Adjusted EBITDA margin" note="Reported adjusted EBITDA / reported revenue. Includes non-recurring revenue where disclosed; not a recurring margin or free cash flow.">
       <Bars groups={byQuarter(q=>single("Margin",q.revenue.value!=null&&q.revenue.value>0&&q.adjustedEbitda.value!=null?q.adjustedEbitda.value/q.revenue.value*100:null,source(q.adjustedEbitda.source)))} format={pct}/>
