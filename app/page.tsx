@@ -1,3 +1,4 @@
+import { ScenarioVisuals } from "@/components/model-visuals";
 import Link from "next/link";
 import { NewsFeed } from "@/components/news-feed";
 import { Badge } from "@/components/ui/badge";
@@ -101,6 +102,7 @@ export default function HomePage() {
         </div>
         <p className="mt-3 text-sm text-muted">Bull scenario versus bear scenario: {downside > 0 ? (upside / downside).toFixed(1) + "×" : "not applicable"}. This compares the two endpoints. It is not a probability-weighted result and not investment advice. <strong className="text-foreground">Dates in the company materials:</strong> February ARR milestone, remaining Microsoft tranches in Q2 2027, 2027 prepayment receipts, Palantir production deployments and Q4 pre-tax breakeven. <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm" className="underline">Company source</a>.</p>
       </section>
+      <ScenarioVisuals compact />
       <NewsFeed compact />
 
       <section className="min-w-0 border border-line p-4 sm:p-6" aria-label="External research benchmark">

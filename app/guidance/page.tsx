@@ -1,3 +1,4 @@
+import { GuidanceVisuals } from "@/components/model-visuals";
 import { GuidanceChart } from "@/components/result-charts";
 import { Badge } from "@/components/ui/badge";
 import { SourceA } from "@/components/metric-value";
@@ -23,6 +24,7 @@ export default function GuidancePage() {
           means the company replaced the target.
         </p>
       </header>
+      <GuidanceVisuals />
       {groups.map((group) => (
         <section key={group.year ?? "ongoing"} className="min-w-0 space-y-4">
           <h2 className="border-b border-line pb-2 text-xl font-medium">{group.title}</h2>
