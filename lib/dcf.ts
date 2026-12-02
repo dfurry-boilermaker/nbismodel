@@ -1,7 +1,7 @@
 import capital from "@/data/capital-structure.json";
 
-/** Model 4.4.0. Educational valuation arithmetic. Not a price target, forecast, rating, or recommendation. */
-export const MODEL_VERSION = "4.4.0";
+/** Model 4.5.0. Scenario arithmetic. Not investment advice, a forecast, a rating, or a recommendation. */
+export const MODEL_VERSION = "4.5.0";
 export const MARKET_CLOSE = { value: 103.64, asOf: "2026-12-01" };
 export const VALUATION_DATE = "2026-11-24";
 /** Hand-entered close. Used only in the dilution panel, grids, and the bridge tie-out. Not in the headline path. */
@@ -110,31 +110,29 @@ type CaseInput = {
   margin_2028?: number;
 };
 
-const bearConc: Conc = {
-  nj_mw: 100,
-  nj_year: 2028,
-  nj_idle_q: 2,
-  top_loss_year: 2029,
-  top_share: 0.15,
-  idle_years: 1,
-  relet: 0.8,
-  decremental: 0.8,
-};
-
 export const CASES: Record<CaseName, CaseInput> = {
+  // 4.5.0 bear: demand slows and management curtails spend. Year-end 2027 is still
+  // 1,450 MW and the fleet still tops out at 1,800 MW. 2027 capex is $20B, about the
+  // cash still required to fund that 1,450 MW at a $36M all-in cost after 2025–26
+  // capex, with no extra pre-build for 2028. The disclosed ~$10B owned-site program
+  // (the part of the $40–45B plan management said it controls) is not spent. Unit
+  // yield matches the base case; the downside is how little capacity is built, plus
+  // a wider price-versus-cost gap, a 22% vintage step, a $36M all-in cost and an
+  // 11.5% discount rate. A 6% price decline, a 30% vintage step and a $45B check
+  // against this fleet left the GPUs unable to earn their replacement cost.
   bear: {
     weight: 0.35,
     mw_ye: [650, 1450, 1600, 1750, 1800, 1800, 1800, 1800, 1800, 1800],
     lag_q: 2,
-    util: 0.85,
+    util: 0.92,
     legacy_rate: 12,
-    acv: 20,
-    vintage_step: 0.3,
-    price_decline: 0.06,
-    cost_decline: 0.02,
-    margin: { q4_2026: 0.291, 2027: 0.364, ss: 0.4 },
-    allin: 40,
-    capex2027: 45000,
+    acv: 25,
+    vintage_step: 0.22,
+    price_decline: 0.035,
+    cost_decline: 0.03,
+    margin: { q4_2026: 0.353, 2027: 0.454, ss: 0.5 },
+    allin: 36,
+    capex2027: 20000,
     cm_deal: 0.5,
     prepay_q4_2026: 2500,
     prepay_2027: 12000,
@@ -143,12 +141,12 @@ export const CASES: Record<CaseName, CaseInput> = {
     sfc_rate: SFC_RATE,
     abf_share: 0.3,
     kd: 0.0925,
-    wacc: 0.125,
+    wacc: 0.115,
     g: 0.02,
     spread: 0,
     us_share: { 2026: 0.49, 2027: 0.49, later: 0.49 },
     bonus: 0,
-    conc: bearConc,
+    conc: null,
   },
   base: {
     weight: 0.45,
@@ -454,6 +452,10 @@ export function runCase(name: CaseName, overrides: Partial<CaseInput> & { margin
   }
   let dr = OPENING_DR;
   const cumPre = (CAPEX_FY25 + CAPEX_FY26 + c.capex2027) * (1 - strip);
+  // Cash spent through 2027 above the all-in cost of MW energized by year-end 2027.
+  // That residual is the model's pre-build: it credits growth capex in later years.
+  // Base and bull land near the ~$10B of 2027 capex management tied to owned sites
+  // delivering in 2028. The bear is set so this credit is about zero.
   let prebuild = Math.max(0, cumPre - c.mw_ye[1] * c.allin);
   const taxAssets: { y: number; a: number; L: number }[] = [];
   const remCompute = OPENING_TAX_BASE * cs;
@@ -853,7 +855,7 @@ export function twelveMonthPriceTarget(result: ModelResult) {
     target: adjusted.perShare, raw: adjusted.perShareRaw,
     unadjustedTarget: unadjusted.perShare, unadjustedRaw: unadjusted.perShareRaw,
     deferredRevenue: book.deferredRevenue,
-    dcfRaw: dcf.perShareRaw, forwardEv, targetEv, nextYearEbitda,
+    dcfRaw: dcf.perShareRaw, dcfShown: dcf.perShare, forwardEv, targetEv, nextYearEbitda,
     stakes: book.stakes, claims: adjusted.claims, cash: issued.cash, shares: adjusted.shares, equityIssued,
     fy2026: research.fy2026, fy2027: research.fy2027, fy2028: research.fy2028, ebitda27: research.rows[1].ebitda,
     capex27: research.inputs.capex2027, fundingCoverage: (research.inputs.prepay_2027 + research.inputs.abf_share * research.rows[1].capexNet) / research.inputs.capex2027,

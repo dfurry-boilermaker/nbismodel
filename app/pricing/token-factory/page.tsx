@@ -14,6 +14,9 @@ export default function TokenFactoryPage() {
           Retrieved {tokenFactory.retrievedAt} from{" "}
           <a href={tokenFactory.sourceUrl}>{tokenFactory.sourceTitle}</a>. Snapshots:{" "}
           {tokenFactory.snapshots.length}. Prices are USD per million tokens.
+          At the December 1, 2026 BofA conference, management said Token Factory was already at
+          multi-hundred-million-dollar scale and growing rapidly, alongside traction in Tavily
+          and an asset-light partner model. That remark is not a figure in this catalog.
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
           {tokenFactory.notes.map((note) => (

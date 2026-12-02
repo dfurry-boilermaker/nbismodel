@@ -131,11 +131,11 @@ if (Math.abs(sides.guide.raw - 51.96) > 0.02) throw new Error(`guide run ${sides
 if (Math.abs(sides.lag.raw - 82.22) > 0.02) throw new Error(`lag run ${sides.lag.raw}`);
 if (Math.abs(sides.sfc0 - 122.79) > 0.02 || Math.abs(sides.sfc7 - 85.58) > 0.02) throw new Error(`sfc ${sides.sfc0} ${sides.sfc7}`);
 if (Math.abs(base.bridge.perShareRaw - 96.35) > 0.02) throw new Error(`base ${base.bridge.perShareRaw}`);
-if (Math.abs(bear.bridge.perShareRaw + 209.29) > 0.02) throw new Error(`bear ${bear.bridge.perShareRaw}`);
+if (Math.abs(bear.bridge.perShareRaw - 2.93) > 0.02) throw new Error(`bear ${bear.bridge.perShareRaw}`);
 if (Math.abs(bull.bridge.perShareRaw - 488.46) > 0.02) throw new Error(`bull ${bull.bridge.perShareRaw}`);
 const shown = weightedValue(cases);
 const unfloored = weightedRaw(cases);
-if (Math.abs(shown - 141.05) > 0.02 || Math.abs(unfloored - 67.8) > 0.02) throw new Error(`weights ${shown} ${unfloored}`);
+if (Math.abs(shown - 142.07) > 0.02 || Math.abs(unfloored - 142.07) > 0.02) throw new Error(`weights ${shown} ${unfloored}`);
 if (Math.abs(shown - cases.reduce((sum, item) => sum + item.weight * Math.max(0, item.bridge.perShareRaw), 0)) > 1e-6 || Math.abs(unfloored - cases.reduce((sum, item) => sum + item.weight * item.bridge.perShareRaw, 0)) > 1e-6) throw new Error(`weights ${shown} ${unfloored}`);
 for (const item of cases) {
   const quiet = runCase(item.name, { prepay_q4_2026: 0, prepay_2027: 0, prepay_share: 0 });
@@ -255,8 +255,15 @@ for (const target of forwardTargets) {
   if (!target.issueCapped && Math.abs(target.issuePrice - proposed) > 1e-6) throw new Error("uncapped issue price");
 }
 if (baseTarget.fy2027 < 12000 || baseTarget.fy2027 > 13000 || baseTarget.multiple !== 6) throw new Error("research base guidance/valuation");
-if (!(bearTarget.dcfRaw < 0 && bearTarget.raw < 0 && bearTarget.target === 0 && bearTarget.target < baseTarget.target && baseTarget.target < bullTarget.target)) throw new Error("target scenario ordering");
-if (bearTarget.equityIssued !== 0) throw new Error("bear equity issuance");
+if (!(bearTarget.dcfRaw > 35 && bearTarget.dcfRaw < 65 && bearTarget.dcfShown === bearTarget.dcfRaw && bear.bridge.perShareRaw > 0)) throw new Error(`bear roll ${bearTarget.dcfRaw}`);
+if (Math.abs(baseTarget.dcfRaw - 199.7) > 0.05 || Math.abs(bullTarget.dcfRaw - 602.07) > 0.05) throw new Error("base/bull roll drifted");
+if (!(bearTarget.dcfRaw < baseTarget.dcfRaw && baseTarget.dcfRaw < bullTarget.dcfRaw)) throw new Error("roll ordering");
+if (!(bearTarget.target < baseTarget.target && baseTarget.target < bullTarget.target)) throw new Error("ebitda bridge ordering");
+const prebuild = (capex: number, mw: number, allin: number) => Math.max(0, (4066 + 27000 + capex) * (1 - 0.0125) - mw * allin);
+if (prebuild(CASES.bear.capex2027, CASES.bear.mw_ye[1], CASES.bear.allin) !== 0) throw new Error("bear prebuild not curtailed");
+if (Math.abs(prebuild(CASES.base.capex2027, CASES.base.mw_ye[1], CASES.base.allin) - 9646) > 1) throw new Error("base prebuild");
+if (Math.abs(prebuild(CASES.bull.capex2027, CASES.bull.mw_ye[1], CASES.bull.allin) - 10328) > 1) throw new Error("bull prebuild");
+if (!(CASES.bear.capex2027 < CASES.bull.capex2027 && CASES.bull.capex2027 <= CASES.base.capex2027)) throw new Error("capex order");
 console.log("12-month targets", forwardTargets.map(({ name, target, raw, unadjustedRaw, dcfRaw, equityIssued, issuePrice }) => ({ name, target, raw, unadjustedRaw, dcfRaw, equityIssued, issuePrice })));
 
 const news = JSON.parse(readFileSync("data/news.json", "utf8"));

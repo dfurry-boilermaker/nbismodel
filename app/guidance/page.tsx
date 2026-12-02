@@ -21,7 +21,7 @@ export default function GuidancePage() {
           or at or above a minimum. Missed means below the floor after the period ended.
           Behind means the company moved the date later. Open means the period is not over.
           Undisclosed means the period ended and no comparable actual was found. Superseded
-          means the company replaced the target.
+          means the company replaced the target. The December 1, 2026 BofA conference split 2027 CapEx of $40–45 billion into about $30–35 billion for the ~1 GW added that year and about $10 billion for owned data centers delivering in 2028, and restated 2027 prepayments of $17–20 billion as not a ceiling.
         </p>
       </header>
       <GuidanceVisuals />

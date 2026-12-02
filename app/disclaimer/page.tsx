@@ -7,7 +7,7 @@ export default function DisclaimerPage() {
       <h1 className="text-3xl font-semibold text-accent">Disclaimer</h1>
       <p className="text-xs text-muted">Last updated 2026-12-02.</p>
       <p>
-        This site is an educational exercise in valuation arithmetic. Not investment advice.
+        This site is a research model of reported figures and scenario arithmetic. Not investment advice.
         Its illustrative scenario outputs are uncertain, not guarantees or ratings. It is not an offer or solicitation to
         buy or sell any security. Data may be wrong. The values follow from the stated assumptions. Many of those
         assumptions are uncertain. Small changes move the result a lot.

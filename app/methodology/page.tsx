@@ -60,10 +60,10 @@ export default function MethodologyPage() {
         page multiplies by one million for display. History files append a snapshot only when
         the fetch script is run again. One snapshot cannot show a trend.
       </p>
-      <h2 className="text-lg font-medium text-foreground">Educational use only</h2>
+      <h2 className="text-lg font-medium text-foreground">Not investment advice</h2>
       <p>
-        The models are educational exercises in valuation arithmetic. The overview includes an illustrative
-        12-month scenario output. It is not a price target, a guarantee, a rating, or investment advice, and the site is not an offer to buy
+        The models are scenario arithmetic under stated assumptions. The overview headline is the
+        one-year unlevered DCF roll. It is not a price target, a guarantee, a rating, or investment advice, and the site is not an offer to buy
         or sell any security. Data may be wrong. The values follow from the stated assumptions. Many of those
         assumptions are uncertain. Small changes move the result a lot. The authors may hold
         positions in Nebius Group N.V. or related securities and may trade them without notice.
@@ -75,12 +75,13 @@ export default function MethodologyPage() {
         The close used beside the model and for the scenario issue-price discount is $103.64 as of 2026-12-01. It is not used
         to compute the headline value. The discount date of the present-value model remains 2026-11-24. The overview shows scenario arithmetic benchmarked against publicly reported sell-side research and a secondary CoreWeave cross-check.
       </p>
-      <h2 id="price-target" className="scroll-mt-24 text-lg font-medium text-foreground">12-month scenario output</h2>
-      <p>All three November 2027 scenarios use the same formula: modeled FY2028 adjusted EBITDA times a scenario enterprise-value multiple, plus projected unrestricted cash and non-core stakes, less debt, year-end 2027 deferred revenue and other claims, divided by economic diluted shares. Deducting deferred revenue keeps customer prepayments from being counted both as cash and inside capitalized FY2028 EBITDA. The page also shows the same bridge before that deduction. Weights are 35% bear, 45% base and 20% bull. They are subjective, not measured probabilities. The one-year unlevered DCF roll is a separate check, not the scenario method.</p>
+      <h2 id="price-target" className="scroll-mt-24 text-lg font-medium text-foreground">12-month DCF scenario</h2>
+      <p>The headline November 2027 figure is a one-year roll of the unlevered DCF. Cash flows that fall before 2027-11-24 are taken out of enterprise value, the remainder is compounded by the case discount rate for one year, and the result is bridged with today’s capital structure and today’s share count. That roll does not sell stock. In model 4.5.0 the bear roll is about $57, the base about $200 and the bull about $602. Weights are 35% bear, 45% base and 20% bull. They are subjective, not measured probabilities. The 35/45/20 average of the roll is about $230. Because every case is positive, the floored and raw averages match.</p>
+      <p>The FY2028 EBITDA bridge remains on the page as a cross-check, not as the headline. It is modeled FY2028 adjusted EBITDA times a scenario multiple, plus projected unrestricted cash and non-core stakes, less debt, year-end 2027 deferred revenue and other claims, divided by economic diluted shares. Deducting deferred revenue keeps customer prepayments from being counted both as cash and inside capitalized FY2028 EBITDA. The page also shows the same bridge before that deduction. In 4.5.0 that cross-check is about $10 bear, $27 base and $263 bull.</p>
       <p>Primary external reference: public coverage of Morgan Stanley&apos;s November 2026 NBIS research reported a $144 Equal-weight figure based on 6× FY2028E EBITDA of approximately $13.3B and 2027 year-end net debt, with $70/$400 bear/bull endpoints (<a href="https://www.gmt8press.com/content/detail/452076" className="underline">November 13 report</a>). Earlier reports described a $126 figure and a long-dated EV/FCF framework (<a href="https://www.xxquant.com/en/institution/institutional-research/6e98799966228fbf524f1c2de3b662e2" className="underline">May 5 summary</a>). We have not accessed proprietary notes; these are secondary reports, not independently licensed bank data. Our 5.5×/6×/8× assumptions reflect downside competition, central execution and a higher multiple, respectively; they are not Morgan Stanley&apos;s scenario multiples. The CoreWeave cross-check is about 4.17×. It uses the <a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm" className="underline">Q3 2026 earnings release</a>: 559 million weighted-average basic shares, debt, finance leases, unrestricted cash and marketable securities, times a manually entered December 1, 2026 close of $51.03. The FY2027 EBITDA denominator is an external consensus input, not a filing figure and not company guidance. It is not a direct FY2028 comparison.</p>
-      <p>Near-term scenario revenue deliberately differs from the long-term cohort DCF. FY2027 and FY2028 revenue equal annual average revenue-eligible MW × utilization × modeled full-use revenue per MW, plus $40M annual non-core revenue. These capacity assumptions are calibrated to guidance and deployment timing, not a site census. FY2027 average MW is 520/550/620; FY2028 is 950/1,100/1,450. Utilization is 85%/92%/92%; annual full-use yield is $22M/$25M/$27.5M per MW. The <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm" className="underline">Q3 shareholder letter</a> gives $12–13B preliminary FY2027 revenue, new-deal ACV/MW above $25M, $17–20B expected customer prepayments and $40–45B capex. New-deal ACV is not the fleet-wide recognized yield. FY2027 and FY2028 margins match the DCF path for the same case: 36.4%/38.2% bear, 45.4%/47.7% base and 50.4%/52.7% bull. The 2028 figure is the midpoint of the 2027 margin and the steady-state margin. These are estimates, not management margin guidance. The November 26 capacity revision assumes faster monetization of planned capacity in FY2028 in the base and bull cases, with no incremental Palantir revenue added on top of the MW model. The partnership is preferred rather than exclusive; conversion into paying production workloads remains unproven. The <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926105749/tm2624958d1_ex99-1.htm" className="underline">September 8 partnership filing</a> and <a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm" className="underline">Palantir Q3 results</a> are context for that capacity choice, not a numerical probability.</p>
+      <p>Near-term scenario revenue deliberately differs from the long-term cohort DCF. FY2027 and FY2028 revenue equal annual average revenue-eligible MW × utilization × modeled full-use revenue per MW, plus $40M annual non-core revenue. These capacity assumptions are calibrated to guidance and deployment timing, not a site census. FY2027 average MW is 520/550/620; FY2028 is 950/1,100/1,450. Utilization is 85%/92%/92%; annual full-use yield is $22M/$25M/$27.5M per MW. Those utilization and yield figures belong to the EBITDA-bridge cross-check, not to the DCF roll. The <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm" className="underline">Q3 shareholder letter</a> gives $12–13B preliminary FY2027 revenue, new-deal ACV/MW above $25M, $17–20B expected customer prepayments and $40–45B capex. The December 1, 2026 BofA conference split the capex: about $30–35B for the ~1 GW added in 2027 and about $10B for owned sites delivering in 2028. New-deal ACV is not the fleet-wide recognized yield. In 4.5.0 the bear DCF uses the base margin path, so the EBITDA-bridge margins are 45.4%/47.7% bear, 45.4%/47.7% base and 50.4%/52.7% bull. The bear bridge is lower because the capacity case is smaller and 2027 capex in that financing snapshot is $20B, not because the margin rate is lower. The 2028 figure is the midpoint of the 2027 margin and the steady-state margin. These are estimates, not management margin guidance. The November 26 capacity revision assumes faster monetization of planned capacity in FY2028 in the base and bull cases, with no incremental Palantir revenue added on top of the MW model. The partnership is preferred rather than exclusive; conversion into paying production workloads remains unproven. The <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926105749/tm2624958d1_ex99-1.htm" className="underline">September 8 partnership filing</a> and <a href="https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm" className="underline">Palantir Q3 results</a> are context for that capacity choice, not a numerical probability.</p>
       <p>What still differs on purpose: scenario revenue uses average revenue-eligible megawatts rather than the cohort engine; the bear scenario turns off the DCF&apos;s customer-loss stress; prepayment and asset-backed-financing shares can differ from the DCF case; and the 5.5×/6×/8× multiples are scenario choices rather than a cash-flow result. The DCF&apos;s roughly $36B FY2028 base is an aggressive long-duration capacity sensitivity, not the 12-month revenue case. A 20% EBITDA haircut and one-turn multiple reduction hold financing fixed; actual dilution can worsen.</p>
-      <p>The FY2027 year-end financing snapshot proxies November 2027. No further note conversion is assumed before the snapshot; economic if-converted classification is solved at the scenario value using carrying claims, not the present-day DCF. This is not a prediction of legal conversion timing or settlement. A proposed issue price starts from the December 1 close of $103.64 less a 20% bear, 10% base, or 0% bull discount. If that price is above the scenario&apos;s own per-share output, the sale is modeled at the output. If the output is not positive, no sale is included and the cash shortfall remains. The separate DCF row is a one-year roll of unlevered enterprise value, bridged with today&apos;s capital structure and today&apos;s share count. It does not run the cash-floor stock sale. Negative equity is floored at zero for display; the raw figure is shown beside it. No arbitrary positive floor is imposed. EBITDA excludes GPU refresh, so multiples can overstate value when replacement capex is high. The model is not a fresh balance sheet, and excludes undrawn facilities and unverified subsequent financing.</p>
+      <p>The FY2027 year-end financing snapshot proxies November 2027. No further note conversion is assumed before the snapshot; economic if-converted classification is solved at the scenario value using carrying claims, not the present-day DCF. This is not a prediction of legal conversion timing or settlement. A proposed issue price starts from the December 1 close of $103.64 less a 20% bear, 10% base, or 0% bull discount. If that price is above the scenario&apos;s own per-share output, the sale is modeled at the output. If the output is not positive, no sale is included and the cash shortfall remains. The headline 12-month scenario is that one-year roll of unlevered enterprise value, bridged with today&apos;s capital structure and today&apos;s share count. It does not run the cash-floor stock sale. The EBITDA bridge is the cross-check. Negative equity is floored at zero for display; the raw figure is shown beside it. No arbitrary positive floor is imposed. EBITDA excludes GPU refresh, so multiples can overstate value when replacement capex is high. The model is not a fresh balance sheet, and excludes undrawn facilities and unverified subsequent financing.</p>
       <h2 className="text-lg font-medium text-foreground">Raw and floored values</h2>
       <p>
         Each case is shown floored at $0, beside the raw result. A negative raw value means
@@ -95,23 +96,37 @@ export default function MethodologyPage() {
         November 12, 2026), and that figure includes Avride and TripleTen. The AI-cloud segment
         printed about 50% in the second quarter of 2026 and 53.2% in the third quarter. The
         third-quarter print includes about $325 million of non-recurring partnership revenue.
-        The model&apos;s fourth-quarter 2026 margins are 29.1%, 35.3%, and 40%. For 2027 they are
-        36.4%, 45.4%, and 50.4%. From 2029 they are 40%, 50%, and 55%. 2028 is the midpoint
-        between 2027 and that steady state. These paths are estimates built from those prints.
+        In model 4.5.0 the bear uses the base margin path. Fourth-quarter 2026 margins are 35.3%, 35.3%, and 40%. For 2027 they are
+        45.4%, 45.4%, and 50.4%. From 2029 they are 50%, 50%, and 55%. 2028 is the midpoint
+        between 2027 and that steady state. The bear downside is the 1,800 MW cap and the curtailed 2027 check, not a second margin collapse. These paths are estimates built from the reported prints.
       </p>
       <p>
-        2026 capex in the letter is about $27 billion. 2027 capex is $40–45 billion, sized for
-        more than 1 GW of new capacity. From 2028 the model uses $40, $35, and $31.5 million
-        per energized IT megawatt. Seventy percent of that is treated as servers and network,
+        2026 capex in the letter is about $27 billion. 2027 capex is $40–45 billion. At the
+        December 1, 2026 BofA Securities Leveraged Finance Conference, management split that
+        plan: about $30–35 billion supports the roughly 1 GW added in 2027, and about $10 billion
+        is owned data centers for 2028 delivery, where the company controls the pace of the
+        investment. The model’s pre-build credit is cumulative capex through 2027 above the
+        all-in cost of megawatts energized by year-end 2027. Base and bull credits are about
+        $9.6 billion and $10.3 billion. The bear spends $20 billion in 2027, enough to fund
+        1,450 MW after capex already spent and about zero further pre-build, instead of the
+        old $45 billion check against that smaller fleet. From 2028 the model uses $36, $35, and $31.5 million
+        per energized IT megawatt in the bear, base and bull. Seventy percent of that is treated as servers and network,
         refreshed after five years. The other 30% is shell and power, over 15 years. Third-party
         benchmarks, not company figures, put a similar all-in cost near $35 million (Bernstein,
         about November 2025), $37.9 million (Samaritan Research), and $40.3 million (Scotiabank,
         via secondary reports).
       </p>
       <p>
-        The letter&apos;s payback is 1 year and 7 months for comparable one-to-three-year deals,
-        on a revenue basis, covering operating costs and capex, and excluding prepayments. This is not directly comparable with the model&apos;s compute-only contribution-margin calculation; the company figure covers opex and capex on a revenue basis. The model&apos;s deal-level payback,
-        using the server-and-network slice and a contribution margin, is 33.6 months in the bear,
+        On the December 1, 2026 BofA conference, management said core one-to-three-year AI cloud
+        payback had compressed from two to three years, to 1 year 10 months in the second quarter,
+        to 1 year 7 months in the third quarter, on a revenue basis, and sooner on a cash basis
+        after prepayments. The company is now selling five-year AI cloud contracts. Weighted-average
+        contract duration is above one year today and, on capacity already sold, above two years
+        by year-end 2027. Owned-rack and owned-data-center margin benefits are expected from the
+        second half of 2027 and to scale in 2028, when owned capacity exceeds 75% of new capacity
+        brought online. That path is what management tied to pre-tax breakeven by the end of 2027.
+        The disclosed 19-month figure covers opex and capex on a revenue basis. The model&apos;s deal-level payback,
+        using the server-and-network slice and a contribution margin, is 24.2 months in the bear,
         20.3 months in the base, and 14.8 months in the bull. The base is about 7% longer than
         19 months. The fleet-wide all-in payback is longer because it includes utilization, the
         group margin, and owned shell and power.
@@ -119,8 +134,19 @@ export default function MethodologyPage() {
       <h2 className="text-lg font-medium text-foreground">Financing and dilution</h2>
       <p>
         The company expects prepayments and asset-backed financing to cover 75–85% of 2027
-        capex. In the third quarter, prepayments on new deals covered more than 100% of the
-        associated capex. The present-value DCF headline does not depend on issuing new shares. The 12-month scenario may, but only at or below its own output. Prepayments
+        capex. At the December 1 conference, management put 2027 customer prepayments at
+        $17–20 billion and said that range is not a ceiling: it moves with pricing, duration
+        and prepayment volume, and not at the expense of price. They also expect more than
+        $10 billion of repeatable asset-backed financing in 2027, extending the $775 million
+        summer 2026 refinancing of an investment-grade contract across more than $40 billion
+        of Meta and Microsoft contracts. The Meta arrangement described there is about $27 billion
+        over five years: $12 billion of dedicated capacity plus up to $15 billion of purchase
+        commitment, with Meta obligated to buy remaining capacity at pre-agreed prices, which
+        management said provides investment-grade backing for financing cloud capacity. Blended
+        portfolio cash cost of financing was described as mid-single-digit. The balance of the
+        plan is the $7.4 billion of balance-sheet cash, operating cash flow and opportunistic
+        corporate financing. In the third quarter, prepayments on new deals covered more than 100% of the
+        associated capex. The present-value DCF does not depend on issuing new shares. The EBITDA-bridge cross-check may, but only at or below its own output. Prepayments
         enter free cash flow only as the change in deferred revenue. The opening
         current deferred revenue is released from the fourth quarter of 2026 through
         the third quarter of 2027. The opening non-current balance, $7,963.7 million,
@@ -137,12 +163,15 @@ export default function MethodologyPage() {
       <h2 className="text-lg font-medium text-foreground">Customer concentration</h2>
       <p>
         In the third quarter of 2026, three customers were 33%, 22%, and 15% of revenue. One
-        customer was 75% of receivables. The filings do not name them. In the bear, 100 MW
-        tied to the slipped New Jersey tranches are idle for two quarters in 2028 and then
-        re-let at 80% of the case rate. That megawatt count is an estimate. From 2029, 15% of
-        bear revenue, the smallest of those three customers, is removed for a year and then
-        re-let at 80%. Lost revenue keeps 80% of its margin as a cost. The model does not
-        stress the 22% customer separately, and it does not model receivables or credit losses.
+        customer was 75% of receivables. The filings do not name them. Model 4.4.0 idled 100 MW
+        tied to slipped New Jersey tranches and then removed 15% of bear revenue. Version 4.5.0
+        does not. At the December 1, 2026 BofA conference, management said the company had
+        navigated more than 40 phases in 2026, including bringing Bloom Energy into New Jersey,
+        and that delays were weeks to a few months rather than structural, with buffers already
+        in the 2027 guide. Stacking a customer-loss stress on a fleet that never grows past
+        1,800 MW wiped equity out even after capex was curtailed. The bear now keeps the
+        smaller fleet and the curtailed check, and it does not assume a lost top customer.
+        The model still does not stress the 22% customer separately, and it does not model receivables or credit losses.
       </p>
       <h2 className="text-lg font-medium text-foreground">Letter and call</h2>
       <p>
@@ -175,6 +204,7 @@ export default function MethodologyPage() {
       <h2 className="text-lg font-medium text-foreground">Change log</h2>
       <p>Earlier versions are not comparable with this one. They were replaced after review.</p>
       <ul className="list-disc space-y-2 pl-5">
+        <li>4.5.0, 2026-12-02. The 12-month headline is the one-year unlevered DCF roll: about $57 bear, $200 base and $602 bull, against the December 1 close of $103.64. The FY2028 EBITDA bridge (about $10 / $27 / $263) is a cross-check. The bear no longer spends $45B against a 1,800 MW fleet. 2027 bear capex is $20B, with no further pre-build, consistent with management&apos;s December 1 split of the $40–45B plan into about $30–35B for 2027 delivery and about $10B of owned-site spend for 2028. Price decline is 3.5% against a 3% cost decline, the vintage step is 22%, and the all-in cost is $36M per MW. Present value is about $3 bear, $96 base and $488 bull. Base and bull are unchanged from 4.4.0.</li>
         <li>4.4.0, 2026-12-02. Removed the manual 5% FY2027 base revenue haircut, restoring an untuned base of about $96 a share. Restored weights to 35% bear, 45% base and 20% bull. The 12-month scenario deducts year-end 2027 deferred revenue, uses the DCF margin path, and does not sell equity above its own output. The separate DCF row is a one-year unlevered roll on today&apos;s shares. The hand-entered close is the December 1, 2026 close of $103.64.</li>
         <li>4.3.0, 2026-11-26. Reweighted the scenarios to 20/45/35 and increased FY2028 revenue-eligible MW in the base and bull scenario cases; no change to the bear, FY2027 assumptions, or valuation multiples. Added a source-linked sovereign AI thesis. The weight change is reversed in 4.4.0.</li>
         <li>4.2.0, 2026-11-26. Introduced separate scenario cases using annual revenue-eligible capacity, company pricing and funding disclosures, a 6× FY2028 EBITDA base anchor and externally reported Morgan Stanley estimates. Separate DCF stress preserved.</li>

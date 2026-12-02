@@ -46,7 +46,7 @@ export function DcfModel({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted">
-        Model {MODEL_VERSION}, valued from {VALUATION_DATE}. This is educational arithmetic under the stated assumptions. It is not a price target, a forecast, a rating, or a recommendation.
+        Model {MODEL_VERSION}, valued from {VALUATION_DATE}. Scenario arithmetic under the stated assumptions. Not investment advice, a forecast, a rating, or a recommendation.
         The headline is unlevered free cash flow on today&apos;s shares. {REFERENCE_CLOSE.label}
       </p>
       <div className="grid gap-3 sm:grid-cols-4">
