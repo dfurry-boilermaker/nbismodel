@@ -1,3 +1,4 @@
+import { FinancialVisuals } from "@/components/model-visuals";
 import { CapitalStructure } from "@/components/capital-structure";
 import { FinancialCharts } from "@/components/result-charts";
 import { MetricValue, SourceA } from "@/components/metric-value";
@@ -39,6 +40,7 @@ export default function FinancialsPage() {
       </header>
 
       <FinancialCharts />
+      <FinancialVisuals />
 
       <div className="hidden overflow-x-auto rounded-xl border border-line lg:block">
         <table className="w-full min-w-[860px] text-left text-sm">
