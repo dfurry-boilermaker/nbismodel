@@ -1,6 +1,76 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "items": [
+    {
+      "id": "nvidia-congressional-scrutiny-dec2026",
+      "date": "2026-12-02",
+      "dateLabel": "Dec 1–2, 2026",
+      "category": "Partnership",
+      "status": "Developing congressional hearings",
+      "impact": "Negative",
+      "title": "NVIDIA congressional scrutiny over China chip diversion pressures NBIS",
+      "summary": "NVIDIA CEO Jensen Huang testified behind closed doors before Congress for more than 12 hours on December 1 over alleged diversion of advanced NVIDIA chips to China, followed by NVIDIA general counsel testimony on December 2 ahead of a public Senate Banking Committee hearing on December 3. Nebius shares fell in morning trading on December 2 alongside NVIDIA and AI infrastructure peers.",
+      "why": "Our view: Nebius’s compute roadmap is closely tied to NVIDIA supply, ecosystem momentum and sentiment, so export-control or compliance scrutiny around NVIDIA can create near-term valuation and multiple pressure even without a Nebius-specific allegation.",
+      "watch": "Watch the December 3 public Senate Banking Committee hearing for any export-control tightening, licensing changes or supply-chain compliance requirements affecting GPU allocations or international deployments.",
+      "sources": [
+        {
+          "label": "StreetInsider · Dec 2, 2026",
+          "url": "https://www.streetinsider.com/Investing/Nebius+Group+stock+slips+amid+Nvidia+congressional+scrutiny/27426216.html"
+        }
+      ]
+    },
+    {
+      "id": "bofa-credit-conference-dec2026",
+      "date": "2026-12-02",
+      "dateLabel": "Transcript reviewed Dec 2 · event Dec 1, 2026",
+      "category": "Financing",
+      "status": "Conference transcript reviewed",
+      "impact": "Mixed",
+      "title": "BofA credit conference: management details $40–45B 2027 CapEx split, >$10B ABF plan and Token Factory scale",
+      "summary": "In the December 1 BofA Securities Leveraged Finance Conference fireside chat, VP Corporate Development Nick Robinson and Head of IR Gili Naftalovich disclosed that roughly $10B of the $40–45B 2027 CapEx plan funds owned data centers for 2028 delivery, while $30–35B supports the ~1 GW added in 2027. Management expects $17–20B in 2027 customer prepayments ('not a ceiling') plus more than $10B in repeatable asset-backed financing against $40B+ Microsoft and Meta investment-grade contracts, keeping blended portfolio cash financing cost in the mid-single digits. Management also said Token Factory is already at 'multi-hundred million dollar scale and growing rapidly,' core 1–3 year payback improved to 1 year 7 months in Q3 (revenue basis), weighted-average AI cloud contract duration is tracking from just over 1 year now to over 2 years by year-end 2027, and owned capacity should exceed 75% of new capacity added in 2028.",
+      "why": "Our view: separating ~$10B of 2028-oriented owned-site spend from $30–35B of 2027 delivery CapEx and quantifying >$10B of expected asset-backed financing at mid-single-digit cash cost gives credit and equity investors clearer visibility into the funding bridge, while the 'multi-hundred million dollar' Token Factory disclosure is a tangible software-layer milestone.",
+      "watch": "Track actual closing terms and timing on the >$10B asset-backed financing, whether customer prepayments exceed $17–20B without pricing concessions, and whether colocation delays (characterized by management as weeks to months rather than structural) stay contained within 2027 guidance buffers. Pre-tax breakeven by end-2027 still does not mean positive free cash flow after growth CapEx.",
+      "sources": [
+        {
+          "label": "BofA conference full transcript · Dec 1",
+          "url": "https://stockanalysis.com/stocks/nbis/transcripts/821452-the-bofa-securities-leveraged-finance-conference/"
+        },
+        {
+          "label": "BofA official webcast / replay",
+          "url": "https://kvgo.com/2026-leveraged-finance-conference/nebius-group-nv-december"
+        },
+        {
+          "label": "Nebius Q3 shareholder letter · prior funding outlook",
+          "url": "https://assets.nebius.com/assets/24c6bfb3-c90e-4076-9fe9-c2ab736b51ec/Nebius-SHL-2026-Q3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rubin-agentx-inference-dec2026",
+      "date": "2026-12-02",
+      "dateLabel": "Reviewed Dec 2 · published Dec 1, 2026",
+      "category": "Product & ecosystem",
+      "status": "Company-run engineering benchmark",
+      "impact": "Mixed",
+      "title": "Nebius reports 12.6× inference throughput per provisioned MW on Rubin",
+      "summary": "Nebius reports a 12.6× gain versus its stated GB200 frontier at a matched P90 generation speed near 228 tokens/s/user on AgentX, using a tuned Kimi K3.1 Pro stack. A separate low-concurrency run reached 1,062 tokens/s/user. The measurements are company-run and have not been independently reproduced. The implied GB200 baseline, at or below 0.72 million tokens/s/MW, does not reconcile with published GB200 benchmark data of about 2.41 million tokens/s/MW at 226 tokens/s/user. The gap is unexplained. It is not, by itself, proof that either figure is wrong.",
+      "why": "Our view: a higher token rate per provisioned megawatt can reduce the power used for a given interactive workload. The hardware step is available to other Rubin operators, not only Nebius. The effect of 4-bit sparse execution on output quality was not measured. A higher token rate per megawatt also compresses dollars per token, so the ratio does not by itself support a higher revenue-per-megawatt assumption.",
+      "watch": "GB300 is already about 3× GB200 per megawatt at a similar speed, so the reported Rubin result is at most about 4× GB300 at 228 tokens/s/user. Independent reads of the same region put the gain nearer 2× per dollar at 100–120 tokens/s/user. The GB200 baseline gap above is still unresolved. Track replication, output quality, utilization and price per token before using the ratio as an economics input.",
+      "sources": [
+        {
+          "label": "Nebius engineering results · Dec 1",
+          "url": "https://nebius.com/blog/posts/nebius-achieves-nvidia-vera-rubin"
+        },
+        {
+          "label": "Public Kimi K3.1 Pro GB200 and GB300 benchmark",
+          "url": "https://inferencex.semianalysis.com/compare/kimi-k31-pro-gb200-vs-gb300"
+        },
+        {
+          "label": "Secondary summary · newruntime.com",
+          "url": "https://newruntime.com/analysis/research-rubin-beats-gb300-by-about-2x-per-dollar-on-agentic-serving-not-the-30x-to-67x/"
+        }
+      ]
+    },
     {
       "id": "israel-contracted-200mw-nvidia",
       "date": "2026-12-01",
@@ -41,41 +111,16 @@
       ]
     },
     {
-      "id": "bofa-credit-conference-dec2026",
-      "date": "2026-12-01",
-      "category": "Financing",
-      "status": "AI-generated conference summary / prior guidance corroborated",
-      "impact": "Mixed",
-      "title": "BofA conference: financing the 2027 capacity ramp remains central",
-      "summary": "A Quartr AI-generated summary of today’s BofA fireside chat emphasizes customer prepayments, repeatable asset-backed financing and balance-sheet resources. It also highlights longer customer commitments, owned-capacity growth and the end-2027 pre-tax breakeven target. The full conference transcript has not been independently reviewed here.",
-      "why": "Our view: funding visibility matters alongside demand. As prior context, the Q3 shareholder letter forecast prepayments and financing against existing investment-grade contracts covering 75–85% of $40–45B in 2027 CapEx. These figures predate the conference and are not presented as new guidance.",
-      "watch": "Compare the replay with the summary. Track financing close dates, cost, dilution, delivery milestones and the remaining funding requirement. Pre-tax breakeven does not mean positive free cash flow after growth CapEx.",
-      "sources": [
-        {
-          "label": "Quartr AI conference summary · Dec 1",
-          "url": "https://www.tradingview.com/news/urn:summary_document_transcript:quartr.com:4972085:0-nbis-prepayments-and-asset-backed-financing-support-2027-expansion-and-end-2027-break-even/"
-        },
-        {
-          "label": "BofA official webcast / replay",
-          "url": "https://kvgo.com/2026-leveraged-finance-conference/nebius-group-nv-december"
-        },
-        {
-          "label": "Nebius Q3 shareholder letter · prior funding outlook",
-          "url": "https://assets.nebius.com/assets/24c6bfb3-c90e-4076-9fe9-c2ab736b51ec/Nebius-SHL-2026-Q3.pdf"
-        }
-      ]
-    },
-    {
       "id": "ubs-conference-dec2026-preview",
       "date": "2026-12-01",
       "dateLabel": "Preview · event Dec 2, 2026, 12:15 PM ET",
       "category": "Investor events",
       "status": "Upcoming / no conference remarks yet",
       "impact": "Mixed",
-      "title": "UBS conference tomorrow: watch delivery, financing and enterprise inference",
-      "summary": "Nebius’s UBS Global Technology and AI fireside chat is scheduled for December 2 at 12:15 PM ET. Today’s BofA Credit Conference was scheduled for 8:50 AM ET. Nebius links both webcasts and replays through its investor hub.",
+      "title": "UBS conference today (Dec 2, 12:15 PM ET): watch delivery, financing and enterprise inference",
+      "summary": "Nebius’s UBS Global Technology and AI fireside chat is scheduled for December 2 at 12:15 PM ET. The December 1 BofA Credit Conference was scheduled for 8:50 AM ET. Nebius links both webcasts and replays through its investor hub.",
       "why": "Our research agenda: seek more detail on Israel’s contracted capacity, owned-site delivery, funding and conversion of enterprise demand into paid inference.",
-      "watch": "This is a preview, not a UBS recap. No UBS remarks, analyst rating change or price target are attributed to tomorrow’s event.",
+      "watch": "This is a preview, not a UBS recap. No UBS remarks, analyst rating change or scenario change are attributed to today (Dec 2, 12:15 PM ET).",
       "sources": [
         {
           "label": "Nebius official conference schedule",
@@ -109,6 +154,28 @@
         {
           "label": "TD SYNNEX announcement · Apr 16",
           "url": "https://news.tdsynnex.com/news/td-synnex-expands-ai-infrastructure-as-a-service-portfolio-with-dedicated-nvidia-hgx-b300-clusters-on-nebius-ai-cloud/"
+        }
+      ]
+    },
+    {
+      "id": "nasdaq-100-reconstitution-nov2026",
+      "date": "2026-11-30",
+      "dateLabel": "Cutoff Nov 30 · official list Dec 11, 2026",
+      "category": "Investor events",
+      "status": "Press estimate / awaiting official Nasdaq list",
+      "impact": "Positive",
+      "title": "Nebius appears to retain Nasdaq-100 seat past November 30 market-cap cutoff",
+      "summary": "Following the November 30, 2026 market-cap ranking cutoff for the annual Nasdaq-100 reconstitution, Investor’s Business Daily reported that Nebius appears to have stayed above the retention threshold while peer CoreWeave faces potential removal. Nasdaq’s official reconstitution announcement is scheduled for December 11, 2026, with changes effective December 21.",
+      "why": "Our view: retaining Nasdaq-100 membership avoids forced passive selling from index-tracking funds such as QQQ and preserves institutional liquidity relative to neocloud peers facing index exit risk.",
+      "watch": "Verify the official Nasdaq reconstitution list on December 11, 2026 before treating membership retention as final.",
+      "sources": [
+        {
+          "label": "Investor’s Business Daily · Nov 30, 2026",
+          "url": "https://www.investors.com/news/coreweave-nebius-nasdaq-100-reconstitution-nvidia-anthropic-gm-strategy/"
+        },
+        {
+          "label": "StreetInsider · Dec 2, 2026",
+          "url": "https://www.streetinsider.com/Investing/Nebius+Group+stock+slips+amid+Nvidia+congressional+scrutiny/27426216.html"
         }
       ]
     },
@@ -180,6 +247,28 @@
         "textKind": "summary",
         "context": "Syndicated commentary; original account and post URL unverified."
       }
+    },
+    {
+      "id": "hpe-neocloud-financing-warning-nov2026",
+      "date": "2026-11-24",
+      "dateLabel": "Nov 24–25, 2026",
+      "category": "Financing",
+      "status": "Peer earnings commentary / market reaction",
+      "impact": "Negative",
+      "title": "HPE CEO warning on neocloud vendor financing triggers two-day sector selloff",
+      "summary": "On Hewlett Packard Enterprise’s Q4 earnings call on November 23, CEO Antonio Neri stated that HPE Financial Services 'has not provided financing to neocloud or high-risk customers.' The remark sparked a broad neocloud selloff on November 24–25, with Nebius falling 10.7% on November 24 and opening lower on November 25 alongside CoreWeave and IREN.",
+      "why": "Our view: while HPE did not name Nebius or indicate any change to Nebius’s own credit facilities, the selloff highlights how sensitive neocloud multiples remain to any perceived tightening in external capital or vendor financing.",
+      "watch": "Compare sector-wide credit skepticism against Nebius’s actual 2027 financing execution—specifically customer prepayments and asset-backed financing tied to investment-grade contracts.",
+      "sources": [
+        {
+          "label": "Investing.com · Nov 24, 2026",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-nebius-stock-sliding-today-93CH-5048568"
+        },
+        {
+          "label": "Investing.com · Nov 25, 2026",
+          "url": "https://www.investing.com/news/stock-market-news/why-is-nebius-stock-sliding-today-93CH-5050956"
+        }
+      ]
     },
     {
       "id": "glm-routing-availability",

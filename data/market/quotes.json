@@ -1,23 +1,11 @@
 {
   "schemaVersion": 1,
   "symbol": "NBIS",
-  "retrievedAt": "2026-11-26",
-  "sourceUrl": "https://stockanalysis.com/stocks/nbis/history/",
-  "sourceTitle": "Stock Analysis historical NBIS closes (S&P Global Market Intelligence)",
+  "retrievedAt": "2026-12-01",
+  "sourceUrl": null,
+  "sourceTitle": null,
   "currency": "USD",
   "points": [
-    {
-      "date": "2026-10-28",
-      "close": 182.34
-    },
-    {
-      "date": "2026-10-29",
-      "close": 171.99
-    },
-    {
-      "date": "2026-10-30",
-      "close": 154.14
-    },
     {
       "date": "2026-11-02",
       "close": 141.39
@@ -89,7 +77,19 @@
     {
       "date": "2026-11-25",
       "close": 84.99
+    },
+    {
+      "date": "2026-11-27",
+      "close": 89.46
+    },
+    {
+      "date": "2026-11-30",
+      "close": 95.33
+    },
+    {
+      "date": "2026-12-01",
+      "close": 103.64
     }
   ],
-  "note": "21 consecutive completed trading sessions through November 25, 2026; split-adjusted closing prices, manually verified and not a live feed."
+  "note": "21 consecutive completed trading sessions through December 1, 2026; closing prices entered manually; not live; may be out of date."
 }

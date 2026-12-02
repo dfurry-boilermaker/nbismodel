@@ -8,22 +8,16 @@ export const metadata: Metadata = {
   description:
     "A public, sourced model of Nebius Group (NASDAQ: NBIS): reported financials, guidance versus actuals, data centers, and public prices.",
   metadataBase: new URL("https://nbismodel.com"),
-  icons: {
-    icon: [{ url: "/nebius-icon.png", type: "image/png", sizes: "600x600" }],
-    apple: [{ url: "/nebius-icon.png", type: "image/png", sizes: "600x600" }],
-  },
   openGraph: {
     type: "website",
-    siteName: "Nebius model — independent research",
-    title: "Nebius model — independent NBIS research",
-    description: "A public, independent model of Nebius Group: financials, guidance, valuation and data centers. Not affiliated with Nebius.",
-    images: [{ url: "/nebius-icon.png", width: 600, height: 600, alt: "Nebius N mark" }],
+    siteName: "Nebius model",
+    title: "Nebius model — educational NBIS scenarios",
+    description: "A public educational model of Nebius Group: reported figures, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
   },
   twitter: {
     card: "summary",
-    title: "Nebius model — independent NBIS research",
-    description: "Independent financials, guidance and valuation research. Not affiliated with Nebius.",
-    images: ["/nebius-icon.png"],
+    title: "Nebius model — educational NBIS scenarios",
+    description: "Educational financials, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
   },
 };
 

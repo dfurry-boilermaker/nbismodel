@@ -1,19 +1,19 @@
 {
-  "asOf": "2026-11-25",
-  "note": "CoreWeave comparable, using November 25 market cap, September 30 reported carrying debt and finance leases, unrestricted cash and marketable securities, and current FY2027 consensus EBITDA. Operating leases excluded. Not a peer average, live quote or a forecast. Target multiples are scenario judgments.",
+  "asOf": "2026-12-01",
+  "note": "CoreWeave cross-check. Market capitalization is the Q3 2026 earnings release weighted-average basic share count of 559 million times a manually entered December 1, 2026 close of $51.03. Debt, finance leases, unrestricted cash and marketable securities are from that release. Operating leases and restricted cash are excluded. FY2027 EBITDA is an external consensus input, not a filing figure and not company guidance. Not a live quote or a forecast.",
   "coreweave": {
-    "marketCapUsdM": 23670,
+    "closeUsd": 51.03,
+    "sharesMillion": 559,
+    "marketCapUsdM": 28525.77,
     "debtUsdM": 46873,
     "financeLeasesUsdM": 649,
     "cashUsdM": 4122,
     "securitiesUsdM": 62,
     "fy2027ConsensusEbitdaUsdM": 17221,
-    "enterpriseValueUsdM": 67008,
-    "evToEbitda": 3.8910632367458335,
+    "enterpriseValueUsdM": 71863.77,
+    "evToEbitda": 4.173031182858138,
     "sources": [
-      "https://stockanalysis.com/stocks/crwv/statistics/",
-      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
-      "https://www.marketscreener.com/quote/stock/COREWEAVE-INC-185380761/finances/"
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm"
     ]
   }
 }

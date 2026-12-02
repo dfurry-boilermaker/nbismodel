@@ -1,11 +1,11 @@
 import capital from "@/data/capital-structure.json";
 
-/** Model 4.0.0. Educational valuation arithmetic. Not a price target, forecast, rating, or recommendation. */
-export const MODEL_VERSION = "4.3.0";
-export const MARKET_CLOSE = { value: 84.99, asOf: "2026-11-25", source: "https://markets.ft.markitdigital.com/data/equities/tearsheet/historical?s=NBIS%3ANSQ" };
+/** Model 4.4.0. Educational valuation arithmetic. Not a price target, forecast, rating, or recommendation. */
+export const MODEL_VERSION = "4.4.0";
+export const MARKET_CLOSE = { value: 103.64, asOf: "2026-12-01" };
 export const VALUATION_DATE = "2026-11-24";
 /** Hand-entered close. Used only in the dilution panel, grids, and the bridge tie-out. Not in the headline path. */
-export const REFERENCE_CLOSE = { value: 87.31, asOf: "2026-11-24", label: "Closing price entered manually as of 2026-11-24; not live; may be out of date." };
+export const REFERENCE_CLOSE = { value: 103.64, asOf: "2026-12-01", label: "Closing price entered manually as of 2026-12-01; not live; may be out of date." };
 
 const TAX = 0.258;
 const CAPINT_STRIP = 0.0125;
@@ -123,7 +123,7 @@ const bearConc: Conc = {
 
 export const CASES: Record<CaseName, CaseInput> = {
   bear: {
-    weight: 0.20,
+    weight: 0.35,
     mw_ye: [650, 1450, 1600, 1750, 1800, 1800, 1800, 1800, 1800, 1800],
     lag_q: 2,
     util: 0.85,
@@ -179,7 +179,7 @@ export const CASES: Record<CaseName, CaseInput> = {
     conc: null,
   },
   bull: {
-    weight: 0.35,
+    weight: 0.20,
     mw_ye: [850, 1900, 3100, 4300, 5500, 5500, 5500, 5500, 5500, 5500],
     lag_q: 2,
     util: 0.92,
@@ -414,8 +414,6 @@ export function runCase(name: CaseName, overrides: Partial<CaseInput> & { margin
     full[y] = sum + 4 * OTHER_SEG_REV_Q;
     rev[y] = y === 2026 ? revQ[4 * i + 3] + OTHER_SEG_REV_Q : full[y];
   });
-  // A 5% FY2027 commissioning/availability haircut puts the base near the $12–13B preliminary outlook, without reducing installed capacity. Not company guidance.
-  if (name === "base") rev[2027] *= 0.95;
   const fy2026 = NINE_M.revenue + rev[2026];
   const concLoss: Record<number, number> = {};
   for (const y of YEARS) concLoss[y] = 0;
@@ -727,24 +725,41 @@ export const MODEL_TAX_RATE = TAX;
  */
 export const PRICE_TARGET_DATE = `${Number(VALUATION_DATE.slice(0, 4)) + 1}${VALUATION_DATE.slice(4)}`;
 
-/** Dated comparable, reconstructed using Q3 carrying debt and finance leases,
- * excluding operating leases and restricted cash. Consensus is not company guidance.
- * All values USD millions. Market capitalization is November 25, 2026. */
+/** Dated comparable. Balance-sheet figures are from the Q3 2026 earnings release.
+ * Operating leases and restricted cash are excluded. The share count is that
+ * release's weighted-average basic shares, times a manually entered Dec 1 close.
+ * FY2027 EBITDA is an external consensus input, not company guidance.
+ * All values USD millions except the close and the share count. */
 export const PEER_ANCHOR = {
-  marketCap: 23670, debt: 46873, financeLeases: 649, cash: 4122, securities: 62, fy2027Ebitda: 17221,
-  marketSource: "https://stockanalysis.com/stocks/crwv/statistics/",
+  close: 51.03,
+  closeAsOf: "2026-12-01",
+  sharesMillion: 559,
+  marketCap: 559 * 51.03,
+  debt: 46873,
+  financeLeases: 649,
+  cash: 4122,
+  securities: 62,
+  fy2027Ebitda: 17221,
   filingSource: "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
-  consensusSource: "https://www.marketscreener.com/quote/stock/COREWEAVE-INC-185380761/finances/",
 };
 export const PEER_MULTIPLE = (PEER_ANCHOR.marketCap + PEER_ANCHOR.debt + PEER_ANCHOR.financeLeases - PEER_ANCHOR.cash - PEER_ANCHOR.securities) / PEER_ANCHOR.fy2027Ebitda;
-// Independent research inputs, benchmarked against reported sell-side practice.
-// FY2028 upside assumes faster monetization of already planned capacity as enterprise inference broadens; no incremental Palantir contract revenue is booked.
-// Average revenue-eligible MW excludes noncommissioned capacity; utilization is
-// applied once. ACV is a modeled full-utilization yield, not reported fleet yield.
+
+/** FY2027 and FY2028 margins match the long-term DCF path for the same case.
+ * 2028 is the midpoint of the 2027 margin and the steady-state margin. */
+function caseMargins(name: CaseName) {
+  const margin = CASES[name].margin;
+  return { margin27: margin[2027], margin28: 0.5 * (margin[2027] + margin.ss) };
+}
+
+// Scenario inputs. Revenue uses annual average revenue-eligible MW, which is
+// intentionally not the cohort engine. FY2028 capacity assumes faster
+// monetization of already planned sites as enterprise inference broadens; no
+// incremental contract revenue is booked. Utilization is applied once. The
+// yield is a modeled full-use figure, not a reported fleet yield.
 export const TARGET_ASSUMPTIONS = {
-  bear: { multiple: 5.5, issueDiscount: 0.20, mw27: 520, mw28: 950, utilization: 0.85, yieldPerMw: 22, margin27: 0.43, margin28: 0.50, prepay: 17000, abfShare: 0.38 },
-  base: { multiple: 6, issueDiscount: 0.10, mw27: 550, mw28: 1100, utilization: 0.92, yieldPerMw: 25, margin27: 0.55, margin28: 0.60, prepay: 18500, abfShare: 0.40 },
-  bull: { multiple: 8, issueDiscount: 0, mw27: 620, mw28: 1450, utilization: 0.92, yieldPerMw: 27.5, margin27: 0.60, margin28: 0.65, prepay: 20000, abfShare: 0.40 },
+  bear: { multiple: 5.5, issueDiscount: 0.20, mw27: 520, mw28: 950, utilization: 0.85, yieldPerMw: 22, ...caseMargins("bear"), prepay: 17000, abfShare: 0.38 },
+  base: { multiple: 6, issueDiscount: 0.10, mw27: 550, mw28: 1100, utilization: 0.92, yieldPerMw: 25, ...caseMargins("base"), prepay: 18500, abfShare: 0.40 },
+  bull: { multiple: 8, issueDiscount: 0, mw27: 620, mw28: 1450, utilization: 0.92, yieldPerMw: 27.5, ...caseMargins("bull"), prepay: 20000, abfShare: 0.40 },
 };
 export const STREET_BENCHMARK = {
   asOf: "2026-11-13", target: 144, bear: 70, bull: 400, rating: "Equal-weight",
@@ -763,38 +778,85 @@ export function sellSideCase(name: CaseName) {
   });
 }
 
-function targetSnapshot(result: ModelResult, issuePrice: number) {
+function yearEndBook(result: ModelResult) {
   const targetYear = Number(PRICE_TARGET_DATE.slice(0, 4));
   const funding = financingPanel(result, []).fundingRows.filter(row => row.year <= targetYear);
   const snapshot = funding[funding.length - 1];
-  const equityIssued = funding.reduce((sum, row) => sum + row.equityDraw, 0);
+  const equityNeed = funding.reduce((sum, row) => sum + row.equityDraw, 0);
   const corporateDebt = funding.reduce((sum, row) => sum + row.corporateDraw, 0);
   const termRepayments = funding.reduce((sum, row) => sum + row.termLoanPrincipal, 0);
   const extraDebt = -TERM_LOAN + Math.max(0, TERM_LOAN_PRINCIPAL - termRepayments) + corporateDebt + snapshot.abfEnding;
   const stakes = result.name === "bear" ? 1064.9 : 1603.9;
-  const newShares = equityIssued / issuePrice * 1e6;
-  const valueAt = (ev: number) => bridge(ev, stakes, snapshot.endingCash - CASH, extraDebt, newShares, new Set<string>());
-  return { valueAt, equityIssued, stakes, cash: snapshot.endingCash };
+  const deferredRevenue = result.rows.find(row => row.year === targetYear)?.drEnd ?? 0;
+  return { endingCash: snapshot.endingCash, equityNeed, extraDebt, stakes, deferredRevenue };
+}
+
+/** Equity is not modeled as sold above the scenario's own per-share output.
+ * If that output is not positive, the cash raise is left out of the bridge. */
+function sharesAtScenarioValue(book: ReturnType<typeof yearEndBook>, ev: number, proposedPrice: number) {
+  const at = (shares: number, cash: number, deductDeferred: boolean) => bridge(
+    ev,
+    book.stakes,
+    cash - CASH,
+    book.extraDebt + (deductDeferred ? book.deferredRevenue : 0),
+    shares,
+    new Set<string>(),
+  );
+  if (!(book.equityNeed > 0) || !(proposedPrice > 0)) {
+    return { issuePrice: proposedPrice, newShares: 0, cash: book.endingCash, capped: false };
+  }
+  const proposedShares = book.equityNeed / proposedPrice * 1e6;
+  const proposedValue = at(proposedShares, book.endingCash, true).perShareRaw;
+  if (proposedValue >= proposedPrice) {
+    return { issuePrice: proposedPrice, newShares: proposedShares, cash: book.endingCash, capped: false };
+  }
+  if (!(proposedValue > 0)) {
+    return { issuePrice: proposedPrice, newShares: 0, cash: book.endingCash - book.equityNeed, capped: true };
+  }
+  let price = proposedValue;
+  for (let i = 0; i < 40; i += 1) {
+    const next = at(book.equityNeed / price * 1e6, book.endingCash, true).perShareRaw;
+    if (!(next > 0)) return { issuePrice: proposedPrice, newShares: 0, cash: book.endingCash - book.equityNeed, capped: true };
+    if (Math.abs(next - price) < 1e-4) return { issuePrice: next, newShares: book.equityNeed / next * 1e6, cash: book.endingCash, capped: true };
+    price = next;
+  }
+  return { issuePrice: price, newShares: book.equityNeed / price * 1e6, cash: book.endingCash, capped: true };
 }
 
 export function twelveMonthPriceTarget(result: ModelResult) {
   const elapsed = daysBetween(PRICE_TARGET_DATE) / 365;
   const interimPv = result.rows.filter(row => row.t <= elapsed).reduce((sum, row) => sum + row.pv, 0);
   const forwardEv = (result.ev - interimPv) * (1 + result.wacc) ** elapsed;
+  const stakes = result.name === "bear" ? 1064.9 : 1603.9;
+  // One-year roll of the unlevered DCF on today's capital structure. No stock sale.
+  const dcf = bridge(forwardEv, stakes);
   const assumption = TARGET_ASSUMPTIONS[result.name];
-  const issuePrice = MARKET_CLOSE.value * (1 - assumption.issueDiscount);
-  // The DCF stress retains its own operating and financing assumptions.
-  const dcf = targetSnapshot(result, issuePrice).valueAt(forwardEv);
+  const proposedPrice = MARKET_CLOSE.value * (1 - assumption.issueDiscount);
   const research = sellSideCase(result.name);
-  const snapshot = targetSnapshot(research, issuePrice);
+  const book = yearEndBook(research);
+  const issued = sharesAtScenarioValue(book, research.rows[2].ebitda * assumption.multiple, proposedPrice);
+  const at = (ev: number, deductDeferred: boolean) => bridge(
+    ev,
+    book.stakes,
+    issued.cash - CASH,
+    book.extraDebt + (deductDeferred ? book.deferredRevenue : 0),
+    issued.newShares,
+    new Set<string>(),
+  );
   const nextYearEbitda = research.rows[2].ebitda;
   const targetEv = nextYearEbitda * assumption.multiple;
-  const target = snapshot.valueAt(targetEv);
-  return { name: result.name, weight: result.weight, method: "forward-ebitda", issuePrice,
-    target: target.perShare, raw: target.perShareRaw, dcfRaw: dcf.perShareRaw, forwardEv, targetEv, nextYearEbitda,
-    stakes: snapshot.stakes, claims: target.claims, cash: snapshot.cash, shares: target.shares, equityIssued: snapshot.equityIssued,
+  const adjusted = at(targetEv, true);
+  const unadjusted = at(targetEv, false);
+  const equityIssued = issued.capped && issued.newShares === 0 ? 0 : book.equityNeed;
+  return { name: result.name, weight: result.weight, method: "forward-ebitda", issuePrice: issued.issuePrice,
+    issueCapped: issued.capped, proposedIssuePrice: proposedPrice,
+    target: adjusted.perShare, raw: adjusted.perShareRaw,
+    unadjustedTarget: unadjusted.perShare, unadjustedRaw: unadjusted.perShareRaw,
+    deferredRevenue: book.deferredRevenue,
+    dcfRaw: dcf.perShareRaw, forwardEv, targetEv, nextYearEbitda,
+    stakes: book.stakes, claims: adjusted.claims, cash: issued.cash, shares: adjusted.shares, equityIssued,
     fy2026: research.fy2026, fy2027: research.fy2027, fy2028: research.fy2028, ebitda27: research.rows[1].ebitda,
     capex27: research.inputs.capex2027, fundingCoverage: (research.inputs.prepay_2027 + research.inputs.abf_share * research.rows[1].capexNet) / research.inputs.capex2027,
     ...assumption,
-    lowerEbitdaTarget: snapshot.valueAt(targetEv * 0.8).perShare, lowerMultipleTarget: snapshot.valueAt(nextYearEbitda * (assumption.multiple - 1)).perShare };
+    lowerEbitdaTarget: at(targetEv * 0.8, true).perShare, lowerMultipleTarget: at(nextYearEbitda * (assumption.multiple - 1), true).perShare };
 }

@@ -66,9 +66,10 @@ if (!december || scoreGuidance(december, "2026-11-23").status !== "superseded") 
 // Financial regression assertions below still require review when model assumptions change.
 if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(MODEL_VERSION)) throw new Error(`invalid model version ${MODEL_VERSION}`);
 if (BASIC_ECONOMIC_SHARES !== 313_968_341) throw new Error(`basic shares ${BASIC_ECONOMIC_SHARES}`);
-if (REFERENCE_CLOSE.value !== 87.31 || REFERENCE_CLOSE.asOf !== "2026-11-24") throw new Error("hand-entered close drifted");
+if (REFERENCE_CLOSE.value !== 103.64 || REFERENCE_CLOSE.asOf !== "2026-12-01") throw new Error("hand-entered close drifted");
+if (MARKET_CLOSE.value !== REFERENCE_CLOSE.value || MARKET_CLOSE.asOf !== REFERENCE_CLOSE.asOf) throw new Error("displayed closes diverged");
 if (COMPUTE_SHARE_OF_CAPEX !== 0.7) throw new Error("compute share");
-if ([CASES.bear.weight, CASES.base.weight, CASES.bull.weight].join() !== "0.2,0.45,0.35") throw new Error("weights");
+if ([CASES.bear.weight, CASES.base.weight, CASES.bull.weight].join() !== "0.35,0.45,0.2") throw new Error("weights");
 if (CASES.bull.util !== 0.92 || Math.max(...CASES.bull.mw_ye) > 5500) throw new Error("bull cap");
 
 const [bear, base, bull] = allCases();
@@ -94,7 +95,10 @@ for (const item of cases) {
   }
 }
 if (Math.abs(base.fy2026 / 3000 - 1) > 0.05) throw new Error("base 2026 guide");
-if (base.fy2027 < 12000 || base.fy2027 > 13000) throw new Error("base 2027 guide");
+// Company preliminary outlook is $12–13B. The acceptance band is ±25% of $12B.
+// The untuned engine is disclosed even when it sits outside that outlook.
+if (Math.abs(base.fy2027 / 12000 - 1) > 0.25) throw new Error("base 2027 guide");
+console.log("base FY2027 disclosure", { fy2027: base.fy2027, companyBand: "12000-13000", check: "±25% of 12000" });
 if (Math.abs(base.q3Engine / 655.7 - 1) > 0.1) throw new Error(`q3 backtest ${base.q3Engine}`);
 const pay = { bear: bear.payback.deal, base: base.payback.deal, bull: bull.payback.deal };
 if (!(DISCLOSED_PAYBACK_MONTHS * 0.75 <= pay.base && pay.base <= DISCLOSED_PAYBACK_MONTHS * 1.25)) throw new Error(`payback ${pay.base}`);
@@ -123,14 +127,15 @@ if (Math.abs(atClose.claims - 14010.8) > 0.05 || Math.round(atClose.shares) !== 
   throw new Error(`bridge tie ${atClose.claims} ${atClose.shares}`);
 }
 const sides = sideRuns();
-if (Math.abs(sides.guide.raw - 51.32) > 0.02) throw new Error(`guide run ${sides.guide.raw}`);
-if (Math.abs(sides.lag.raw - 81.69) > 0.02) throw new Error(`lag run ${sides.lag.raw}`);
-if (Math.abs(sides.sfc0 - 122.12) > 0.02 || Math.abs(sides.sfc7 - 84.89) > 0.02) throw new Error(`sfc ${sides.sfc0} ${sides.sfc7}`);
-if (Math.abs(base.bridge.perShareRaw - 95.67) > 0.02) throw new Error(`base ${base.bridge.perShareRaw}`);
+if (Math.abs(sides.guide.raw - 51.96) > 0.02) throw new Error(`guide run ${sides.guide.raw}`);
+if (Math.abs(sides.lag.raw - 82.22) > 0.02) throw new Error(`lag run ${sides.lag.raw}`);
+if (Math.abs(sides.sfc0 - 122.79) > 0.02 || Math.abs(sides.sfc7 - 85.58) > 0.02) throw new Error(`sfc ${sides.sfc0} ${sides.sfc7}`);
+if (Math.abs(base.bridge.perShareRaw - 96.35) > 0.02) throw new Error(`base ${base.bridge.perShareRaw}`);
 if (Math.abs(bear.bridge.perShareRaw + 209.29) > 0.02) throw new Error(`bear ${bear.bridge.perShareRaw}`);
 if (Math.abs(bull.bridge.perShareRaw - 488.46) > 0.02) throw new Error(`bull ${bull.bridge.perShareRaw}`);
 const shown = weightedValue(cases);
 const unfloored = weightedRaw(cases);
+if (Math.abs(shown - 141.05) > 0.02 || Math.abs(unfloored - 67.8) > 0.02) throw new Error(`weights ${shown} ${unfloored}`);
 if (Math.abs(shown - cases.reduce((sum, item) => sum + item.weight * Math.max(0, item.bridge.perShareRaw), 0)) > 1e-6 || Math.abs(unfloored - cases.reduce((sum, item) => sum + item.weight * item.bridge.perShareRaw, 0)) > 1e-6) throw new Error(`weights ${shown} ${unfloored}`);
 for (const item of cases) {
   const quiet = runCase(item.name, { prepay_q4_2026: 0, prepay_2027: 0, prepay_share: 0 });
@@ -174,7 +179,9 @@ for (const item of cases) {
 }
 
 const quoteSnapshot = JSON.parse(readFileSync("data/market/quotes.json", "utf8"));
-if (quoteSnapshot.points.length !== 21 || quoteSnapshot.points.at(-1).close !== MARKET_CLOSE.value || quoteSnapshot.points.at(-1).date !== MARKET_CLOSE.asOf || !realizedVol(quoteSnapshot.points.map((p: { close: number }) => p.close))) throw new Error("dated quote snapshot");
+const quoteVol = realizedVol(quoteSnapshot.points.map((p: { close: number }) => p.close));
+if (quoteSnapshot.points.length !== 21 || quoteSnapshot.points.at(-1).close !== MARKET_CLOSE.value || quoteSnapshot.points.at(-1).date !== MARKET_CLOSE.asOf || !quoteVol || Math.abs(quoteVol - 1.712) > 0.005) throw new Error(`dated quote snapshot ${quoteVol}`);
+if (JSON.stringify(quoteSnapshot).match(/stockanalysis|marketscreener|markitdigital|Financial Times/i)) throw new Error("quote file still names a vendor table");
 const band = priceBand({ price: 100, annualVol: 0.8, horizonDays: 5, z: 1.96 });
 if ("error" in band || !(band.low < 100 && band.high > 100)) throw new Error("Vol band");
 
@@ -227,17 +234,42 @@ for (const target of forwardTargets) {
   if (Math.abs(target.fy2028 - (a.mw28 * a.utilization * a.yieldPerMw + 40)) > 1e-6 || Math.abs(target.nextYearEbitda - target.fy2028 * a.margin28) > 1e-6) throw new Error("sell-side capacity/revenue/EBITDA identity");
   const through2027 = financingPanel(original, []).fundingRows.filter(row => row.year <= 2027);
   const issuance = through2027.reduce((sum, row) => sum + row.equityDraw, 0);
-  if (Math.abs(target.equityIssued - issuance) > 1e-6) throw new Error("target financing window");
-  if (Math.abs(target.cash - through2027.at(-1)!.endingCash) > 1e-6) throw new Error("target closing cash");
+  const panelCash = through2027.at(-1)!.endingCash;
+  if (target.raw > 0 && Math.abs(target.equityIssued - issuance) > 1e-6) throw new Error("target financing window");
+  if (target.raw <= 0 && target.equityIssued !== 0) throw new Error("non-positive scenario still sells equity");
+  const expectedCash = target.equityIssued === 0 && issuance > 0 ? panelCash - issuance : panelCash;
+  if (Math.abs(target.cash - expectedCash) > 1e-6) throw new Error("target closing cash");
+  if (target.equityIssued > 0 && target.issuePrice > target.raw + 1e-3) throw new Error("equity issued above the scenario output");
 }
 const [bearTarget, baseTarget, bullTarget] = forwardTargets;
-if (Math.abs(PEER_MULTIPLE - 3.89) > 0.02) throw new Error("peer multiple");
+if (Math.abs(PEER_MULTIPLE - 4.17) > 0.02) throw new Error("peer multiple");
 for (const target of forwardTargets) {
   if (target.method !== "forward-ebitda" || Math.abs(target.targetEv - target.nextYearEbitda * TARGET_ASSUMPTIONS[target.name].multiple) > 1e-6) throw new Error("common target method");
   if (Math.abs(target.raw - (target.targetEv + target.cash + target.stakes - target.claims) / target.shares * 1e6) > 1e-6) throw new Error("target equity bridge");
-  if (target.lowerEbitdaTarget > target.target || target.lowerMultipleTarget > target.target) throw new Error("target sensitivity");
-  if (target.issuePrice !== MARKET_CLOSE.value * (1 - TARGET_ASSUMPTIONS[target.name].issueDiscount)) throw new Error("target issue price");
+  const prepayGap = target.unadjustedRaw - target.raw;
+  const straightGap = target.deferredRevenue / target.shares * 1e6;
+  if (!(target.deferredRevenue > 0) || !(prepayGap > 0) || Math.abs(prepayGap - straightGap) / straightGap > 0.05) throw new Error("deferred-revenue disclosure");
+  if (target.lowerEbitdaTarget > target.target + 1e-6 || target.lowerMultipleTarget > target.target + 1e-6) throw new Error("target sensitivity");
+  const proposed = MARKET_CLOSE.value * (1 - TARGET_ASSUMPTIONS[target.name].issueDiscount);
+  if (Math.abs(target.proposedIssuePrice - proposed) > 1e-6) throw new Error("target issue price");
+  if (!target.issueCapped && Math.abs(target.issuePrice - proposed) > 1e-6) throw new Error("uncapped issue price");
 }
 if (baseTarget.fy2027 < 12000 || baseTarget.fy2027 > 13000 || baseTarget.multiple !== 6) throw new Error("research base guidance/valuation");
-if (!(bearTarget.dcfRaw < 0 && bearTarget.target > 0 && bearTarget.target < baseTarget.target && baseTarget.target < bullTarget.target)) throw new Error("target scenario ordering");
-console.log("12-month targets", forwardTargets.map(({ name, target, raw }) => ({ name, target, raw })));
+if (!(bearTarget.dcfRaw < 0 && bearTarget.raw < 0 && bearTarget.target === 0 && bearTarget.target < baseTarget.target && baseTarget.target < bullTarget.target)) throw new Error("target scenario ordering");
+if (bearTarget.equityIssued !== 0) throw new Error("bear equity issuance");
+console.log("12-month targets", forwardTargets.map(({ name, target, raw, unadjustedRaw, dcfRaw, equityIssued, issuePrice }) => ({ name, target, raw, unadjustedRaw, dcfRaw, equityIssued, issuePrice })));
+
+const news = JSON.parse(readFileSync("data/news.json", "utf8"));
+const impacts = new Set(["Positive", "Mixed", "Negative"]);
+if (news.asOf !== "2026-12-02") throw new Error("news asOf");
+const seen = new Set<string>();
+for (const item of news.items) {
+  if (seen.has(item.id) || !impacts.has(item.impact) || !item.title || !item.summary || !item.why || !item.watch || !item.sources?.length) throw new Error(`news item ${item.id}`);
+  seen.add(item.id);
+}
+for (const id of ["nvidia-congressional-scrutiny-dec2026", "nasdaq-100-reconstitution-nov2026", "hpe-neocloud-financing-warning-nov2026", "rubin-agentx-inference-dec2026"]) {
+  if (!seen.has(id)) throw new Error(`missing news ${id}`);
+}
+const bofa = news.items.find((item: { id: string }) => item.id === "bofa-credit-conference-dec2026");
+const ubs = news.items.find((item: { id: string }) => item.id === "ubs-conference-dec2026-preview");
+if (!bofa || !String(bofa.summary).includes("multi-hundred million") || !String(ubs.title).includes("today (Dec 2, 12:15 PM ET)") || String(ubs.watch).includes("tomorrow")) throw new Error("news wording");
