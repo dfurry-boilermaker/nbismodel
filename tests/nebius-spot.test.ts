@@ -74,7 +74,7 @@ test("daily quote history does not backfill averages or connect across missing d
 
 test("rendering distinguishes cached quotes, hourly means, gaps and empty/stale source data", () => {
   const markup = renderToStaticMarkup(createElement(SpotPriceDashboard, { data: data(), initialNow: +now }));
-  assert.match(markup, /Latest cached quote/);
+  assert.match(markup, /saved quote/);
   assert.match(markup, /\$14.1/);
   assert.match(markup, /\$2/);
   assert.match(markup, /not weighted by time/);
