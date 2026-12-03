@@ -66,6 +66,8 @@ Price scripts retain one observation per UTC day, including unchanged prices. Th
 
 For public token volume, set the repository Actions secret `OPENROUTER_API_KEY` (an ordinary OpenRouter API key), then run the Refresh public data workflow. The usage fetcher collects the previous 90 days of daily public rankings, retaining up to 365 days locally. It stores no API key and makes no inference calls. Source: [OpenRouter rankings](https://openrouter.ai/rankings), CC BY 4.0. This is aggregate OpenRouter demand, not Nebius-specific traffic. Local refresh: `node scripts/fetch-openrouter-usage.mjs` with the key in the environment.
 
+The token chart now stacks the supported all-provider dataset with exact raw-count inspection, coverage and missing-day labels. Nebius-routed daily history remains unavailable pending a verified provider-level source. See [data availability and cache contract](docs/openrouter-token-data.md) for evidence, limits and the request budget. Run `npm run test:usage` for the cache and chart calculation checks.
+
 Satellite scenes are Copernicus Sentinel-2 L2A. Search hits the public Planetary Computer STAC API and the Copernicus Data Space STAC API. Pixel download from Copernicus Data Space needs an account. `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` are reserved in `.env.example` and are not used yet. Crops are rendered from Planetary Computer, which mirrors the same archive. Each image is labeled with the scene acquisition time. Resolution is 10 meters.
 
 Token Factory's robots.txt allows only the public catalog API. The GPU fetcher requests the markdown form of the docs page. OpenRouter's robots.txt allows the API.

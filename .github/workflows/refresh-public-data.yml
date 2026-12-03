@@ -6,9 +6,20 @@ on:
     - cron: "0 7 * * *"
     - cron: "0 4 1 * *"
   workflow_dispatch:
+    inputs:
+      usage_only:
+        description: Refresh only the cached public token dataset
+        type: boolean
+        default: false
+
+# Both data jobs write to the same branch. Never cancel a cache publication mid-push.
+concurrency:
+  group: public-data-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   prices:
+    timeout-minutes: 15
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 7 * * *'
     runs-on: ubuntu-latest
     permissions:
@@ -21,12 +32,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run fetch:prices
+        if: inputs.usage_only != true
       - name: Refresh public token usage
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node scripts/fetch-openrouter-usage.mjs
         continue-on-error: true
-      - name: Commit price snapshots
+      - name: Commit cached public snapshots
         run: |
           git config user.name "nbismodel-refresh"
           git config user.email "nbismodel-refresh@users.noreply.github.com"
@@ -35,7 +47,13 @@ jobs:
             echo "No price changes"
           else
             git commit -m "Refresh public price snapshots"
-            git push
+            # Another commit can land while public APIs are being fetched.
+            # Retry publication without repeating any API requests; conflicts fail closed.
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" || exit 1
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            done
+            exit 1
           fi
 
   satellite:

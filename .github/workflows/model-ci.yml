@@ -28,6 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Test token data, cache safety and chart calculations
+        run: npm run test:usage
       - name: Validate financial model and source data
         run: npm run validate
       - name: Type check and production build
