@@ -28,78 +28,16 @@
       ]
     },
     {
-      "id": "recursive-flint-production-nov2026",
-      "date": "2026-12-02",
-      "dateLabel": "Reviewed Dec 2 · announced Nov 25, 2026",
-      "category": "Customer signal",
-      "status": "Company case study / archived X post",
-      "impact": "Positive",
-      "title": "Recursive deploys Flint on dedicated Token Factory endpoint",
-      "summary": "Nebius reports 2.26 million requests in the first 113 hours of production on a dedicated 16-GPU US endpoint, with performance targets met in every measured hour and 99.995% of requests free of server-side errors. Measurements are provider-reported.",
-      "why": "Custom-weight integration and dedicated production serving demonstrate a managed inference use case beyond GPU rental.",
-      "watch": "Commercial terms and sustained paid usage are undisclosed. Migration, weak repeat usage or failure to expand would weaken the thesis.",
-      "sources": [
-        {
-          "label": "Original X post",
-          "url": "https://x.com/nebiustf/status/2125655724629868628"
-        },
-        {
-          "label": "Archived company case study",
-          "url": "https://www.nitter.cf/nebiustf/article/2125654160448041059"
-        },
-        {
-          "label": "Customer Atlas source index",
-          "url": "https://nebiusatlas.com/customers/recursive/sources"
-        }
-      ]
-    },
-    {
-      "id": "openrouter-routing-decline-dec2026",
-      "date": "2026-12-02",
-      "dateLabel": "Data through Dec 1, 2026",
-      "category": "Inference telemetry",
-      "status": "Independent telemetry / cause unconfirmed",
-      "impact": "Negative",
-      "title": "OpenRouter traffic and estimated billings retreat sharply",
-      "summary": "Vantage historical series shows 237.5B tokens on Dec 1 versus 661.3B on Nov 30, down 64.1%; estimated gross billings fell from $112.4K to $49.6K and share from 1.6% to 0.6%. The dashboard headline observed count is separately 245.9B; comparisons use the consistent historical table.",
-      "why": "The reversal highlights routing concentration and volatility in a measurable inference distribution channel.",
-      "watch": "A sustained rebound or historical data revision would weaken the adverse signal. One day does not establish churn, total Token Factory revenue or margin deterioration.",
-      "sources": [
-        {
-          "label": "Vantage cache-adjusted provider history",
-          "url": "https://routers.vantage.sh/providers/nebius?pricing=cache"
-        }
-      ]
-    },
-    {
-      "id": "nvidia-congressional-scrutiny-dec2026",
-      "date": "2026-12-02",
-      "dateLabel": "Dec 1–2, 2026",
-      "category": "Partnership",
-      "status": "Developing congressional hearings",
-      "impact": "Negative",
-      "title": "NVIDIA congressional scrutiny over China chip diversion pressures NBIS",
-      "summary": "NVIDIA CEO Jensen Huang testified behind closed doors before Congress for more than 12 hours on December 1 over alleged diversion of advanced NVIDIA chips to China, followed by NVIDIA general counsel testimony on December 2 ahead of a public Senate Banking Committee hearing on December 3. Nebius shares fell in morning trading on December 2 alongside NVIDIA and AI infrastructure peers.",
-      "why": "Our view: Nebius’s compute roadmap is closely tied to NVIDIA supply, ecosystem momentum and sentiment, so export-control or compliance scrutiny around NVIDIA can create near-term valuation and multiple pressure even without a Nebius-specific allegation.",
-      "watch": "Watch the December 3 public Senate Banking Committee hearing for any export-control tightening, licensing changes or supply-chain compliance requirements affecting GPU allocations or international deployments.",
-      "sources": [
-        {
-          "label": "StreetInsider · Dec 2, 2026",
-          "url": "https://www.streetinsider.com/Investing/Nebius+Group+stock+slips+amid+Nvidia+congressional+scrutiny/27426216.html"
-        }
-      ]
-    },
-    {
       "id": "bofa-credit-conference-dec2026",
       "date": "2026-12-02",
       "dateLabel": "Transcript reviewed Dec 2 · event Dec 1, 2026",
       "category": "Financing",
       "status": "Conference transcript reviewed",
       "impact": "Mixed",
-      "title": "BofA credit conference: management details $40–45B 2027 CapEx split, >$10B ABF plan and Token Factory scale",
-      "summary": "In the December 1 BofA Securities Leveraged Finance Conference fireside chat, VP Corporate Development Nick Robinson and Head of IR Gili Naftalovich split the $40–45B 2027 CapEx plan into about $30–35B for the ~1 GW added in 2027 and about $10B mainly for owned data centers, where management said it controls the pace of the investment, laying the foundation for 2028 delivery. Expected 2027 funding is $17–20B of customer prepayments (not a ceiling; driven by pricing, duration and prepayment volume, and not at the expense of price) plus more than $10B of repeatable asset-backed financing, extending the $775M summer 2026 investment-grade contract refinancing across $40B+ of Meta and Microsoft contracts. The Meta structure described is about $27B over five years: $12B of dedicated capacity plus up to $15B of purchase commitment backstopping Nebius AI cloud capacity at pre-agreed prices. Blended portfolio cash cost was described as mid-single-digit, with the balance from $7.4B of balance-sheet cash, operating cash flow and opportunistic corporate financing. Core 1–3 year payback moved from 2–3 years to 1 year 10 months in Q2 and 1 year 7 months in Q3 on a revenue basis, sooner on a cash basis after prepayments. The company is selling 5-year AI cloud contracts; weighted-average duration is above 1 year today and, on capacity already sold, above 2 years by year-end 2027. Owned-rack and owned-data-center margin benefits start in the second half of 2027 and scale in 2028, when owned capacity exceeds 75% of new capacity brought online, alongside the pre-tax breakeven aim for the end of 2027. Management said more than 40 phases were navigated in 2026, including Bloom Energy in New Jersey, and that delays were weeks to a few months, not years and not structural, with buffers in the 2027 guide. Token Factory was described as already at multi-hundred million dollar scale and growing rapidly, with growing traction in Tavily and an asset-light partner model.",
-      "why": "Separating about $10B of 2028 owned-site spend from $30–35B of 2027 delivery CapEx, and putting more than $10B of asset-backed financing next to the Meta and Microsoft contracts at a mid-single-digit cash cost, is the funding bridge the 2027 plan is written against. The Token Factory comment is a software-layer scale marker, not a booked revenue figure.",
-      "watch": "Track closing terms and timing on the >$10B asset-backed financing, whether prepayments clear $17–20B without price concessions, and whether the weeks-to-a-few-months delays stay inside the 2027 buffers. Pre-tax breakeven by the end of 2027 still does not mean positive free cash flow after growth CapEx.",
+      "title": "BofA: the 2027 investment plan includes about $10B for 2028 delivery",
+      "summary": "Management split the $40–45B 2027 CapEx plan into about $30–35B for capacity added in 2027 and about $10B for owned sites delivering in 2028. Expected funding includes $17–20B of customer prepayments and more than $10B of asset-backed financing. Blended portfolio cash cost was described as mid-single-digit. Management also described Token Factory as already at multi-hundred-million-dollar scale; this is not a reported catalog revenue figure.",
+      "why": "The delivery-year split matters when comparing investment with revenue. Expected prepayments and asset-backed borrowing reduce the residual funding requirement, but are not completed financing.",
+      "watch": "Financing closings, prepayment receipts and site delivery. The end-2027 pre-tax breakeven aim does not imply positive free cash flow after growth CapEx.",
       "sources": [
         {
           "label": "BofA conference full transcript · Dec 1",
@@ -160,49 +98,6 @@
       ]
     },
     {
-      "id": "nemotron-4-super-nvidia-dec2026",
-      "date": "2026-12-01",
-      "category": "Product & ecosystem",
-      "status": "NVIDIA announcement / Nebius implication inferred",
-      "impact": "Positive",
-      "title": "Nemotron 4 Super expands the enterprise agent opportunity for Nebius",
-      "summary": "NVIDIA announced Nemotron 4 Super for early 2027, followed by Ultra and Lightning. NVIDIA claims up to 5× higher throughput across selected coding, math and multilingual benchmarks. Nebius already offers Nemotron 3 Super through Token Factory; the new announcement does not confirm Nemotron 4 availability on Nebius.",
-      "why": "Our view: more capable open models could drive enterprise inference and customization on Nebius. Better efficiency may improve serving economics and broaden adoption.",
-      "watch": "Track a Nebius launch, production benchmarks, paid usage and margins. Higher throughput also reduces compute per task; demand growth must offset that efficiency. This is neither an exclusive partnership nor a disclosed new customer contract.",
-      "sources": [
-        {
-          "label": "NVIDIA Nemotron 4 announcement · Dec 1",
-          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
-        },
-        {
-          "label": "Existing Nemotron 3 Super on Token Factory",
-          "url": "https://nebius.com/blog/posts/nemotron3-super-now-available"
-        }
-      ]
-    },
-    {
-      "id": "ubs-conference-dec2026-preview",
-      "date": "2026-12-01",
-      "dateLabel": "Preview · event Dec 2, 2026, 12:15 PM ET",
-      "category": "Investor events",
-      "status": "Historical preview / see Dec 3 transcript recap",
-      "impact": "Mixed",
-      "title": "UBS conference preview (Dec 2, 12:15 PM ET): delivery, financing and enterprise inference",
-      "summary": "Nebius’s UBS Global Technology and AI fireside chat is scheduled for December 2 at 12:15 PM ET. The December 1 BofA Credit Conference was scheduled for 8:50 AM ET. Nebius links both webcasts and replays through its investor hub.",
-      "why": "Our research agenda: seek more detail on Israel’s contracted capacity, owned-site delivery, funding and conversion of enterprise demand into paid inference.",
-      "watch": "Historical preview written before the conference. See the Dec 3 UBS recap for management remarks; no analyst rating or scenario change is attributed to this preview.",
-      "sources": [
-        {
-          "label": "Nebius official conference schedule",
-          "url": "https://nebius.com/newsroom/nebius-to-participate-in-upcoming-investor-conferences-2026"
-        },
-        {
-          "label": "Investor hub · webcasts and replays",
-          "url": "https://nebius.com/investor-hub"
-        }
-      ]
-    },
-    {
       "id": "enterprise-channel-conversion-dec2026",
       "date": "2026-12-01",
       "category": "Customer signal",
@@ -224,194 +119,6 @@
         {
           "label": "TD SYNNEX announcement · Apr 16",
           "url": "https://news.tdsynnex.com/news/td-synnex-expands-ai-infrastructure-as-a-service-portfolio-with-dedicated-nvidia-hgx-b300-clusters-on-nebius-ai-cloud/"
-        }
-      ]
-    },
-    {
-      "id": "nasdaq-100-reconstitution-nov2026",
-      "date": "2026-11-30",
-      "dateLabel": "Cutoff Nov 30 · official list Dec 11, 2026",
-      "category": "Investor events",
-      "status": "Press estimate / awaiting official Nasdaq list",
-      "impact": "Positive",
-      "title": "Nebius appears to retain Nasdaq-100 seat past November 30 market-cap cutoff",
-      "summary": "Following the November 30, 2026 market-cap ranking cutoff for the annual Nasdaq-100 reconstitution, Investor’s Business Daily reported that Nebius appears to have stayed above the retention threshold while peer CoreWeave faces potential removal. Nasdaq’s official reconstitution announcement is scheduled for December 11, 2026, with changes effective December 21.",
-      "why": "Our view: retaining Nasdaq-100 membership avoids forced passive selling from index-tracking funds such as QQQ and preserves institutional liquidity relative to neocloud peers facing index exit risk.",
-      "watch": "Verify the official Nasdaq reconstitution list on December 11, 2026 before treating membership retention as final.",
-      "sources": [
-        {
-          "label": "Investor’s Business Daily · Nov 30, 2026",
-          "url": "https://www.investors.com/news/coreweave-nebius-nasdaq-100-reconstitution-nvidia-anthropic-gm-strategy/"
-        },
-        {
-          "label": "StreetInsider · Dec 2, 2026",
-          "url": "https://www.streetinsider.com/Investing/Nebius+Group+stock+slips+amid+Nvidia+congressional+scrutiny/27426216.html"
-        }
-      ]
-    },
-    {
-      "id": "openrouter-888b",
-      "date": "2026-11-26",
-      "dateLabel": "Data through Nov 25, 2026",
-      "category": "Inference telemetry",
-      "status": "Social lead / independently corroborated",
-      "impact": "Positive",
-      "title": "Token Factory reaches 888.2 billion daily OpenRouter tokens",
-      "summary": "X researcher @MarcelLarsen_ highlighted a record day. Independent Vantage analytics show 888.2B tokens on November 25, a 726.2B seven-day daily average versus 221.5B over 30 days, and 2.4% daily token share. Vantage estimates $89.7K of daily OpenRouter-attributable gross billings, not Nebius reported revenue.",
-      "why": "This is a measurable leading indicator of managed inference adoption and capacity monetization. The seven-day average is about 3.3× the 30-day average.",
-      "watch": "Check whether growth persists beyond promotions and concentrated DeepSeek traffic. Cached input discounts, model mix, revenue sharing and GPU cost mean tokens alone do not establish margins or total Token Factory revenue.",
-      "sources": [
-        {
-          "label": "X researcher profile · Marcel Larsen",
-          "url": "https://x.com/MarcelLarsen_"
-        },
-        {
-          "label": "Indexed social commentary",
-          "url": "https://www.sotwe.com/MarcelLarsen_?lang=id"
-        },
-        {
-          "label": "Vantage OpenRouter provider data",
-          "url": "https://routers.vantage.sh/providers/nebius?pricing=cache"
-        }
-      ],
-      "social": {
-        "author": "Marcel Larsen",
-        "handle": "MarcelLarsen_",
-        "url": "https://x.com/MarcelLarsen_",
-        "kind": "profile",
-        "text": "Highlighted a record day for Nebius on OpenRouter.",
-        "textKind": "summary",
-        "context": "Original individual post URL unavailable."
-      }
-    },
-    {
-      "id": "openrouter-kimi-mix",
-      "date": "2026-11-26",
-      "dateLabel": "Data through Nov 25, 2026",
-      "category": "Inference telemetry",
-      "status": "Social lead / independent estimate",
-      "impact": "Positive",
-      "title": "Kimi K3.1 Pro drives disproportionate estimated inference billings",
-      "summary": "A November 24 social commentary item highlighted Kimi traffic growth. Vantage estimates 104.7B daily Kimi K3.1 Pro tokens on November 25 and $46.2K in gross billings, around 52% of estimated Nebius OpenRouter billings despite only around 12% of allocated tokens.",
-      "why": "Higher-value model mix can matter more than raw token volume. This is a concrete reason to track model-level effective prices and traffic mix.",
-      "watch": "Estimates depend on model allocation and cache assumptions; no audited revenue or margin data. Watch persistence of premium traffic and routing share.",
-      "sources": [
-        {
-          "label": "Social commentary syndication · Nov 24",
-          "url": "https://www.kucoin.com/news/insight/NBIS/6b059dc6e284a300073fcd66"
-        },
-        {
-          "label": "Vantage model economics",
-          "url": "https://routers.vantage.sh/providers/nebius?pricing=cache"
-        },
-        {
-          "label": "OpenRouter Kimi model",
-          "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
-        }
-      ],
-      "social": {
-        "author": "X commentary",
-        "url": "https://www.kucoin.com/news/insight/NBIS/6b059dc6e284a300073fcd66",
-        "kind": "archive",
-        "text": "Highlighted rising Kimi model traffic on Nebius.",
-        "textKind": "summary",
-        "context": "Syndicated commentary; original account and post URL unverified."
-      }
-    },
-    {
-      "id": "hpe-neocloud-financing-warning-nov2026",
-      "date": "2026-11-24",
-      "dateLabel": "Nov 24–25, 2026",
-      "category": "Financing",
-      "status": "Peer earnings commentary / market reaction",
-      "impact": "Negative",
-      "title": "HPE CEO warning on neocloud vendor financing triggers two-day sector selloff",
-      "summary": "On Hewlett Packard Enterprise’s Q4 earnings call on November 23, CEO Antonio Neri stated that HPE Financial Services 'has not provided financing to neocloud or high-risk customers.' The remark sparked a broad neocloud selloff on November 24–25, with Nebius falling 10.7% on November 24 and opening lower on November 25 alongside CoreWeave and IREN.",
-      "why": "Our view: while HPE did not name Nebius or indicate any change to Nebius’s own credit facilities, the selloff highlights how sensitive neocloud multiples remain to any perceived tightening in external capital or vendor financing.",
-      "watch": "Compare sector-wide credit skepticism against Nebius’s actual 2027 financing execution—specifically customer prepayments and asset-backed financing tied to investment-grade contracts.",
-      "sources": [
-        {
-          "label": "Investing.com · Nov 24, 2026",
-          "url": "https://www.investing.com/news/stock-market-news/why-is-nebius-stock-sliding-today-93CH-5048568"
-        },
-        {
-          "label": "Investing.com · Nov 25, 2026",
-          "url": "https://www.investing.com/news/stock-market-news/why-is-nebius-stock-sliding-today-93CH-5050956"
-        }
-      ]
-    },
-    {
-      "id": "glm-routing-availability",
-      "date": "2026-11-24",
-      "category": "Inference telemetry",
-      "status": "Independent tracker / unconfirmed cause",
-      "impact": "Mixed",
-      "title": "OpenRouter model availability is not uniformly expanding",
-      "summary": "NBIS Tracker recorded that Nebius was no longer listed for GLM 5.3 Flash on OpenRouter on November 24, alongside an unavailable Token Factory post-training service. These are tracker observations rather than company-confirmed outages or contract losses.",
-      "why": "Rapid traffic growth can coexist with capacity constraints or routing changes. Reliability and breadth of model availability matter for enterprise retention.",
-      "watch": "Check current listings and status before interpreting duration or cause; a delisting is not evidence of customer churn.",
-      "sources": [
-        {
-          "label": "NBIS Tracker · November 24 log",
-          "url": "https://nbistracker.com/log/2026-11-24"
-        },
-        {
-          "label": "OpenRouter model catalog",
-          "url": "https://openrouter.ai/models"
-        }
-      ]
-    },
-    {
-      "id": "databricks-isolation",
-      "date": "2026-11-24",
-      "dateLabel": "Coverage · Nov 24, 2026",
-      "category": "Customer signal",
-      "status": "Reported / inferred",
-      "impact": "Positive",
-      "title": "Databricks co-founder flags a potential neocloud security moat",
-      "summary": "Patrick Wendell said only one neocloud had met a sufficiently robust isolation bar to potentially run Databricks customer workloads. Nebius had separately disclosed that Databricks selected its AI Cloud for demanding AI R&D after an evaluation.",
-      "quote": "robust enough isolation",
-      "attribution": "Patrick Wendell, Databricks co-founder, on X (as quoted by TIKR)",
-      "why": "A stringent tenant-isolation and physical-security review could differentiate Nebius from commodity GPU rental and support regulated enterprise adoption.",
-      "watch": "Wendell did not identify the provider in the post. The link to Nebius is an inference; live customer workloads, revenue and exclusivity remain unconfirmed.",
-      "sources": [
-        {
-          "label": "Original X post (may require login)",
-          "url": "https://x.com/pwendell/status/2124574208122593527"
-        },
-        {
-          "label": "TIKR reporting · Nov 24",
-          "url": "https://www.tikr.com/blog/databricks-co-founder-says-just-one-neocloud-has-robust-enough-isolation-my-guess-its-probably-not-coreweave?tlnk=yf-261124-wcppqc25"
-        },
-        {
-          "label": "Nebius shareholder letter · Nov 12",
-          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
-        }
-      ],
-      "social": {
-        "author": "Patrick Wendell",
-        "handle": "pwendell",
-        "url": "https://x.com/pwendell/status/2124574208122593527",
-        "kind": "post",
-        "text": "robust enough isolation",
-        "textKind": "excerpt",
-        "context": "Excerpt reported by TIKR; the post does not name Nebius."
-      }
-    },
-    {
-      "id": "physical-ai",
-      "date": "2026-11-18",
-      "category": "Product & ecosystem",
-      "status": "Company announcement",
-      "impact": "Positive",
-      "title": "Physical AI ecosystem expands beyond model training",
-      "summary": "Nebius announced five Physical AI Awards winners across modeling, perception, simulation, robotics deployment and data tooling. The program received 363 applications and provides compute credits to winners.",
-      "why": "Robotics and industrial AI can broaden demand for simulation, training and inference on the same platform.",
-      "watch": "Credits and awards are not booked revenue; track conversion to paid usage.",
-      "sources": [
-        {
-          "label": "Nebius announcement",
-          "url": "https://nebius.com/blog/posts/physical-ai-awards-2026-winners"
         }
       ]
     },
@@ -441,35 +148,6 @@
         {
           "label": "NVIDIA benchmark commentary",
           "url": "https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/"
-        }
-      ],
-      "social": {
-        "author": "Nebius",
-        "url": "https://grossretention.com/on-x/nebius-and-coreweave-post-fastest-mlperf-a94d28",
-        "kind": "archive",
-        "text": "Reported rack-scale Rubin MLPerf training benchmark results.",
-        "textKind": "summary",
-        "context": "Archived X commentary; company benchmark results linked below."
-      }
-    },
-    {
-      "id": "datadog-integration-signal",
-      "date": "2026-11-12",
-      "category": "Customer signal",
-      "status": "Public documentation / company disclosure",
-      "impact": "Positive",
-      "title": "Datadog integration documentation provides a customer-discovery research lead",
-      "summary": "Nebius maintains a public Datadog integration page describing AI Cloud log forwarding. Its November 12 shareholder letter separately disclosed Datadog selected Nebius for AI cloud deployment. The documentation is a distinct technical integration, not proof of procurement by itself.",
-      "why": "Partner directories and technical documentation can reveal ecosystem relationships worth monitoring before financial disclosure.",
-      "watch": "Do not infer contract timing or value from documentation alone; look for customer-side statements and paid deployments.",
-      "sources": [
-        {
-          "label": "Nebius Datadog integration",
-          "url": "https://nebius.com/partners/datadog"
-        },
-        {
-          "label": "Q3 shareholder letter",
-          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
         }
       ]
     },

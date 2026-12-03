@@ -18,15 +18,14 @@ export function SpotCharts({showQuotes=false}:{showQuotes?:boolean}={}){
 
 export function UsageCharts(){
   const endDate=shiftDate(new Date().toISOString().slice(0,10),-1);
-  return <section className="space-y-4"><h2 className="text-xl font-medium">Token usage and adoption</h2>
-    <div className="space-y-2 border border-amber/50 p-4 text-sm leading-6">
-      <h3 className="text-lg text-amber">Nebius Token Factory routed token history: unavailable</h3>
-      <p>OpenRouter shows a provider chart on its <a className="underline" href="https://openrouter.ai/provider/nebius">Nebius provider page</a>. We have not verified a documented public dataset for that provider-wide daily history. The <a className="underline" href="https://openrouter.ai/docs/api/api-reference/datasets/daily-token-totals-for-top-50-models">daily rankings API</a> supplies model totals across all providers, without a provider dimension.</p>
-      <p>Nebius daily, weekly and monthly token totals, growth and model mix remain unavailable. Filtering models that Nebius offers would still count traffic routed to other providers. No Nebius token history is estimated or backfilled here.</p>
-    </div>
+  return <section id="token-usage" className="space-y-4 scroll-mt-24"><h2 className="sr-only">Public token traffic</h2>
     <TokenUsageChart cache={usage} endDate={endDate}/>
-  </section>
+    <details className="border border-line p-3 text-sm leading-6 text-muted"><summary>Nebius-specific token history is unavailable</summary>
+      <p className="mt-2">OpenRouter&apos;s <a className="underline" href="https://openrouter.ai/provider/nebius">Nebius provider page</a> shows a provider chart, but no documented public provider-wide daily dataset has been verified. The <a className="underline" href="https://openrouter.ai/docs/api/api-reference/datasets/daily-token-totals-for-top-50-models">rankings API</a> supplies model totals across all providers. Filtering models offered by Nebius would still include other providers. No Nebius-only history is estimated here.</p>
+    </details>
+  </section>;
 }
+
 export function GpuCharts(){
   const changed=changedPriceSeries(gpuHistory);
   return changed.length ? <HistoryChart title="Published GPU-hour price changes" unit="USD / GPU-hour" series={changed} money compare note="Published rates and preemptible floors; regional spot quotes are shown separately."/> : null;

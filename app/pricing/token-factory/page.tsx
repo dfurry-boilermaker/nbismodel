@@ -1,7 +1,8 @@
 import { FactoryCharts } from "@/components/pricing-dashboard";
 import { tokenFactory } from "@/lib/load";
 
-export const metadata = { title: "Token Factory — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/pricing/token-factory" }, title: "Token Factory — Nebius model" };
 
 export default function TokenFactoryPage() {
   const snapshot = tokenFactory.snapshots.at(-1);
@@ -12,24 +13,15 @@ export default function TokenFactoryPage() {
         <h1 className="text-3xl font-semibold text-accent">Token Factory</h1>
         <p className="mt-3 text-sm text-muted">
           Retrieved {tokenFactory.retrievedAt} from{" "}
-          <a href={tokenFactory.sourceUrl}>{tokenFactory.sourceTitle}</a>. Snapshots:{" "}
-          {tokenFactory.snapshots.length}. Prices are USD per million tokens.
-          At the December 1, 2026 BofA conference, management said Token Factory was already at
-          multi-hundred-million-dollar scale and growing rapidly, alongside traction in Tavily
-          and an asset-light partner model. That remark is not a figure in this catalog.
+          <a href={tokenFactory.sourceUrl}>{tokenFactory.sourceTitle}</a>. Prices are USD per million tokens. Catalog speed is a published specification, not observed traffic.
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
-          {tokenFactory.notes.map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
       </header>
       <FactoryCharts />
       <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[860px] text-left text-sm">
           <thead className="bg-panel text-xs uppercase tracking-wide text-muted">
             <tr>
-              {["Model", "Vendor", "Input", "Cached input", "Output", "Tokens/sec", "Context, K", "Regions"].map((h) => (
+              {["Model", "Vendor", "Input", "Cached input", "Output", "Catalog tokens/sec", "Context, K", "Regions"].map((h) => (
                 <th key={h} className="px-3 py-2 font-medium">{h}</th>
               ))}
             </tr>
@@ -47,7 +39,7 @@ export default function TokenFactoryPage() {
                   <td className="px-3 py-2 font-mono">{money(cached(flavor))}</td>
                   <td className="px-3 py-2 font-mono">{money(flavor.outputUsdPerMillion)}</td>
                   <td className="px-3 py-2 font-mono">
-                    {flavor.tokensPerSecond ? flavor.tokensPerSecond : <span className="text-amber">0 / n/a</span>}
+                    {flavor.tokensPerSecond ?? "—"}
                   </td>
                   <td className="px-3 py-2">{flavor.contextWindowK ?? "—"}</td>
                   <td className="px-3 py-2 text-muted">{flavor.regions.join(", ") || "—"}</td>

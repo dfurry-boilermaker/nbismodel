@@ -47,6 +47,10 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node scripts/fetch-openrouter-usage.mjs
         continue-on-error: true
+      - name: Validate refreshed snapshots before publication
+        run: npm run validate
+      - name: Build refreshed data before publication
+        run: npm run build
       - name: Commit cached public snapshots
         run: |
           git config user.name "nbismodel-refresh"
@@ -66,6 +70,7 @@ jobs:
           fi
 
   satellite:
+    timeout-minutes: 25
     if: github.event.schedule == '0 4 1 * *'
     runs-on: ubuntu-latest
     permissions:
@@ -79,6 +84,8 @@ jobs:
       - run: npm ci
       - run: sudo apt-get update && sudo apt-get install -y gdal-bin
       - run: npm run fetch:satellite
+      - name: Validate and build refreshed imagery
+        run: npm run validate && npm run build
       - name: Commit satellite snapshots
         run: |
           git config user.name "nbismodel-refresh"

@@ -1,3 +1,5 @@
+export const metadata = { alternates: { canonical: "/" } };
+
 import { ScenarioVisuals } from "@/components/model-visuals";
 import Link from "next/link";
 import { NewsFeed } from "@/components/news-feed";
@@ -202,7 +204,7 @@ export default function HomePage() {
       <section id="short-term" aria-labelledby="range-title">
         <div className="section-heading"><h2 id="range-title">Model the range</h2><sup>(01)</sup></div>
         <div className="section-label"><span>/ Short term</span><span>Volatility, not a directional forecast</span></div>
-        <div className="pt-6"><VolModel closes={quotes.points.map((point) => point.close)} quoteNote={quotes.note} quoteAsOf={quotes.retrievedAt} /></div>
+        <div className="pt-6"><VolModel closes={quotes.points.map((point) => point.close)} quoteAsOf={quotes.retrievedAt} /></div>
       </section>
 
       <section aria-labelledby="long-term-title">
@@ -217,7 +219,7 @@ export default function HomePage() {
         <ol className="feed-list">
           {feeds.feeds.map((feed, i) => <li key={feed.id} className="feed-row">
             <span className="feed-index">{String(i + 1).padStart(2, "0")}</span><span className="feed-name">{feed.label}</span>
-            <span className="feed-date">{feed.updatedAt ?? (feed.id === "quote" ? "See market view" : "Not yet available")}</span>
+            <span className="feed-date">{feed.updatedAt?.slice(0, 10) ?? (feed.id === "quote" ? "See market view" : "Not yet available")}</span>
             <span className="feed-note">{feed.note}</span>
             {feed.sourceUrl ? <a href={feed.sourceUrl} aria-label={`Source for ${feed.label}`}>View ↗</a> : <span />}
           </li>)}

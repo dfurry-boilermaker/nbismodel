@@ -4,10 +4,8 @@ import { SiteNav } from "@/components/site-nav";
 export function Disclaimer() {
   return (
     <p className="footer-disclaimer">
-      Not investment advice. Scenario outputs are uncertain, not guarantees,
-      ratings, or offers to buy or sell any security. Data may be wrong. Prices are closing prices entered manually
-      as of the date shown; not live; may be out of date. The authors may hold positions in
-      securities mentioned here. Not affiliated with Nebius Group N.V.
+      Independent research, not investment advice. Data and scenario outcomes are uncertain. The authors may hold positions in securities mentioned here. Not affiliated with Nebius Group N.V. <Link href="/disclaimer" className="underline">Full disclosure</Link>.
+
     </p>
   );
 }
@@ -23,7 +21,6 @@ export function Header() {
           nbis<span>/model</span>
         </Link>
         <SiteNav />
-        <a className="repo-link" href="https://github.com/dfurry-boilermaker/nbismodel" target="_blank" rel="noreferrer">[↗] Source</a>
       </div>
     </header>
   );
@@ -34,16 +31,15 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-width">
         <div className="footer-top">
-          <Link href="/" className="footer-title no-underline">Follow the fundamentals.</Link>
+          <Link href="/" className="footer-title no-underline">nbis/model</Link>
           <div className="footer-links">
-            <Link href="/methodology">Methodology ↗</Link>
-            <Link href="/disclaimer">Disclaimer ↗</Link>
-            <a href="https://nebius.com/financials">Investor relations ↗</a>
-            <a href="https://github.com/dfurry-boilermaker/nbismodel">GitHub ↗</a>
+            <Link href="/methodology">Methodology</Link>
+            <Link href="/disclaimer">Disclosure</Link>
+            <a href="https://nebius.com/financials">Investor relations</a>
+            <a href="https://github.com/dfurry-boilermaker/nbismodel">Source code</a>
           </div>
         </div>
         <Disclaimer />
-        <div className="footer-bottom">NASDAQ: NBIS / Not investment advice / Data may be wrong / Not affiliated with Nebius Group N.V. Nebius is a trademark of its owner.</div>
       </div>
     </footer>
   );

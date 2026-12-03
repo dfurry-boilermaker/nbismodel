@@ -34,7 +34,13 @@ jobs:
         run: npm run test:spot
       - name: Test pricing chart visibility and presentation
         run: npm run test:pricing
+      - name: Test numeric model inputs
+        run: npm run test:models
+      - name: Check dependency advisories
+        run: npm audit
       - name: Validate financial model and source data
         run: npm run validate
       - name: Type check and production build
         run: npm run build
+      - name: Check production routes, links and assets
+        run: npm run test:site

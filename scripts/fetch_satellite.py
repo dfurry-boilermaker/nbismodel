@@ -10,6 +10,7 @@ is installed. Scene acquisition time is the STAC property datetime.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 import shutil
 import subprocess
 import urllib.parse
@@ -96,6 +97,7 @@ def main() -> None:
                 "platform": feature["properties"].get("platform"),
             }
         )
+        doc["imageryUpdatedAt"] = datetime.now(timezone.utc).isoformat()
         print(" wrote", dest)
     DATA.write_text(json.dumps(doc, indent=2) + "\n")
 

@@ -127,6 +127,8 @@ export type DataCentersFile = {
   schemaVersion: 1;
   retrievedAt: string;
   imageryNote: string;
+  /** Timestamp of the last successful new image write, separate from scene acquisition. */
+  imageryUpdatedAt?: string;
   sources: Record<string, SourceRef>;
   sites: DataCenter[];
 };

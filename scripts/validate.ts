@@ -186,8 +186,21 @@ const band = priceBand({ price: 100, annualVol: 0.8, horizonDays: 5, z: 1.96 });
 if ("error" in band || !(band.low < 100 && band.high > 100)) throw new Error("Vol band");
 
 const gpu = JSON.parse(readFileSync("data/pricing/gpu.json", "utf8"));
-const h100 = gpu.snapshots.at(-1).rows.find((row: { item: string; term: string }) => row.item.includes("H100") && row.term === "on-demand" && !row.item.startsWith("Preempt"));
-if (!h100 || h100.priceUsd !== 4.5) throw new Error(`H100 price ${h100?.priceUsd}`);
+const finitePrice = (value: unknown) => value === null || (typeof value === "number" && Number.isFinite(value) && value >= 0);
+if (!gpu.snapshots.length) throw new Error("Missing GPU snapshots");
+for (const snapshot of gpu.snapshots) {
+  if (!snapshot.rows.length) throw new Error("Empty GPU snapshot");
+  for (const row of snapshot.rows) if (!finitePrice(row.priceUsd) || row.priceUsd === null || !["gpu-hour", "cpu-hour", "gib-hour"].includes(row.unit)) throw new Error("Invalid GPU quote");
+}
+const factory = JSON.parse(readFileSync("data/pricing/token-factory.json", "utf8"));
+for (const snapshot of factory.snapshots) for (const model of snapshot.models) for (const flavor of model.flavors) {
+  for (const field of ["inputUsdPerMillion", "cachedInputUsdPerMillion", "outputUsdPerMillion"]) if (flavor[field] !== undefined && !finitePrice(flavor[field])) throw new Error("Invalid catalog price");
+}
+const router = JSON.parse(readFileSync("data/pricing/openrouter.json", "utf8"));
+for (const model of router.models) {
+  if (!model.nebius.length) throw new Error("Provider model without a Nebius endpoint");
+  for (const endpoint of [...model.nebius, ...model.otherProviders]) for (const field of ["promptPerToken", "completionPerToken"]) if (!finitePrice(endpoint[field])) throw new Error("Invalid endpoint price");
+}
 
 console.log("validate ok", {
   version: MODEL_VERSION,
@@ -280,9 +293,8 @@ for (const item of news.items) {
   if (!validNewsDate(item.date) || item.date > news.asOf || seen.has(item.id) || !impacts.has(item.impact) || !item.title || !item.summary || !item.why || !item.watch || !item.sources?.length) throw new Error(`news item ${item.id}`);
   seen.add(item.id);
 }
-for (const id of ["nvidia-congressional-scrutiny-dec2026", "nasdaq-100-reconstitution-nov2026", "hpe-neocloud-financing-warning-nov2026", "rubin-agentx-inference-dec2026"]) {
-  if (!seen.has(id)) throw new Error(`missing news ${id}`);
+for (const item of news.items) {
+  for (const source of item.sources) {
+    if (!source.label || new URL(source.url).protocol !== "https:") throw new Error(`invalid news source ${item.id}`);
+  }
 }
-const bofa = news.items.find((item: { id: string }) => item.id === "bofa-credit-conference-dec2026");
-const ubs = news.items.find((item: { id: string }) => item.id === "ubs-conference-dec2026-preview");
-if (!bofa || !String(bofa.summary).includes("multi-hundred million") || !ubs || !String(ubs.title).includes("Dec 2, 12:15 PM ET") || String(ubs.watch).includes("tomorrow")) throw new Error("news wording");

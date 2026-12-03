@@ -1,12 +1,12 @@
 import { FinancialVisuals } from "@/components/model-visuals";
 import { CapitalStructure } from "@/components/capital-structure";
-import { FinancialCharts } from "@/components/result-charts";
 import { MetricValue, SourceA } from "@/components/metric-value";
 import { financials } from "@/lib/load";
 import type { Metric } from "@/lib/types";
 import { formatNumber } from "@/lib/utils";
 
-export const metadata = { title: "Financials — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/financials" }, title: "Financials — Nebius model" };
 
 const COLUMNS: { key: "revenue" | "adjustedEbitda" | "netIncome" | "capex" | "cash"; label: string }[] = [
   { key: "revenue", label: "Revenue" },
@@ -18,19 +18,14 @@ const COLUMNS: { key: "revenue" | "adjustedEbitda" | "netIncome" | "capex" | "ca
 
 export default function FinancialsPage() {
   const sources = financials.sources;
+  const quarters = [...financials.quarters].sort((a, b) => b.periodEnd.localeCompare(a.periodEnd));
   return (
     <div className="min-w-0 space-y-8">
       <header>
         <div className="eyebrow">/ 01 / Reported results</div>
         <h1 className="text-3xl font-semibold text-accent">Reported financials</h1>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-          {financials.forms} Figures are USD millions. Capex from the cash-flow line
-          &quot;purchases of property and equipment and intangible assets&quot; is shown as an
-          outflow. Every figure links to the document it was taken from. Where a later release
-          recast the quarter, the later figure is shown and the first-reported figure sits under it.
-          Third-quarter 2026 revenue of $980.8 million includes $325.1 million of non-recurring
-          strategic-partnership revenue. Recurring group revenue for the quarter is $655.7 million,
-          which is the reported figure minus that amount. Reported adjusted EBITDA margin is not a recurring-revenue margin; costs for the non-recurring revenue are not separately provided here. The server/network useful-life extension from four to five years reduced Q3 depreciation by $43.1 million, which affects reported earnings comparability.
+          USD millions; CapEx is a cash outflow. Figures link to filings, with original values retained when later releases recast a quarter. The useful-life extension reduced Q3 depreciation by $43.1M, affecting earnings comparability.
         </p>
         <p className="mt-2 text-sm">
           <SourceA source="ir" sources={sources}>All releases on nebius.com/financials</SourceA>
@@ -39,7 +34,6 @@ export default function FinancialsPage() {
         </p>
       </header>
 
-      <FinancialCharts />
       <FinancialVisuals />
 
       <div className="hidden overflow-x-auto rounded-xl border border-line lg:block">
@@ -55,7 +49,7 @@ export default function FinancialsPage() {
             </tr>
           </thead>
           <tbody>
-            {financials.quarters.map((quarter) => (
+            {quarters.map((quarter) => (
               <tr key={quarter.id} className="border-t border-line align-top">
                 <td className="px-3 py-3">
                   <div className="font-medium">{quarter.label}</div>
@@ -82,9 +76,9 @@ export default function FinancialsPage() {
       </div>
 
       <section aria-label="Quarterly financial figures" className="space-y-3 lg:hidden">
-        {financials.quarters.map((quarter) => (
-          <article key={quarter.id} className="rounded-xl border border-line bg-panel p-3">
-            <h2 className="font-medium">{quarter.label}</h2>
+        {quarters.map((quarter, index) => (
+          <details key={quarter.id} open={index === 0} className="border border-line bg-panel p-3">
+            <summary className="font-medium">{quarter.label}</summary>
             <p className="mt-1 text-xs text-muted">Ended {quarter.periodEnd}</p>
             <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
               {COLUMNS.map((column) => (
@@ -107,13 +101,13 @@ export default function FinancialsPage() {
                 <dd className="font-mono"><MetricValue metric={quarter.debtNonCurrent} sources={sources} /></dd>
               </div>
             </dl>
-          </article>
+          </details>
         ))}
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-medium">Quarter notes, segments, and other disclosed lines</h2>
-        {financials.quarters.map((quarter) => (
+      <details className="space-y-3 border border-line p-4">
+        <summary className="text-lg">Quarter notes and segment detail</summary>
+        {quarters.map((quarter) => (
           <article key={quarter.id} className="rounded-lg border border-line p-3 text-sm">
             <h3 className="font-medium">{quarter.label}</h3>
             {quarter.scopeNote ? <p className="mt-1 text-muted">{quarter.scopeNote}</p> : null}
@@ -134,10 +128,10 @@ export default function FinancialsPage() {
             </ul>
           </article>
         ))}
-      </section>
+      </details>
 
-      <section>
-        <h2 className="text-lg font-medium">{financials.annual.label}</h2>
+      <details className="border border-line p-4">
+        <summary className="text-lg">{financials.annual.label}</summary>
         <p className="mt-1 text-sm text-muted">
           <SourceA source={financials.annual.source} sources={sources}>
             {sources[financials.annual.source]?.title}
@@ -198,8 +192,8 @@ export default function FinancialsPage() {
             </article>
           ))}
         </div>
-      </section>
-      <section className="max-w-3xl space-y-2 text-sm leading-6 text-muted">
+      </details>
+      <section id="funding" className="scroll-mt-24 max-w-3xl space-y-2 text-sm leading-6 text-muted">
         <h2 className="text-lg font-medium text-foreground">2027 funding bridge</h2>
         <p>
           At the December 1, 2026 BofA Securities Leveraged Finance Conference, management
@@ -217,7 +211,7 @@ export default function FinancialsPage() {
           <a className="underline" href="https://stockanalysis.com/stocks/nbis/transcripts/821452-the-bofa-securities-leveraged-finance-conference/">Conference transcript</a>.
         </p>
       </section>
-      <CapitalStructure />
+      <details className="border border-line p-4"><summary className="text-lg">Debt instruments and share dilution</summary><div className="mt-4"><CapitalStructure /></div></details>
     </div>
   );
 }

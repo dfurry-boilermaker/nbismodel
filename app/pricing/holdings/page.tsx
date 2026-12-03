@@ -1,7 +1,8 @@
 import { SourceA } from "@/components/metric-value";
 import { holdings } from "@/lib/load";
 
-export const metadata = { title: "Other businesses — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/pricing/holdings" }, title: "Other businesses — Nebius model" };
 
 export default function HoldingsPage() {
   return (
@@ -30,14 +31,14 @@ export default function HoldingsPage() {
             ))}
           </ul>
           {holding.unavailable.length ? (
-            <div className="mt-3 rounded-md border border-amber/30 p-3 text-sm text-amber">
-              <p className="font-medium">Not in the sources reviewed</p>
+            <details className="mt-3 text-sm text-muted">
+              <summary>Disclosure gaps</summary>
               <ul className="mt-1 list-disc pl-4">
                 {holding.unavailable.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-            </div>
+            </details>
           ) : null}
         </article>
       ))}

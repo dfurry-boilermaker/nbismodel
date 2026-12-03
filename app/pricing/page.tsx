@@ -1,30 +1,14 @@
-import { SpotCharts, FactoryCharts, RouterCharts, UsageCharts } from "@/components/pricing-dashboard";
-import { gpuPrices, tokenFactory, openRouter } from "@/lib/load";
+import { SpotCharts, UsageCharts, FactoryCharts, RouterCharts } from "@/components/pricing-dashboard";
 import Link from "next/link";
 
-export const metadata = { title: "Pricing — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/pricing" }, title: "Pricing — Nebius model" };
 
 const CARDS = [
-  {
-    href: "/pricing/openrouter",
-    title: "OpenRouter",
-    body: "Models Nebius serves through OpenRouter, its per-token price, and the other providers on the same model.",
-  },
-  {
-    href: "/pricing/token-factory",
-    title: "Token Factory",
-    body: "Nebius Token Factory, formerly AI Studio. Public catalog prices per million tokens, plus the catalog's tokens-per-second field. Management said on December 1, 2026 that the business was already at multi-hundred-million-dollar scale.",
-  },
-  {
-    href: "/pricing/gpu",
-    title: "GPU-hour prices",
-    body: "Regional spot quotes and hourly history for B300, B200, H200, H100 and RTX PRO 6000, alongside published on-demand rates and preemptible floors.",
-  },
-  {
-    href: "/pricing/holdings",
-    title: "Other businesses and stakes",
-    body: "Avride, TripleTen, Toloka, and ClickHouse, with the figures in the Form 20-F and shareholder letters.",
-  },
+  { href: "/pricing/openrouter", title: "OpenRouter model prices" },
+  { href: "/pricing/token-factory", title: "Token Factory catalog" },
+  { href: "/pricing/gpu", title: "GPU-hour prices" },
+  { href: "/pricing/holdings", title: "Other businesses and stakes" },
 ];
 
 export default function PricingPage() {
@@ -32,32 +16,20 @@ export default function PricingPage() {
     <div className="space-y-6">
       <header>
         <div className="eyebrow">/ 04 / Product economics</div>
-        <h1 className="text-3xl font-semibold text-accent">Pricing and other revenue lines</h1>
+        <h1 className="text-3xl font-semibold text-accent">Token traffic and GPU prices</h1>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
           Follow public token demand and regional GPU spot prices. Current model prices and published rates are available on the product pages below.
         </p>
       </header>
-      <section className="grid grid-cols-3 gap-2 text-xs">
-        {[["GPU",gpuPrices.retrievedAt],["Token Factory",tokenFactory.retrievedAt],["OpenRouter",openRouter.retrievedAt]].map(([label,date])=><div key={label} className="min-w-0 border border-line p-2"><p className="text-muted">{label}</p><p className="font-mono text-[11px]">{date?.slice(0,10)??"—"}</p></div>)}
-      </section>
       <nav aria-label="Pricing data pages" className="flex flex-wrap gap-2 text-sm">
-        {CARDS.map(card=><Link key={card.href} href={card.href} className="border border-line px-3 py-2 text-muted hover:text-foreground">{card.title} ↗</Link>)}
+        {CARDS.map(card=><Link key={card.href} href={card.href} className="border border-line px-3 py-2 text-muted hover:text-foreground">{card.title}</Link>)}
       </nav>
       <UsageCharts />
       <SpotCharts />
       <Link className="inline-block text-sm text-cyan underline" href="/pricing/gpu">View all regional GPU quotes and published rates</Link>
       <FactoryCharts heading="Token Factory price changes"/>
       <RouterCharts heading="OpenRouter price changes"/>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {CARDS.map((card, index) => (
-          <Link key={card.href} href={card.href} className="pricing-card">
-            <span className="section-label">/ Product {String(index + 1).padStart(2, "0")}</span>
-            <h2 className="text-foreground">{card.title}</h2>
-            <p className="mt-2 text-sm text-muted">{card.body}</p>
-            <span className="text-link">Explore the data <span aria-hidden="true">↗</span></span>
-          </Link>
-        ))}
-      </div>
+
     </div>
   );
 }
