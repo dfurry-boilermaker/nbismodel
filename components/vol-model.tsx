@@ -7,11 +7,9 @@ import { priceBand, realizedVol } from "@/lib/vol";
 
 export function VolModel({
   closes: fallbackCloses,
-  quoteNote,
   quoteAsOf,
 }: {
   closes: number[];
-  quoteNote: string;
   quoteAsOf: string | null;
 }) {
   const closes = fallbackCloses;
@@ -43,7 +41,7 @@ export function VolModel({
       <p className="text-sm text-muted">
         A 95% band under a lognormal model with zero drift: price × exp(±1.96 × annual
         volatility × sqrt(days / 252)). Trading days use 252. This is not a directional
-        forecast. The starting price is the closing price entered manually, ${MARKET_CLOSE.value} as of {MARKET_CLOSE.asOf}. Not live; may be out of date. {quoteNote}
+        forecast. Starting price: ${MARKET_CLOSE.value} on {MARKET_CLOSE.asOf}, entered manually and not live.
       </p>
       {closes.length < 20 ? (
         <p className="rounded-md border border-amber/40 bg-amber/10 p-3 text-sm text-amber">
@@ -67,7 +65,7 @@ export function VolModel({
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Band title="Realized-vol band" band={realizedBand} />
-        <Band title="Implied-vol band" band={impliedBand} />
+        {implied.trim() !== "" && <Band title="Implied-vol band" band={impliedBand} />}
       </div>
     </div>
   );

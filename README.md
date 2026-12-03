@@ -21,7 +21,7 @@ npm start -- --port 3847
 
 ## Before pushing changes
 
-Use one commit for interdependent model, data, UI and test updates. Run `npm ci`, `npm run validate` and `npm run build` before pushing. Model CI runs the validation suite and production build on pull requests into main and pushes to main; wait for **Validate and build** and the Vercel preview to pass before merging. Repository administrators should require that check on main (and ensure any automated refresh process uses a compatible pull-request flow before enforcing branch protection).
+Use one commit for interdependent model, data, UI and test updates. Run `npm ci`, `npm run validate`, `npm run build` and `npm run test:site` before pushing. CI also runs cache/input tests and the dependency advisory check. Model CI runs the validation suite and production build on pull requests into main and pushes to main; wait for **Validate and build** and the Vercel preview to pass before merging. Repository administrators should require that check on main (and ensure any automated refresh process uses a compatible pull-request flow before enforcing branch protection).
 
 The model version is defined in `lib/dcf.ts`; the validator checks its format instead of duplicating a specific version. Keep numerical regression checks and update their expected values only when the underlying model change is intentional and reviewed.
 
@@ -75,7 +75,7 @@ Satellite scenes are Copernicus Sentinel-2 L2A. Search hits the public Planetary
 
 Token Factory's robots.txt allows only the public catalog API. The GPU fetcher requests the markdown form of the docs page. OpenRouter's robots.txt allows the API.
 
-Vercel Cron is declared in `vercel.json` and handled by `app/api/cron/[job]`. On Vercel the disk is read-only, so that route does not write `data/`. The workflow `.github/workflows/refresh-public-data.yml` runs the fetchers daily and commits. Set `CRON_SECRET` if you want the cron route to require `Authorization: Bearer`.
+GitHub Actions owns scheduled refreshes. Price, spot and token caches refresh daily; satellite imagery is monthly. Cached pricing is validated before publication. Vercel Cron schedules were removed because serverless invocations cannot commit the repository data. The legacy `/api/cron/[job]` handler does not refresh production data.
 
 Copy `.env.example` to `.env.local` for local keys. `.env.local` is gitignored.
 
@@ -84,7 +84,7 @@ Copy `.env.example` to `.env.local` for local keys. `.env.local` is gitignored.
 The domain is already registered at an outside registrar. Vercel hosts the app.
 
 1. Push this repository to the Git host Vercel should watch.
-2. Import the repository in Vercel. Framework preset: Next.js. No environment variables are required for the first deploy. Add `CRON_SECRET` if you want cron authentication.
+2. Import the repository in Vercel. Framework preset: Next.js. No runtime environment variables are required for the site. `OPENROUTER_API_KEY` remains an Actions secret, never a browser or Vercel client value.
 3. Deploy. The production build is `npm run build`.
 4. In the Vercel project, open Domains and add `nbismodel.com` and `www.nbismodel.com`. Vercel shows the DNS records to create.
 5. At the registrar, add those records. Vercel currently asks for an `A` record on the apex and a `CNAME` from `www` to `cname.vercel-dns.com`. Use the values on the Vercel screen if they differ from any example you have seen elsewhere.
@@ -101,3 +101,11 @@ The long-term model is version 4.5.0. Present value is unlevered free cash flow 
 ### Hand-entered close
 
 The December 1, 2026 close of $103.64 is the close shown on the overview and in the dilution panel. It is not used to compute the headline value. It is not live and may be out of date. The discount clock for the present-value model remains November 24, 2026.
+
+## Production checks
+
+`npm run test:site` starts the production build on a temporary local port and checks every page, internal link/anchor, canonical URL, saved image and favicon, sitemap and custom 404. It never requests refresh routes or external APIs. Run `npm run test:usage`, `npm run test:spot`, `npm run test:pricing` and `npm run test:models` for data and input behavior.
+
+Node 22 is pinned for local/CI/deployment parity. Next 15.5.29 remains on its supported maintenance line. Dependency overrides pin patched PostCSS 8.5.34 and compatible cross-spawn 7.1.x while upstream dependencies lag; see [PostCSS advisory](https://github.com/advisories/GHSA-fxqj-rqcc-2cmp) and [cross-spawn advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). `npm audit` must remain clear. Plan the Next major upgrade before the [15.x maintenance deadline](https://nextjs.org/support-policy).
+
+The overview is a summary. Canonical financial history, guidance revisions, valuation diagnostics and pricing catalogs live on their own pages. Source/coverage caveats remain next to the relevant metrics. The OpenRouter raw-token chart is unchanged; unsupported Nebius-specific traffic estimates are not presented as sourced history.

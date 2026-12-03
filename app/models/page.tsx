@@ -1,42 +1,34 @@
 import { ScenarioVisuals } from "@/components/model-visuals";
 import { DcfModel } from "@/components/dcf-model";
 import { VolModel } from "@/components/vol-model";
-import { MODEL_VERSION, REFERENCE_CLOSE } from "@/lib/dcf";
-import { financials, quotes } from "@/lib/load";
+import { MODEL_VERSION } from "@/lib/dcf";
+import { quotes } from "@/lib/load";
 import { CapitalEfficiency } from "@/components/capital-efficiency";
-import { historicalCapitalEfficiency } from "@/lib/capital-efficiency";
 
-export const metadata = { title: "Price models — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/models" }, title: "Price models — Nebius model" };
 
 export default function ModelsPage() {
   return (
     <div className="space-y-12">
       <header>
-        <div className="eyebrow">/ 05 / The model lab</div>
-        <h1 className="text-3xl font-semibold text-accent">Model lab</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-          Scenario arithmetic under stated assumptions. Not investment advice, a forecast, a
-          rating, or a recommendation. Model {MODEL_VERSION} is unlevered free cash flow on today&apos;s
-          shares. {REFERENCE_CLOSE.label}
-        </p>
+        <div className="eyebrow">/ 05 / Valuation tools</div>
+        <h1 className="text-3xl font-semibold text-accent">Valuation models</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">Model {MODEL_VERSION}. Inspect valuation sensitivity to capacity, pricing, capital costs and financing. These tools use stated assumptions, not live market inputs.</p>
       </header>
-      <ScenarioVisuals />
-      <section id="capital-efficiency" className="space-y-3 scroll-mt-20">
-        <h2 className="text-xl font-medium">Capital efficiency and GPU economics</h2>
-        <CapitalEfficiency history={historicalCapitalEfficiency(financials.quarters)} />
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-xl font-medium">Short term: a volatility band</h2>
-        <VolModel
-          closes={quotes.points.map((point) => point.close)}
-          quoteNote={quotes.note}
-          quoteAsOf={quotes.retrievedAt}
-        />
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-xl font-medium">Long term: scenarios and a DCF</h2>
+      <section id="valuation" className="space-y-3 scroll-mt-24">
+        <h2 className="text-2xl">Present-value DCF</h2>
+        <p className="text-sm text-muted">Value at the discount date. The overview&apos;s one-year roll compounds remaining cash flows to a later date, so it is a different figure.</p>
         <DcfModel />
       </section>
+      <details className="border border-line p-4"><summary className="text-xl">Forward revenue and EBITDA cross-check</summary><div className="mt-5"><ScenarioVisuals /></div></details>
+      <section id="capital-efficiency" className="space-y-3 scroll-mt-24">
+        <h2 className="text-2xl">Capital efficiency</h2>
+        <CapitalEfficiency />
+      </section>
+      <details id="short-term" className="scroll-mt-24 border border-line p-4"><summary className="text-xl">Short-term volatility calculator</summary><div className="mt-4">
+        <VolModel closes={quotes.points.map(point => point.close)} quoteAsOf={quotes.retrievedAt}/>
+      </div></details>
     </div>
   );
 }

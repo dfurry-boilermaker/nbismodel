@@ -34,3 +34,7 @@ export function formatPerMillion(usdPerToken: number): string {
   if (perM < 1) return `$${perM.toFixed(3)}`;
   return `$${perM.toFixed(2)}`;
 }
+
+export function formatOptionalPerMillion(value: number | null | undefined): string {
+  return value == null || !Number.isFinite(value) || value < 0 ? "Unavailable" : formatPerMillion(value);
+}

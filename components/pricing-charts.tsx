@@ -22,6 +22,7 @@ export function HistoryChart({ title, series, unit, note, money = false, kind = 
   const selectedSeries = [active,other].filter((s):s is HistorySeries=>s!==undefined);
   const dates = [...new Set(selectedSeries.flatMap(s=>s.points.map(p=>p.date.slice(0,10))))].sort();
   const end = dates.length ? day(dates[dates.length-1]) : 0;
+  const hasWindowChoice = dates.length > 0 && end - day(dates[0]) >= 30 * DAY;
   const windowDates = dates.filter(d=>range==="all" || day(d)>=end-(Number(range)-1)*DAY);
   const start = windowDates.length ? day(windowDates[0]) : end;
   const span = Math.max(DAY,end-start);
@@ -49,10 +50,10 @@ export function HistoryChart({ title, series, unit, note, money = false, kind = 
   const ticks = start===end?[start]:[start,...(end-start>=6*DAY?[start+Math.round((end-start)/(2*DAY))*DAY]:[]),end];
   return <section className="min-w-0 border border-line bg-panel p-4 space-y-3">
     <div><p className="text-[10px] uppercase tracking-wider text-muted">{kind==="bar"?"Daily volume · bars":"Historical trend · line"}</p><h3 className="text-lg font-medium">{title}</h3><p className="text-xs text-muted">{unit}</p></div>
-    {series.length>0 && <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-      <label className="min-w-0 text-xs text-muted">Series<select className="mt-1 block w-full min-w-0 border border-line bg-background p-2 text-sm text-foreground" value={active?.id??""} onChange={e=>{setSelected(e.target.value);if(e.target.value===comparison)setComparison("");setFocus(null)}}>{series.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
-      <label className="text-xs text-muted">Window<select className="mt-1 block w-full border border-line bg-background p-2 text-sm text-foreground" value={range} onChange={e=>{setRange(e.target.value);setFocus(null)}}><option value="30">30 days</option><option value="90">90 days</option><option value="all">All history</option></select></label>
-      {compare && kind==="line" && <label className="min-w-0 text-xs text-muted sm:col-span-2">Compare with<select className="mt-1 block w-full min-w-0 border border-line bg-background p-2 text-sm text-foreground" value={other?.id??""} onChange={e=>setComparison(e.target.value)}><option value="">No comparison</option>{series.filter(s=>s.id!==active?.id).map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select></label>}
+    {(series.length > 1 || hasWindowChoice) && <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+      {series.length > 1 && <label className="min-w-0 text-xs text-muted">Series<select className="mt-1 block w-full min-w-0 border border-line bg-background p-2 text-sm text-foreground" value={active?.id??""} onChange={e=>{setSelected(e.target.value);if(e.target.value===comparison)setComparison("");setFocus(null)}}>{series.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select></label>}
+      {hasWindowChoice && <label className="text-xs text-muted">Window<select className="mt-1 block w-full border border-line bg-background p-2 text-sm text-foreground" value={range} onChange={e=>{setRange(e.target.value);setFocus(null)}}><option value="30">30 days</option><option value="90">90 days</option><option value="all">All history</option></select></label>}
+      {compare && kind==="line" && series.length > 1 && <label className="min-w-0 text-xs text-muted sm:col-span-2">Compare with<select className="mt-1 block w-full min-w-0 border border-line bg-background p-2 text-sm text-foreground" value={other?.id??""} onChange={e=>setComparison(e.target.value)}><option value="">No comparison</option>{series.filter(s=>s.id!==active?.id).map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select></label>}
     </div>}
     {allObserved.length>0 ? <>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

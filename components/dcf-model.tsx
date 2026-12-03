@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 import {
   CASES,
   MODEL_VERSION,
@@ -21,6 +20,8 @@ import {
   type CaseName,
 } from "@/lib/dcf";
 import { formatCompactUsd } from "@/lib/utils";
+
+const percentage = (value: number) => `${Number(value.toFixed(4))}%`;
 
 function money(value: number): string {
   const sign = value < 0 ? "-" : "";
@@ -51,49 +52,43 @@ export function DcfModel({ compact = false }: { compact?: boolean }) {
       </p>
       <div className="grid gap-3 sm:grid-cols-4">
         {results.map((row) => (
-          <button key={row.name} type="button" onClick={() => setName(row.name)} className={`rounded-lg border p-3 text-left ${name === row.name ? "border-accent" : "border-line"}`}>
+          <button key={row.name} type="button" onClick={() => setName(row.name)} aria-pressed={name === row.name} className={`rounded-lg border p-3 text-left ${name === row.name ? "border-accent" : "border-line"}`}>
             <div className="text-xs uppercase tracking-wide text-muted">{row.name} · {Math.round(CASES[row.name].weight * 100)}%</div>
             <div className="mt-1 font-mono text-xl">{money(headlineValue(row))}</div>
-            <div className="text-xs text-muted">Raw {money(rawHeadline(row))}. Close {money(REFERENCE_CLOSE.value)} as of {REFERENCE_CLOSE.asOf}.</div>
+            <div className="text-xs text-muted">{rawHeadline(row) < 0 ? `Raw ${money(rawHeadline(row))}` : "Present value / share"}</div>
           </button>
         ))}
         <div className="rounded-lg border border-line bg-panel p-3">
           <div className="text-xs uppercase tracking-wide text-muted">Weighted</div>
           <div className="mt-1 font-mono text-xl">{money(weighted)}</div>
-          <div className="text-xs text-muted">{[CASES.bear.weight, CASES.base.weight, CASES.bull.weight].map(w => Math.round(w * 100)).join(" / ")}, the authors&apos; judgment. Raw weighted {money(rawWeighted)}.</div>
+          <div className="text-xs text-muted">Subjective weights, not measured probabilities.{rawWeighted !== weighted ? ` Raw weighted ${money(rawWeighted)}.` : ""}</div>
         </div>
       </div>
-      {compact ? <p className="text-sm text-muted">{result.name}: raw {money(result.bridge.perShareRaw)}, shown {money(result.bridge.perShare)}.</p> : (
+      {compact ? <p className="text-sm text-muted"><a className="underline" href="/models#valuation">Inspect cash flows, financing and sensitivities</a></p> : (
         <>
           <section className="rounded-lg border border-line bg-panel p-4 space-y-3">
             <h3 className="font-medium">What drives the weighted value?</h3>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <Stat label="Bull contribution" value={money(contributions[2].value)} />
+            <div className="grid gap-3 sm:grid-cols-2">
               <Stat label="Weighted value from bull" value={`${(bullShare * 100).toFixed(1)}%`} />
               <Stat label="Excluding bull, reweighted" value={money(noBull)} />
             </div>
             <div className="flex h-3 overflow-hidden rounded bg-background" role="img" aria-label={contributions.map((item) => `${item.name}: ${money(item.value)}`).join(", ")}>
-              {contributions.map((item, index) => <div key={item.name} className={["bg-muted", "bg-sky-500", "bg-accent"][index]} style={{ width: `${weighted > 0 ? item.value / weighted * 100 : 0}%` }} />)}
+              {contributions.map((item, index) => <div key={item.name} className={["bg-muted", "bg-sky-500", "bg-accent"][index]} style={{ width: percentage(weighted > 0 ? item.value / weighted * 100 : 0) }} />)}
             </div>
             <div className="flex flex-wrap gap-4 text-xs text-muted">{contributions.map((item) => <span key={item.name}>{item.name}: {money(item.value)} / share</span>)}</div>
             <p className="text-xs text-muted">The contributions use the published subjective weights and floored outcomes. The no-bull illustration redistributes its weight proportionally across the remaining cases; it is not a new forecast.</p>
           </section>
-          <div className="flex flex-wrap gap-2">
-            {(["bear", "base", "bull"] as const).map((caseName) => (
-              <Button key={caseName} type="button" size="sm" variant={name === caseName ? "default" : "outline"} aria-pressed={name === caseName} onClick={() => setName(caseName)}>{caseName}</Button>
-            ))}
-          </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="Enterprise value" value={formatCompactUsd(result.ev * 1e6)} />
             <Stat label="Equity, raw" value={formatCompactUsd(result.bridge.equityValue * 1e6)} />
-            <Stat label="Per share, shown" value={money(result.bridge.perShare)} />
+            <Stat label="Economic shares" value={`${(result.bridge.shares / 1e6).toFixed(1)}M`} />
           </div>
           <p className="text-sm text-muted">
-            Raw {money(result.bridge.perShareRaw)}. If the terminal value is clamped at zero, the raw figure is {money(result.clampedRaw)}.
-            Shares {result.bridge.shares.toLocaleString("en-US")}. Notes treated as shares: {result.bridge.converted.join(", ") || "none"}.
+            {result.bridge.perShareRaw < 0 ? `Raw equity / share ${money(result.bridge.perShareRaw)}. ` : ""}{result.clampedRaw !== result.bridge.perShareRaw ? `With terminal value clamped at zero: ${money(result.clampedRaw)}. ` : ""}Notes treated as shares: {result.bridge.converted.join(", ") || "none"}.
             Deal payback {result.payback.deal.toFixed(1)} months, against the disclosed 19 months. The company measure covers opex and capex on a revenue basis; the modeled compute-only payback is not directly comparable.
             Full-year engine revenue is {formatCompactUsd(result.fy2026 * 1e6)} in 2026 and {formatCompactUsd(result.fy2027 * 1e6)} in 2027. 2028 is {formatCompactUsd(result.fy2028 * 1e6)}.
           </p>
+          <h3 className="text-lg">Base-case sensitivity checks</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             <Stat label="Lower-capacity sensitivity" value={money(sides.guide.raw)} />
             <Stat label="Three-quarter lag" value={money(sides.lag.raw)} />
@@ -123,15 +118,15 @@ export function DcfModel({ compact = false }: { compact?: boolean }) {
                   {[[row.revenue, "bg-sky-500", "Revenue"], [row.capexNet, "bg-amber-500", "Capex"], [row.fcff, "bg-accent", "FCFF"]].map(([value, color, label]) => {
                     const amount = Number(value);
                     const width = Math.abs(amount) / maxFlow * 50;
-                    return <div key={String(label)} className="relative h-2" role="img" aria-label={`${row.year} ${label}: ${formatCompactUsd(amount * 1e6)}`} title={`${label}: ${formatCompactUsd(amount * 1e6)}`}><div className={`absolute h-full rounded-sm ${color}`} style={{ left: `${amount < 0 ? 50 - width : 50}%`, width: `${width}%` }} /></div>;
+                    return <div key={String(label)} className="relative h-2" role="img" aria-label={`${row.year} ${label}: ${formatCompactUsd(amount * 1e6)}`} title={`${label}: ${formatCompactUsd(amount * 1e6)}`}><div className={`absolute h-full rounded-sm ${color}`} style={{ left: percentage(amount < 0 ? 50 - width : 50), width: percentage(width) }} /></div>;
                   })}
                 </div>
               </div>)}
             </div>
             <p className="text-xs text-muted">Explicit-period present value {formatCompactUsd(result.pvExplicit * 1e6)} · terminal present value {formatCompactUsd(result.pvTerminal * 1e6)}. A positive terminal value can offset negative earlier cash flows.</p>
           </section>
-          <section className="space-y-2">
-            <h3 className="font-medium">Annual financing requirements · {name}</h3>
+          <details className="space-y-2 border border-line p-4">
+            <summary className="font-medium">Annual financing requirements · {name}</summary>
             <p className="text-xs text-muted">Illustrative financing overlay, separate from the headline. Debt amortization is straight-line over five years after each asset-backed draw. All amounts USD.</p>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-left text-sm">
@@ -139,8 +134,8 @@ export function DcfModel({ compact = false }: { compact?: boolean }) {
                 <tbody className="font-mono text-xs">{panel.fundingRows.map((row) => <tr key={row.year} className="border-b border-line/70"><td className="px-2 py-2">{row.year}</td>{[row.abfDraw, row.abfAmort, row.abfEnding, row.corporateDraw, row.equityDraw, row.notePrincipal, row.endingCash].map((value, i) => <td key={i} className="px-2 py-2">{formatCompactUsd(value * 1e6)}</td>)}</tr>)}</tbody>
               </table>
             </div>
-          </section>
-          <div className="overflow-x-auto">
+          </details>
+          <details className="border border-line p-4"><summary className="text-sm">Annual DCF data · {name}</summary><div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[880px] text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-muted">
                 <tr>{["Year", "MW", "Revenue", "EBITDA", "Capex", "FCFF", "PV"].map((heading) => <th key={heading} className="border-b border-line px-2 py-2 font-medium">{heading}</th>)}</tr>
@@ -159,7 +154,7 @@ export function DcfModel({ compact = false }: { compact?: boolean }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div></details>
           <Grid title="Steady margin against all-in capex per megawatt" note={`A star marks a raw figure at or above the hand-entered close of ${money(REFERENCE_CLOSE.value)} as of ${REFERENCE_CLOSE.asOf}. The marker is display only.`}>
             <table className="text-sm">
               <thead className="text-xs text-muted"><tr><th className="px-2 py-1 text-left">Margin</th>{marginGrid[0].map((cell) => <th key={cell.capex} className="px-2 py-1 text-right">${cell.capex}M</th>)}</tr></thead>

@@ -1,7 +1,8 @@
 import { GpuCharts, SpotCharts } from "@/components/pricing-dashboard";
 import { gpuPrices } from "@/lib/load";
 
-export const metadata = { title: "GPU prices — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/pricing/gpu" }, title: "GPU prices — Nebius model" };
 
 export default function GpuPage() {
   const snapshot = gpuPrices.snapshots.at(-1);

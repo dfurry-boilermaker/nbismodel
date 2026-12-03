@@ -1,8 +1,9 @@
 import { RouterCharts, UsageCharts } from "@/components/pricing-dashboard";
 import { openRouter } from "@/lib/load";
-import { formatPerMillion } from "@/lib/utils";
+import { formatPerMillion, formatOptionalPerMillion } from "@/lib/utils";
 
-export const metadata = { title: "OpenRouter — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/pricing/openrouter" }, title: "OpenRouter — Nebius model" };
 
 type Endpoint = {
   provider: string;
@@ -36,7 +37,7 @@ export default function OpenRouterPage() {
             endpoints
           </a>{" "}
           payload. Prices below are converted from USD per token to USD per million tokens.
-          History points stored: {openRouter.history.length}. Latency and throughput are shown only when reported by the endpoint.
+          These are cached prices, not live quotes.
         </p>
       </header>
       <UsageCharts />
@@ -59,21 +60,23 @@ export default function OpenRouterPage() {
               <p className="font-mono text-xs text-muted">{model.id}</p>
               {neb ? (
                 <p className="mt-2 text-sm">
-                  Nebius: {formatPerMillion(neb.promptPerToken ?? 0)} in /{" "}
-                  {formatPerMillion(neb.completionPerToken ?? 0)} out per million tokens.
+                  Nebius: {formatOptionalPerMillion(neb.promptPerToken)} in /{" "}
+                  {formatOptionalPerMillion(neb.completionPerToken)} out per million tokens.
                   Context {neb.contextLength?.toLocaleString() ?? "—"}. Quantization{" "}
-                  {neb.quantization ?? "—"}. Uptime, last day:{" "}
-                  {neb.uptimeLast1d == null ? "not reported" : `${neb.uptimeLast1d.toFixed(2)}%`}.
-                  Latency, 30 minutes: {neb.latencyLast30m == null ? "not reported" : neb.latencyLast30m}.
-                  Throughput, 30 minutes: {neb.throughputLast30m == null ? "not reported" : neb.throughputLast30m}.
-                  {peers.length ? ` ${cheaper} of ${peers.length} other endpoints have a lower prompt price.` : " No other provider was listed."}
+                  {neb.quantization ?? "—"}.
+                  {neb.uptimeLast1d != null && ` Uptime, last day: ${neb.uptimeLast1d.toFixed(2)}%.`}
+                  {neb.latencyLast30m != null && ` Latency, 30m: ${neb.latencyLast30m}.`}
+                  {neb.throughputLast30m != null && ` Throughput, 30m: ${neb.throughputLast30m}.`}
+
+                  {neb.promptPerToken != null && peers.some(peer => peer.promptPerToken != null) && ` ${cheaper} of ${peers.filter(peer => peer.promptPerToken != null).length} priced peer endpoints have a lower prompt price.`}
                 </p>
               ) : null}
+              <details className="mt-3"><summary className="text-sm">Endpoint comparison ({model.nebius.length + peers.length})</summary>
               <div className="mt-2 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-xs">
                   <thead className="text-muted">
                     <tr>
-                      {["Provider", "Prompt / 1M", "Output / 1M", "Context", "Quant.", "Latency 30m", "Throughput 30m"].map((h) => (
+                      {["Provider", "Prompt / 1M", "Output / 1M", "Context", "Quant."].map((h) => (
                         <th key={h} className="px-2 py-1 font-medium">{h}</th>
                       ))}
                     </tr>
@@ -86,13 +89,13 @@ export default function OpenRouterPage() {
                         <td className="px-2 py-1 font-mono">{endpoint.completionPerToken == null ? "—" : formatPerMillion(endpoint.completionPerToken)}</td>
                         <td className="px-2 py-1">{endpoint.contextLength?.toLocaleString() ?? "—"}</td>
                         <td className="px-2 py-1">{endpoint.quantization ?? "—"}</td>
-                        <td className="px-2 py-1">{endpoint.latencyLast30m ?? "not reported"}</td>
-                        <td className="px-2 py-1">{endpoint.throughputLast30m ?? "not reported"}</td>
+
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+              </details>
             </article>
           );
         })}

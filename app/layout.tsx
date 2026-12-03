@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Nebius model — NBIS guidance and reported results",
   description:
     "A public, sourced model of Nebius Group (NASDAQ: NBIS): reported financials, guidance versus actuals, data centers, and public prices.",
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
   metadataBase: new URL("https://nbismodel.com"),
   openGraph: {
     type: "website",

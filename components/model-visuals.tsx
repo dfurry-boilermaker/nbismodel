@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { allCases, twelveMonthPriceTarget, MARKET_CLOSE } from "@/lib/dcf";
-import { centers, financials, guidance } from "@/lib/load";
-import { latestRevision } from "@/lib/guidance";
+import { financials } from "@/lib/load";
 
 const palette = ["var(--bad)", "var(--cyan)", "var(--good)"];
 const money = (n: number) => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -25,7 +24,7 @@ function Bars({ groups, format = num, reference }: { groups: Group[]; format?: (
   const x = (n: number) => (n - min) / span * 100;
   return <>
     <div className="flex justify-between font-mono text-[10px] text-muted"><span>{format(min)}</span><span>{format(max)}</span></div>
-    {groups.map(group => <div key={group.label} className="space-y-1.5">
+    {groups.filter(group => group.bars.some(bar => bar.value != null)).map(group => <div key={group.label} className="space-y-1.5">
       <div className="text-xs font-medium">{group.label}</div>
       {group.bars.map((b, i) => <div key={b.label} className="grid min-w-0 grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)_minmax(3rem,auto)] items-center gap-2 text-[11px]">
         <span className="break-words text-muted">{b.label}</span>
@@ -108,46 +107,15 @@ function Waterfall({ steps }: {steps: {label: string;value: number}[]}) {
 
 export function FinancialVisuals() {
   const qs = [...financials.quarters].sort((a,b)=>a.periodEnd.localeCompare(b.periodEnd));
-  const single = (label: string, value: number | null, href?: string): Bar => ({label,value,href,color: value != null && value < 0 ? "var(--bad)" : "var(--cyan)"});
-  const byQuarter = (fn: (q: typeof qs[number], i: number) => Bar): Group[] => qs.map((q,i)=>({label:q.label,bars:[fn(q,i)]}));
   const latest = [...qs].reverse().find(q=>q.other.some(o=>o.label==="Strategic-partnership revenue, non-recurring"));
   const nonrec = latest?.other.find(o=>o.label==="Strategic-partnership revenue, non-recurring")?.metric.value;
   const recurring = latest?.other.find(o=>o.label==="Recurring group revenue")?.metric.value;
   const source = (id: string) => financials.sources[id]?.url;
-  return <section aria-label="Financial economics charts" className="grid min-w-0 gap-4 lg:grid-cols-2">
-    <Panel title="Revenue growth, year over year" note="Reported group revenue versus the corresponding quarter one year earlier. No estimate where the prior quarter is missing. Non-recurring revenue is included.">
-      <Bars groups={byQuarter(q=>{const prior=qs.find(p=>Number(q.periodEnd.slice(0,4))-Number(p.periodEnd.slice(0,4))===1&&q.periodEnd.slice(4)===p.periodEnd.slice(4)); const a=q.revenue.value,b=prior?.revenue.value;return single("YoY",a!=null&&b!=null&&b>0?(a/b-1)*100:null,source(q.revenue.source));})} format={pct}/>
-    </Panel>
-    <Panel title="Adjusted EBITDA margin" note="Reported adjusted EBITDA / reported revenue. Includes non-recurring revenue where disclosed; not a recurring margin or free cash flow.">
-      <Bars groups={byQuarter(q=>single("Margin",q.revenue.value!=null&&q.revenue.value>0&&q.adjustedEbitda.value!=null?q.adjustedEbitda.value/q.revenue.value*100:null,source(q.adjustedEbitda.source)))} format={pct}/>
-    </Panel>
-    <Panel title="Capital intensity" note="Cash-flow CapEx outflow / reported revenue. Dollars spent per dollar of quarterly revenue, not replacement CapEx or a payback period.">
-      <Bars groups={byQuarter(q=>single("CapEx / rev",q.revenue.value!=null&&q.revenue.value>0&&q.capex.value!=null?Math.abs(q.capex.value)/q.revenue.value:null,source(q.capex.source)))} format={n=>num(n)+"×"}/>
-    </Panel>
-    {latest&&nonrec!=null&&recurring!=null&&recurring>=0&&nonrec>=0&&recurring+nonrec>0&&<Panel title="What is recurring revenue?" note={latest.label+" · USD millions. Reported group revenue includes a separately disclosed strategic-partnership item. This split is not a segment margin."}>
+  return <section aria-label="Revenue quality" className="min-w-0">
+    <h2 className="sr-only">Revenue quality</h2>
+    {latest&&nonrec!=null&&recurring!=null&&recurring>=0&&nonrec>=0&&recurring+nonrec>0&&<Panel title="Revenue quality: separate the one-off item" note={latest.label+" · USD millions. Reported group revenue includes a separately disclosed strategic-partnership item. This split is not a segment margin."}>
       <div className="flex h-8 overflow-hidden bg-background" aria-hidden="true"><span style={{width:recurring/(recurring+nonrec)*100+"%",background:"var(--cyan)"}}/><span style={{width:nonrec/(recurring+nonrec)*100+"%",background:"var(--amber)"}}/></div>
-      <div className="space-y-2 text-sm"><p><i className="mr-2 inline-block h-2 w-2 bg-[var(--cyan)]"/>Recurring group revenue: <a href={source(latest.revenue.source)} className="font-mono underline">{money(recurring)}M</a></p><p><i className="mr-2 inline-block h-2 w-2 bg-amber"/>Non-recurring: <span className="font-mono">{money(nonrec)}M ({pct(nonrec/(recurring+nonrec)*100)})</span></p><p className="text-muted">Total: {money(recurring+nonrec)}M</p></div>
-    </Panel>}
-  </section>;
-}
-
-export function CapacityVisuals() {
-  const categories = [{key:"contractedOrPlanned",label:"Planned / contracted",color:"var(--amber)"},{key:"operational",label:"Operational",color:"var(--cyan)"},{key:"energized",label:"Energized",color:"var(--good)"}] as const;
-  const sites = centers.sites.filter(s=>categories.some(c=>s.mw[c.key].value!=null));
-  return <Panel title="Capacity by site, not a fleet total" note="Disclosed MW, compared on a common scale. Categories can overlap within or across sites; do not add them. Missing means not disclosed, not zero. Labels preserve disclosed floors.">
-    <Bars groups={sites.map(s=>({label:s.name,bars:categories.map(c=>({label:c.label,color:c.color,value:s.mw[c.key].value,display:s.mw[c.key].label?.startsWith(">")?s.mw[c.key].label:undefined,href:centers.sources[s.mw[c.key].source]?.url}))}))} format={n=>num(n)+" MW"}/>
-  </Panel>;
-}
-
-export function GuidanceVisuals() {
-  const selected = ["revenue-fy-2026","revenue-2027","capex-2026","capex-2027"].flatMap(id=>{const item=guidance.items.find(g=>g.id===id);return item?[item]:[];});
-  const power=guidance.items.find(g=>g.id==="contracted-power-2026");
-  return <section aria-label="Guidance in context" className="grid min-w-0 gap-4 lg:grid-cols-2">
-    <Panel title="Revenue versus investment plans" note="Latest company guidance ranges in USD billions, not actual results. The $40–45B 2027 CapEx bar is not all 2027 delivery cost: about $30–35B is for the ~1 GW added in 2027 and about $10B is owned sites for 2028. Point estimates have matching endpoints.">
-      <Bars groups={selected.flatMap(item=>{const r=latestRevision(item);return r.low==null||r.change==="replaced"?[]:[{label:item.title,bars:[{label:"Low",value:r.low/1000,color:"var(--cyan)",href:guidance.sources[r.source]?.url},{label:"High",value:(r.high??r.low)/1000,color:"var(--good)",href:guidance.sources[r.source]?.url}]}];})} format={n=>money(n)+"B"}/>
-    </Panel>
-    {power&&<Panel title="How contracted-power guidance evolved" note="Company revisions for year-end 2026 contracted power. Open-ended targets retain their published labels; bars show numerical floors, not actual delivered capacity.">
-      <Bars groups={power.revisions.map((r,i)=>({label:r.date+" · "+r.change+" #"+(i+1),bars:[{label:"Target",value:r.low,display:r.label,href:guidance.sources[r.source]?.url,color:"var(--cyan)"}]}))} format={n=>num(n)+" MW"}/>
+      <div className="space-y-2 text-sm"><p><i className="mr-2 inline-block h-2 w-2 bg-[var(--cyan)]"/>Recurring group revenue: <a href={source(latest.revenue.source)} className="font-mono underline">{money(recurring)}M</a></p><p><i className="mr-2 inline-block h-2 w-2 bg-amber"/>Non-recurring: <span className="font-mono">{money(nonrec)}M ({pct(nonrec/(recurring+nonrec)*100)})</span></p><p className="text-muted">Total: {money(recurring+nonrec)}M. Non-recurring costs are not separately disclosed, so a recurring EBITDA margin cannot be inferred from this split.</p></div>
     </Panel>}
   </section>;
 }

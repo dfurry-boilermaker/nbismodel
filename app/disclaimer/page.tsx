@@ -1,4 +1,5 @@
-export const metadata = { title: "Disclaimer — Nebius model" };
+export const metadata = {
+  alternates: { canonical: "/disclaimer" }, title: "Disclaimer — Nebius model" };
 
 export default function DisclaimerPage() {
   return (
@@ -19,9 +20,7 @@ export default function DisclaimerPage() {
         Nebius Group N.V. Nebius is a trademark of its owner.
       </p>
       <p>
-        Closing price entered manually as of the date shown; not live; may be out of date.
-        The reference market price is a closing price the authors typed in by hand. There
-        is no live quote feed. Check a current source before relying on any price.
+        Reference closing prices are entered manually, dated and not live. Check a current source before relying on any price.
       </p>
       <p>
         Do your own research, and consult a licensed financial adviser before making any

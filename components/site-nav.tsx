@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
   ["O", "Overview", "/"], ["N", "News", "/news"], ["F", "Financials", "/financials"],
@@ -14,17 +14,24 @@ const LINKS = [
 export function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
   return (
     <>
-      <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>
+      <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>
         {open ? "[−] Close" : "[+] Menu"}
       </button>
       <nav id="site-navigation" className="site-nav" data-open={open} aria-label="Main navigation">
-        {LINKS.map(([key, label, href]) => {
+        {LINKS.map(([, label, href]) => {
           const active = href === "/" ? pathname === href : pathname.startsWith(href);
           return (
             <Link key={href} href={href} className="nav-link" aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}>
-              <span className="nav-key" aria-hidden="true">[{key}]</span>{label}
+              {label}
             </Link>
           );
         })}

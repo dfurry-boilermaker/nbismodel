@@ -2,6 +2,13 @@
   "name": "nbismodel",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "postcss": "8.5.34",
+    "cross-spawn": "^7.1.0"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
@@ -13,7 +20,9 @@
     "test:pricing": "tsx --test tests/pricing-display.test.ts",
     "fetch:spot": "node scripts/fetch-nebius-spot.mjs",
     "fetch:prices": "node scripts/fetch-openrouter.mjs && node scripts/fetch-token-factory.mjs && node scripts/fetch-gpu-pricing.mjs",
-    "fetch:satellite": "python3 scripts/fetch_satellite.py"
+    "fetch:satellite": "python3 scripts/fetch_satellite.py",
+    "test:models": "tsx --test tests/model-inputs.test.ts",
+    "test:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.0",
