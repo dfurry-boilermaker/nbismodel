@@ -11,6 +11,10 @@ on:
         description: Refresh only the cached public token dataset
         type: boolean
         default: false
+      spot_only:
+        description: Refresh only the public Nebius spot-price cache
+        type: boolean
+        default: false
 
 # Both data jobs write to the same branch. Never cancel a cache publication mid-push.
 concurrency:
@@ -32,8 +36,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run fetch:prices
+        if: inputs.usage_only != true && inputs.spot_only != true
+      - name: Refresh regional spot GPU prices and history
         if: inputs.usage_only != true
+        run: npm run fetch:spot
+        continue-on-error: true
       - name: Refresh public token usage
+        if: inputs.spot_only != true
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node scripts/fetch-openrouter-usage.mjs

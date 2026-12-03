@@ -3,8 +3,20 @@ import {TokenUsageChart} from "@/components/token-usage-chart";
 import {normalizeUsage, shiftDate} from "@/lib/openrouter-usage";
 import {gpuHistory,tokenHistory,speedHistory,routerHistory,modelCountHistory} from "@/lib/pricing-history";
 import usageJson from "@/data/pricing/openrouter-usage.json";
+import spotJson from "@/data/pricing/nebius-spot.json";
+import {dailySpotSeries, normalizeSpotCache} from "@/lib/nebius-spot";
+import {SpotPriceDashboard} from "@/components/spot-price-dashboard";
 
 const usage=normalizeUsage(usageJson);
+const spot=normalizeSpotCache(spotJson);
+
+export function SpotCharts(){
+  const daily=dailySpotSeries(spot);
+  return <div className="min-w-0 space-y-5">
+    <SpotPriceDashboard data={spot} initialNow={Date.now()}/>
+    <HistoryChart title="Daily cached spot quotes" unit="USD / GPU-hour" series={daily} money compare note="One actual quoted rate per market at each daily refresh, not a daily average. Longer history grows from stored observations; it is not backfilled from hourly means. Missing markets have no observation."/>
+  </div>
+}
 
 export function UsageCharts(){
   const endDate=shiftDate(new Date().toISOString().slice(0,10),-1);
@@ -19,7 +31,7 @@ export function UsageCharts(){
   </section>
 }
 export function GpuCharts(){
-  return <HistoryChart title="GPU-hour price history" unit="USD / GPU-hour" series={gpuHistory} money compare note="Compare two GPU SKUs or pricing terms on a common axis. Preemptible floors are not actual spot rates. L40S has separate CPU and RAM charges."/>
+  return <HistoryChart title="Published GPU-hour list-price history" unit="USD / GPU-hour" series={gpuHistory} money compare note="Published on-demand rates and advertised preemptible floors, separate from actual regional spot quotes. L40S has separate CPU and RAM charges."/>
 }
 export function FactoryCharts(){
   return <div className="grid min-w-0 gap-3 lg:grid-cols-2">

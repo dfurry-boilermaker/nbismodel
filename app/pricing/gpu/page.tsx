@@ -1,4 +1,4 @@
-import { GpuCharts } from "@/components/pricing-dashboard";
+import { GpuCharts, SpotCharts } from "@/components/pricing-dashboard";
 import { gpuPrices } from "@/lib/load";
 
 export const metadata = { title: "GPU prices — Nebius model" };
@@ -10,24 +10,26 @@ export default function GpuPage() {
     <div className="space-y-6">
       <header>
         <div className="eyebrow">/ 04.1 / AI Cloud</div>
-        <h1 className="text-3xl font-semibold text-accent">GPU-hour list prices</h1>
+        <h1 className="text-3xl font-semibold text-accent">GPU-hour prices</h1>
         <p className="mt-3 text-sm text-muted">
-          Retrieved {gpuPrices.retrievedAt} from{" "}
-          <a href={gpuPrices.sourceUrl}>{gpuPrices.sourceTitle}</a>. Snapshots stored:{" "}
-          {gpuPrices.snapshots.length}. Repeated daily observations show whether list rates changed.
+          Explore regional spot quotes and hourly price history from Nebius&apos;s public pricing API.
+          The site refreshes its cache daily. Published on-demand rates and advertised preemptible floors are shown separately below.
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+      </header>
+      <SpotCharts />
+      <section className="space-y-3">
+        <h2 className="text-2xl">Published list prices and preemptible floors</h2>
+        <p className="text-sm text-muted">Retrieved {gpuPrices.retrievedAt} from <a className="underline" href={gpuPrices.sourceUrl}>{gpuPrices.sourceTitle}</a>. Daily snapshots stored: {gpuPrices.snapshots.length}.</p>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
           {gpuPrices.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
-      </header>
+      </section>
       <GpuCharts />
       {gpuPrices.peers.length === 0 ? (
         <p className="rounded-md border border-amber/40 bg-amber/10 p-3 text-sm text-amber">
-          Peer comparison is empty. CoreWeave, Lambda, and the hyperscalers were not scraped
-          for this version. Where a public price API exists later, add it as its own fetcher
-          and append rows with a source URL. Do not type prices from memory.
+          Comparable peer GPU-hour prices are not available in this dataset.
         </p>
       ) : null}
       <div className="overflow-x-auto rounded-xl border border-line">
