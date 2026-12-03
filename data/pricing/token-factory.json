@@ -4767,7 +4767,7 @@
           "name": "GLM-5.4",
           "vendor": "zai-org",
           "type": "text2text",
-          "status": "error",
+          "status": "active",
           "flavors": [
             {
               "modelId": "zai-org/GLM-5.4",
