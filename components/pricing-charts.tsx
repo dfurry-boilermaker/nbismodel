@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 
 export type HistoryPoint = { date: string; value: number | null };
 export type HistorySeries = { id: string; label: string; points: HistoryPoint[] };
@@ -62,9 +62,9 @@ export function HistoryChart({ title, series, unit, note, money = false, kind = 
       <svg viewBox="0 0 360 190" className="block w-full" role="img" aria-label={title+"; "+selectedSeries.map(s=>s.label).join(" compared with ")}>
         {[0,.25,.5,.75,1].map(f=><g key={f}><line x1={left} x2={right} y1={y(maximum*f)} y2={y(maximum*f)} stroke="var(--line)" strokeWidth=".7"/><text x={left-6} y={y(maximum*f)+3} textAnchor="end" fontSize="9" fill="var(--muted)">{money?"$":""}{compact(maximum*f)}</text></g>)}
         {ticks.map((t,i)=><text key={t} x={start===end?(left+right)/2:left+(t-start)/span*width} y={bottom+17} textAnchor={ticks.length===1?"middle":i===0?"start":i===ticks.length-1?"end":"middle"} fontSize="9" fill="var(--muted)">{shortDate(t)}</text>)}
-        {kind==="bar" ? observed.map(p=><rect key={p.date} x={x(p.date)-barWidth/2} y={y(p.value)} width={barWidth} height={bottom-y(p.value)} rx=".6" fill={focused?.date===p.date?"var(--good)":"var(--cyan)"}><title>{p.date}: {fmt(p.value)} {unit}</title></rect>) : plotted.map((s,index)=><g key={s.id}>
+        {kind==="bar" ? observed.map(p=><rect key={p.date} x={x(p.date)-barWidth/2} y={y(p.value)} width={barWidth} height={bottom-y(p.value)} rx=".6" fill={focused?.date===p.date?"var(--good)":"var(--cyan)"}><title>{`${p.date}: ${fmt(p.value)} ${unit}`}</title></rect>) : plotted.map((s,index)=><g key={s.id}>
           {s.points.map((p,i)=>{const prior=s.points[i-1];return prior && isObserved(prior) && isObserved(p) ? <line key={p.date} x1={x(prior.date)} y1={y(prior.value)} x2={x(p.date)} y2={y(p.value)} stroke={colors[index]} strokeWidth="2" strokeLinecap="round"/>:null})}
-          {s.points.filter(isObserved).map(p=><circle key={p.date} cx={x(p.date)} cy={y(p.value)} r={p.date===focused?.date?3.5:2} fill={colors[index]}><title>{s.label} · {p.date}: {fmt(p.value)}</title></circle>)}
+          {s.points.filter(isObserved).map(p=><circle key={p.date} cx={x(p.date)} cy={y(p.value)} r={p.date===focused?.date?3.5:2} fill={colors[index]}><title>{`${s.label} · ${p.date}: ${fmt(p.value)}`}</title></circle>)}
         </g>)}
       </svg>
       {kind==="line" && <div className="flex flex-wrap gap-3 text-xs">{plotted.map((s,i)=><span key={s.id} className="flex items-center gap-1.5"><i className="h-0.5 w-4" style={{background:colors[i]}}/>{s.label}</span>)}</div>}

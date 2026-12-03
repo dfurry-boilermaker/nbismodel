@@ -39,4 +39,11 @@ Attribution is displayed next to the chart: `Source: OpenRouter (openrouter.ai/r
 
 ## Verification
 
-Run `npm run test:usage`, `npm run validate` and `npm run build`. The token suite checks exact counts beyond JavaScript's safe integer range, scope rejection, source validation, duplicate/invalid dates, missing and zero behavior, stack reconciliation, complete-period calculations, cache retention, corrections, idempotency, failure preservation and secret-safe errors. Browser checks cover desktop and mobile window selection, date inspection, keyboard/touch behavior, empty history, missing days and stale coverage.
+Run `npm run test:usage`, `npm run validate` and `npm run build`. The 14 token tests check exact counts beyond JavaScript's safe integer range, scope rejection, source validation, duplicate/invalid dates, missing and zero behavior, stack reconciliation, complete-period calculations, cache retention, corrections, idempotency, failure preservation and secret-safe errors. Render tests cover empty, missing, zero and stale states, plus safe SVG tooltip titles.
+
+Verified on December 3, 2026:
+
+- [Branch-only authenticated refresh](https://github.com/dfurry-boilermaker/nbismodel/actions/runs/47134160500) succeeded in both the token step and Git publication step. It saved 90 completed UTC days, September 4–December 2, from the real API. Source `as_of`: `2026-12-03T15:04:58.326Z`. The price and satellite fetches were skipped. The OpenRouter secret was neither retrieved locally nor printed.
+- Local production build and financial/source validation passed with Node 22. Explicit repository build-root configuration avoids unrelated parent lockfiles.
+- The production page returned HTTP 200. Browser checks at 1280px, 390px and 320px showed no page overflow. The 7/30/90 controls produced exactly 7/30/90 observed daily groups. Date selection, SVG arrow-key navigation and pointer selection on a phone-sized viewport updated the exact-count inspector. Final production browser console: no errors. These are desktop browser viewport checks, not physical-device or native-touch tests.
+- Existing pricing-chart tooltip titles were converted to single strings after browser investigation exposed React title warnings. A rendering regression test covers those titles.

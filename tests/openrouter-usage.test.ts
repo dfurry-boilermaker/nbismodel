@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TokenUsageChart } from "../components/token-usage-chart";
+import { HistoryChart } from "../components/pricing-charts";
 import { calendarWindow, emptyUsage, normalizeUsage, parseRankings, periodTotal, shiftDate, stackedWindow, sumTokens, tokenString, validDate, weeklyGrowth, type UsageCache, type UsageDay } from "../lib/openrouter-usage";
 import { refreshUsage } from "../scripts/lib/refresh-openrouter-usage";
 
@@ -113,6 +114,15 @@ test("rendered chart labels scope, precision, gaps, zero, empty and stale observ
   const stale = renderToStaticMarkup(createElement(TokenUsageChart, { cache: complete(7), endDate: shiftDate(end, 1) }));
   assert.match(stale, /behind the expected/);
   assert.match(stale, /Unavailable/);
+});
+
+test("pricing chart SVG titles render as single strings without React errors", context => {
+  const errors = context.mock.method(console, "error", () => {});
+  for (const kind of ["line", "bar"] as const) {
+    const markup = renderToStaticMarkup(createElement(HistoryChart, { title: "Catalog", unit: "Models", kind, series: [{ id: "catalog", label: "Catalog", points: [{ date: end, value: 20 }] }] }));
+    assert.match(markup, /<title>[^<]*20[^<]*<\/title>/);
+  }
+  assert.equal(errors.mock.callCount(), 0);
 });
 
 test("fetch uses one fixed GET, explicit completed UTC dates, exact storage and same-day cache", async () => withFile(async (file, dir) => {
