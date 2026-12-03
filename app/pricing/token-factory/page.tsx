@@ -24,6 +24,24 @@ export default function TokenFactoryPage() {
           ))}
         </ul>
       </header>
+      <figure className="rounded-xl border border-line bg-panel p-5">
+        <figcaption>
+          <h2 className="text-xl">Dedicated endpoint pricing</h2>
+          <p className="mt-1 text-sm text-muted">Reported pay-as-you-go rates effective October 1, 2026 · USD per GPU-hour</p>
+        </figcaption>
+        <div className="my-4 space-y-3">
+          {Object.entries({ H100: 4.70, H200: 5.60, B200: 8.70, B300: 9.70 }).map(([gpu, price]) => (
+            <div key={gpu} className="grid grid-cols-[3rem_1fr_4rem] items-center gap-3 text-sm">
+              <span>{gpu}</span>
+              <div aria-hidden="true" className="h-3 bg-background">
+                <div className="h-full bg-good" style={{ width: (price / 10) * 100 + "%" }} />
+              </div>
+              <span className="text-right font-mono">${price.toFixed(2)}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-muted">Historical pricing from a reported customer notice. Contract and reservation rates can differ. <a className="underline" href="https://www.gate.com/en-us/news/detail/nebius-raises-token-factory-gpu-inference-prices-up-to-20-starting-oct-1-17879458">September 23 pricing report ↗</a></p>
+      </figure>
       <FactoryCharts />
       <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[860px] text-left text-sm">
