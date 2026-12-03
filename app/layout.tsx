@@ -4,20 +4,20 @@ import { Footer, Header } from "@/components/site-chrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nebius model — NBIS guidance and reported results",
+  title: "NBIS Model",
   description:
     "A public, sourced model of Nebius Group (NASDAQ: NBIS): reported financials, guidance versus actuals, data centers, and public prices.",
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
   metadataBase: new URL("https://nbismodel.com"),
   openGraph: {
     type: "website",
-    siteName: "Nebius model",
-    title: "Nebius model — NBIS scenarios",
+    siteName: "NBIS Model",
+    title: "NBIS Model",
     description: "A public model of Nebius Group: reported figures, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
   },
   twitter: {
     card: "summary",
-    title: "Nebius model — NBIS scenarios",
+    title: "NBIS Model",
     description: "Reported financials, guidance and scenario arithmetic. Not investment advice. Data may be wrong. Not affiliated with Nebius.",
   },
 };
