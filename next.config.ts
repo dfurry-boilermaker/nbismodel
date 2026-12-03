@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Parent folders can contain unrelated lockfiles in local research workspaces.
+  turbopack: { root: process.cwd() },
 };
 
 export default nextConfig;

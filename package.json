@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "validate": "tsx scripts/validate.ts",
+    "test:usage": "tsx --test tests/openrouter-usage.test.ts",
     "fetch:prices": "node scripts/fetch-openrouter.mjs && node scripts/fetch-token-factory.mjs && node scripts/fetch-gpu-pricing.mjs",
     "fetch:satellite": "python3 scripts/fetch_satellite.py"
   },
