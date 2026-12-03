@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - name: Test token data, cache safety and chart calculations
         run: npm run test:usage
+      - name: Test regional spot prices, cache safety and chart gaps
+        run: npm run test:spot
       - name: Validate financial model and source data
         run: npm run validate
       - name: Type check and production build

@@ -57,12 +57,15 @@ Append to `items` in `data/guidance.json`. A revision needs a date, a label, `lo
 
 ```bash
 npm run fetch:prices
+npm run fetch:spot
 npm run fetch:satellite
 ```
 
 `fetch:satellite` needs `gdalwarp` (`apt install gdal-bin`). Daily closes are manually verified; no live quote feed is configured.
 
 Price scripts retain one observation per UTC day, including unchanged prices. The chart starts with the first stored observation; it does not backfill unknown historical rates.
+
+Regional spot GPU prices use Nebius's documented public REST API, without credentials or page scraping. `fetch:spot` stores current quotes and hourly mean-price history for the available part of the last 30 days. It also retains one observed quote snapshot per UTC day for up to 365 days. The daily Actions workflow runs this independently of the other feeds and preserves the last good cache on a failed refresh. The GPU page separates actual regional quotes, hourly averages, daily quote snapshots and advertised list-price floors. See [spot-price data and coverage](docs/nebius-spot-prices.md). Run `npm run test:spot` for validation and cache tests.
 
 For public token volume, set the repository Actions secret `OPENROUTER_API_KEY` (an ordinary OpenRouter API key), then run the Refresh public data workflow. The usage fetcher collects the previous 90 days of daily public rankings, retaining up to 365 days locally. It stores no API key and makes no inference calls. Source: [OpenRouter rankings](https://openrouter.ai/rankings), CC BY 4.0. This is aggregate OpenRouter demand, not Nebius-specific traffic. Local refresh: `node scripts/fetch-openrouter-usage.mjs` with the key in the environment.
 

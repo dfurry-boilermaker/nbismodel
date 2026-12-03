@@ -9,6 +9,8 @@
     "lint": "eslint",
     "validate": "tsx scripts/validate.ts",
     "test:usage": "tsx --test tests/openrouter-usage.test.ts",
+    "test:spot": "tsx --test tests/nebius-spot.test.ts",
+    "fetch:spot": "node scripts/fetch-nebius-spot.mjs",
     "fetch:prices": "node scripts/fetch-openrouter.mjs && node scripts/fetch-token-factory.mjs && node scripts/fetch-gpu-pricing.mjs",
     "fetch:satellite": "python3 scripts/fetch_satellite.py"
   },

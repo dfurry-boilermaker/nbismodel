@@ -17,8 +17,8 @@ const CARDS = [
   },
   {
     href: "/pricing/gpu",
-    title: "GPU-hour list prices",
-    body: "H100, H200, B200, B300, RTX PRO 6000, and L40S from the compute pricing document. On-demand and preemptible.",
+    title: "GPU-hour prices",
+    body: "Regional spot quotes and hourly history for B300, B200, H200, H100 and RTX PRO 6000, alongside published on-demand rates and preemptible floors.",
   },
   {
     href: "/pricing/holdings",
@@ -44,7 +44,7 @@ export default function PricingPage() {
         {CARDS.map(card=><Link key={card.href} href={card.href} className="border border-line px-3 py-2 text-muted hover:text-foreground">{card.title} ↗</Link>)}
       </nav>
       <UsageCharts />
-      <section className="space-y-3"><h2 className="text-xl">GPU economics</h2><GpuCharts /></section>
+      <section className="space-y-3"><h2 className="text-xl">GPU economics</h2><Link className="inline-block text-sm text-cyan underline" href="/pricing/gpu">Explore regional spot quotes and hourly price history</Link><GpuCharts /></section>
       <section className="space-y-3"><h2 className="text-xl">Token Factory economics</h2><FactoryCharts /></section>
       <section className="space-y-3"><h2 className="text-xl">OpenRouter economics</h2><RouterCharts /></section>
       <div className="grid gap-3 sm:grid-cols-2">
