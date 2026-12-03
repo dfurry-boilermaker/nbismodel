@@ -1,6 +1,32 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "items": [
+    {
+      "id": "ubs-financing-owned-sites-dec2026",
+      "date": "2026-12-03",
+      "dateLabel": "Reviewed Dec 3 · UBS conference Dec 2, 2026",
+      "category": "Financing",
+      "status": "Management conference transcript / funding not committed",
+      "impact": "Mixed",
+      "title": "UBS: $10–15B potential asset-backed financing and half of 2027 additions from owned sites",
+      "summary": "Management quantified potential investment-grade asset-backed funding against Microsoft and Meta contracts at $10–15B, refining the BofA indication of more than $10B. Approximately half of the planned 1 GW of 2027 additions is expected from owned sites. Management also said NVIDIA provides no financial guarantees or backstops.",
+      "why": "The financing range and owned-site mix sharpen the execution assumptions behind the existing 2027 plan; neither represents a new contract or raised guidance.",
+      "watch": "Track actual financing closings, costs and owned-site commissioning. Lower proceeds, delayed sites or unfavorable terms would undermine the funding and delivery thesis.",
+      "sources": [
+        {
+          "label": "UBS conference transcript",
+          "url": "https://stockanalysis.com/stocks/nbis/transcripts/821453-30th-annual-ubs-global-technology-and-ai-conference/"
+        },
+        {
+          "label": "Investing.com transcript",
+          "url": "https://www.investing.com/news/transcripts/nebius-at-ubs-tech-conference-growth-outpaces-stock-as-capex-rises-93CH-5062267"
+        },
+        {
+          "label": "Official investor hub",
+          "url": "https://nebius.com/investor-hub"
+        }
+      ]
+    },
     {
       "id": "recursive-flint-production-nov2026",
       "date": "2026-12-02",
