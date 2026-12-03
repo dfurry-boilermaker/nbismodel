@@ -1,4 +1,4 @@
-import { GpuCharts, FactoryCharts, RouterCharts, UsageCharts } from "@/components/pricing-dashboard";
+import { SpotCharts, FactoryCharts, RouterCharts, UsageCharts } from "@/components/pricing-dashboard";
 import { gpuPrices, tokenFactory, openRouter } from "@/lib/load";
 import Link from "next/link";
 
@@ -34,7 +34,7 @@ export default function PricingPage() {
         <div className="eyebrow">/ 04 / Product economics</div>
         <h1 className="text-3xl font-semibold text-accent">Pricing and other revenue lines</h1>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-          Explore observed price changes, public token demand, and catalog throughput. Charts show source snapshots and distinguish missing history from zero; a single observation is not a trend.
+          Follow public token demand and regional GPU spot prices. Current model prices and published rates are available on the product pages below.
         </p>
       </header>
       <section className="grid grid-cols-3 gap-2 text-xs">
@@ -44,9 +44,10 @@ export default function PricingPage() {
         {CARDS.map(card=><Link key={card.href} href={card.href} className="border border-line px-3 py-2 text-muted hover:text-foreground">{card.title} ↗</Link>)}
       </nav>
       <UsageCharts />
-      <section className="space-y-3"><h2 className="text-xl">GPU economics</h2><Link className="inline-block text-sm text-cyan underline" href="/pricing/gpu">Explore regional spot quotes and hourly price history</Link><GpuCharts /></section>
-      <section className="space-y-3"><h2 className="text-xl">Token Factory economics</h2><FactoryCharts /></section>
-      <section className="space-y-3"><h2 className="text-xl">OpenRouter economics</h2><RouterCharts /></section>
+      <SpotCharts />
+      <Link className="inline-block text-sm text-cyan underline" href="/pricing/gpu">View all regional GPU quotes and published rates</Link>
+      <FactoryCharts heading="Token Factory price changes"/>
+      <RouterCharts heading="OpenRouter price changes"/>
       <div className="grid gap-3 sm:grid-cols-2">
         {CARDS.map((card, index) => (
           <Link key={card.href} href={card.href} className="pricing-card">

@@ -16,22 +16,16 @@ export default function GpuPage() {
           The site refreshes its cache daily. Published on-demand rates and advertised preemptible floors are shown separately below.
         </p>
       </header>
-      <SpotCharts />
-      <section className="space-y-3">
-        <h2 className="text-2xl">Published list prices and preemptible floors</h2>
+      <SpotCharts showQuotes />
+      <GpuCharts />
+      <details className="space-y-3 border border-line p-4">
+        <summary className="text-lg">Published list prices and preemptible floors</summary>
         <p className="text-sm text-muted">Retrieved {gpuPrices.retrievedAt} from <a className="underline" href={gpuPrices.sourceUrl}>{gpuPrices.sourceTitle}</a>. Daily snapshots stored: {gpuPrices.snapshots.length}.</p>
         <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
           {gpuPrices.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
-      </section>
-      <GpuCharts />
-      {gpuPrices.peers.length === 0 ? (
-        <p className="rounded-md border border-amber/40 bg-amber/10 p-3 text-sm text-amber">
-          Comparable peer GPU-hour prices are not available in this dataset.
-        </p>
-      ) : null}
       <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="bg-panel text-xs uppercase tracking-wide text-muted">
@@ -56,6 +50,7 @@ export default function GpuPage() {
           </tbody>
         </table>
       </div>
+      </details>
     </div>
   );
 }
