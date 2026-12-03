@@ -268,10 +268,16 @@ console.log("12-month targets", forwardTargets.map(({ name, target, raw, unadjus
 
 const news = JSON.parse(readFileSync("data/news.json", "utf8"));
 const impacts = new Set(["Positive", "Mixed", "Negative"]);
-if (news.asOf !== "2026-12-02") throw new Error("news asOf");
+// The news snapshot advances independently of the financial model version.
+const validNewsDate = (value: unknown): value is string => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T00:00:00Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+};
+if (!validNewsDate(news.asOf) || news.asOf < "2026-12-02" || news.asOf > new Date().toISOString().slice(0, 10)) throw new Error("news asOf");
 const seen = new Set<string>();
 for (const item of news.items) {
-  if (seen.has(item.id) || !impacts.has(item.impact) || !item.title || !item.summary || !item.why || !item.watch || !item.sources?.length) throw new Error(`news item ${item.id}`);
+  if (!validNewsDate(item.date) || item.date > news.asOf || seen.has(item.id) || !impacts.has(item.impact) || !item.title || !item.summary || !item.why || !item.watch || !item.sources?.length) throw new Error(`news item ${item.id}`);
   seen.add(item.id);
 }
 for (const id of ["nvidia-congressional-scrutiny-dec2026", "nasdaq-100-reconstitution-nov2026", "hpe-neocloud-financing-warning-nov2026", "rubin-agentx-inference-dec2026"]) {
@@ -279,4 +285,4 @@ for (const id of ["nvidia-congressional-scrutiny-dec2026", "nasdaq-100-reconstit
 }
 const bofa = news.items.find((item: { id: string }) => item.id === "bofa-credit-conference-dec2026");
 const ubs = news.items.find((item: { id: string }) => item.id === "ubs-conference-dec2026-preview");
-if (!bofa || !String(bofa.summary).includes("multi-hundred million") || !String(ubs.title).includes("today (Dec 2, 12:15 PM ET)") || String(ubs.watch).includes("tomorrow")) throw new Error("news wording");
+if (!bofa || !String(bofa.summary).includes("multi-hundred million") || !ubs || !String(ubs.title).includes("Dec 2, 12:15 PM ET") || String(ubs.watch).includes("tomorrow")) throw new Error("news wording");

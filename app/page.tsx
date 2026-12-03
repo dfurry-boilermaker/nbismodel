@@ -46,7 +46,7 @@ export default function HomePage() {
             <div className="section-label"><span>/ 12-month DCF scenario</span><span>Base scenario</span></div>
             <div className="mt-4 break-words font-mono text-5xl tracking-tight text-foreground sm:text-6xl">{dollars(baseTarget.dcfShown)}</div>
             <p className="mt-2 text-sm text-muted">Model scenario output. Not investment advice.</p>
-            <p className={`mt-2 font-mono text-lg ${rollReturn >= 0 ? "text-good" : "text-bad"}`}>{rollReturn >= 0 ? "+" : ""}{rollReturn.toFixed(1)}% versus the December 1 close</p>
+            <p className={`mt-2 font-mono text-lg ${rollReturn >= 0 ? "text-good" : "text-bad"}`}>{rollReturn >= 0 ? "+" : ""}{rollReturn.toFixed(1)}% versus the {MARKET_CLOSE.asOf} close</p>
             <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4 text-sm">
               <div><dt className="text-xs text-muted">Market close · {MARKET_CLOSE.asOf}</dt><dd className="font-mono">${MARKET_CLOSE.value.toFixed(2)}</dd></div>
               <div><dt className="text-xs text-muted">Roll date</dt><dd className="font-mono">{PRICE_TARGET_DATE}</dd></div>
@@ -54,8 +54,8 @@ export default function HomePage() {
             <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3">
               {targets.map(scenario => <div key={scenario.name} className="min-w-0"><div className="text-xs capitalize text-muted">{scenario.name}</div><div className="break-words font-mono text-lg">{dollars(scenario.dcfShown)}</div><div className="font-mono text-[11px] text-muted">{dollars(scenario.dcfRaw, 2)}</div></div>)}
             </div>
-            <p className="mt-3 text-xs text-muted">One-year unlevered DCF roll to {PRICE_TARGET_DATE}: the unlevered DCF is rolled forward one year on today’s capital structure and today’s share count. No stock sale is assumed in that roll. 35/45/20 weighted average (not a forecast): {dollars(weightedRoll, 2)} floored and {dollars(weightedRollRaw, 2)} raw. Discount date {VALUATION_DATE}; close dated {MARKET_CLOSE.asOf}; not a live quote.</p>
-            <p className="mt-2 text-xs text-muted">Cross-check, FY2028 EBITDA minus year-end 2027 deferred revenue: {targets.map(scenario => `${scenario.name} ${dollars(scenario.target)}`).join(" / ")}.</p>
+            <p className="mt-3 text-xs text-muted">One-year unlevered DCF roll to {PRICE_TARGET_DATE}: the unlevered DCF is rolled forward one year on today’s capital structure and today’s share count. No stock sale is assumed in that roll. Future equity issuance, financing execution and lower realized returns could materially reduce the per-share outcome. 35/45/20 weighted average (not a forecast): {dollars(weightedRoll, 2)} floored and {dollars(weightedRollRaw, 2)} raw. Discount date {VALUATION_DATE}; close dated {MARKET_CLOSE.asOf}; not a live quote.</p>
+            <p className="mt-2 text-xs text-muted">Separate financing-sensitive FY2028 EBITDA bridge (not the DCF; different operating assumptions): {targets.map(scenario => `${scenario.name} ${dollars(scenario.target)}`).join(" / ")}.</p>
             <Link href="/methodology#price-target" className="mt-3 inline-block text-sm underline text-muted">Scenario assumptions and limitations ↗</Link>
           </article>
         </div>
