@@ -39,7 +39,7 @@ Attribution is displayed next to the chart: `Source: OpenRouter (openrouter.ai/r
 
 ## Verification
 
-Run `npm run test:usage`, `npm run validate` and `npm run build`. The 14 token tests check exact counts beyond JavaScript's safe integer range, scope rejection, source validation, duplicate/invalid dates, missing and zero behavior, stack reconciliation, complete-period calculations, cache retention, corrections, idempotency, failure preservation and secret-safe errors. Render tests cover empty, missing, zero and stale states, plus safe SVG tooltip titles.
+Run `npm run test:usage`, `npm run validate` and `npm run build`. The 15 token tests check exact counts beyond JavaScript's safe integer range and sums wider than 64 bits, scope rejection, source validation, duplicate/invalid dates, missing and zero behavior, stack reconciliation, complete-period calculations, cache retention, corrections, idempotency, failure preservation and secret-safe errors. Render tests cover empty, missing, zero and stale states, plus safe SVG tooltip titles.
 
 Verified on December 3, 2026:
 

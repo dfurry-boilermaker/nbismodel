@@ -33,6 +33,14 @@ test("raw counts retain precision beyond Number.MAX_SAFE_INTEGER", () => {
   for (const value of [null, -1, 0.5, "-1", "1e9", "1.1", "", true]) assert.throws(() => tokenString(value));
 });
 
+test("daily totals wider than 64 bits round-trip without truncation", () => {
+  const body = payload();
+  body.data = Array.from({ length: 50 }, (_, i) => ({ date: end, model_permaslug: "model/" + i, total_tokens: "18446744073709551615" }));
+  const parsed = parseRankings(body, start, end);
+  const stored = normalizeUsage(JSON.parse(JSON.stringify({ ...emptyUsage(), asOf: now.toISOString(), days: parsed.days })));
+  assert.equal(stored.days[0].total, "922337203685477580750");
+});
+
 test("calendar validation, source metadata and provider scope fail closed", () => {
   assert.equal(validDate("2026-02-30"), false);
   assert.equal(validDate("2024-02-29"), true);

@@ -38,7 +38,7 @@ export function TokenUsageChart({ cache, endDate: initialEndDate }: { cache: Usa
   const growth = weeklyGrowth(cache, endDate);
   const top = 14, bottom = 242, left = 54, right = width - 12;
   const slot = (right - left) / range;
-  const maximum = Math.max(1, ...plot.days.map(d => Number(d.observation?.total ?? 0))) * 1.08;
+  const maximum = Math.max(1, ...plot.days.flatMap(d => [Number(d.observation?.total ?? 0), d.average ?? 0])) * 1.08;
   const y = (value: number) => bottom - value / maximum * (bottom - top);
   const x = (index: number) => left + (index + 0.5) * slot;
   const focusedIndex = plot.days.indexOf(focused);

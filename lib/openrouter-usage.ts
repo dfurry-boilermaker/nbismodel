@@ -33,7 +33,8 @@ function timestamp(v: unknown): string {
 export function tokenString(v: unknown): string {
   // Legacy numeric snapshots are accepted only when no precision has been lost.
   if (typeof v === "number" && Number.isSafeInteger(v) && v >= 0) return String(v);
-  if (typeof v === "string" && /^\d{1,20}$/.test(v)) return BigInt(v).toString();
+  // Daily sums can be wider than each of the source's 64-bit model counts.
+  if (typeof v === "string" && /^\d{1,30}$/.test(v)) return BigInt(v).toString();
   throw new Error("Invalid raw token count");
 }
 export const sumTokens = (values: string[]) => values.reduce((sum, value) => sum + BigInt(value), ZERO).toString();
