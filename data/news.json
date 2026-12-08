@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-07",
   "items": [
     {
       "id": "ubs-financing-owned-sites-dec2026",
@@ -76,6 +76,32 @@
         {
           "label": "Secondary summary · newruntime.com",
           "url": "https://newruntime.com/analysis/research-rubin-beats-gb300-by-about-2x-per-dollar-on-agentic-serving-not-the-30x-to-67x/"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-capacity-q4-dec2026",
+      "date": "2026-12-02",
+      "dateLabel": "Reviewed Dec 7 · earnings call Dec 2, 2026",
+      "category": "Customer signal",
+      "status": "Customer management commentary / forward-looking deployment",
+      "impact": "Positive",
+      "title": "Snowflake expects Nebius capacity in fiscal Q4 2027",
+      "summary": "Snowflake management expects capacity from Nebius and Oracle during the fiscal quarter ending January 31, 2027, and incorporates that expectation into its outlook. Snowflake also expanded its Microsoft Azure commitment over approximately five years. No Nebius-specific contract value or GPU count was disclosed.",
+      "why": "Customer-side timing provides a concrete near-term execution milestone for the previously disclosed relationship, rather than a new contract. The Azure commitment underscores the multicloud competitive context.",
+      "watch": "Track actual capacity activation and subsequent customer commentary. Delays beyond January, reduced allocations or a revised outlook would weaken the signal. Do not assume incremental revenue beyond existing guidance.",
+      "sources": [
+        {
+          "label": "Snowflake earnings call transcript · Dec 2",
+          "url": "https://stockanalysis.com/stocks/snow/transcripts/743003-q3-2027/"
+        },
+        {
+          "label": "Second transcript publisher",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/snowflake-snow-q3-2027-earnings-call-transcript/"
+        },
+        {
+          "label": "Snowflake SEC earnings release",
+          "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm"
         }
       ]
     },
