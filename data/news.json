@@ -1,6 +1,28 @@
 {
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "items": [
+    {
+      "id": "cloudflare-native-integration-dec2026",
+      "date": "2026-12-08",
+      "dateLabel": "Dec 8, 2026",
+      "category": "Partnership",
+      "status": "Joint announcement / integration planned",
+      "impact": "Positive",
+      "title": "Nebius and Cloudflare plan native application security and delivery integration",
+      "summary": "Nebius and Cloudflare plan to make Cloudflare’s global load balancing and application and API protection available through the Nebius Cloud console and API. Nebius already uses Cloudflare to protect its own platform; the planned integration extends those capabilities to Nebius Cloud customers.",
+      "why": "The integration could make it easier for enterprises to deploy AI applications on Nebius. The announcement disclosed no financial terms, customer commitments, or incremental GPU capacity.",
+      "watch": "Look for a preview or general availability in the Nebius console and docs, as well as pricing and initial customer deployments.",
+      "sources": [
+        {
+          "label": "Nebius joint announcement",
+          "url": "https://nebius.com/newsroom/cloudflare-and-nebius-partner-to-simplify-and-secure-ai-production-for-enterprises"
+        },
+        {
+          "label": "Cloudflare joint announcement",
+          "url": "https://www.cloudflare.com/en-gb/press/press-releases/2026/cloudflare-and-nebius-partner-to-simplify-and-secure-ai-production-for-enterprises/"
+        }
+      ]
+    },
     {
       "id": "ubs-financing-owned-sites-dec2026",
       "date": "2026-12-03",
